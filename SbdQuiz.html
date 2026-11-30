@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panduan Belajar Sistem Basis Data</title>
+<style>
+:root{
+  --bg:#faf7f2;--surface:#ffffff;--ink:#1f2430;--muted:#667085;--line:#e6e0d6;
+  --ok:#1b9a5f;--bad:#d6453d;--warn:#d99a1b;--hl:#fff1b8;--code:#161a23;--codeink:#e8ebf3;
+  --c:#2f5bea;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141a;--surface:#1b1e28;--ink:#e9ebf2;--muted:#9aa2b4;--line:#2b303d;
+    --ok:#3cc888;--bad:#ff6b62;--warn:#f0b340;--hl:#4a3e10;--code:#0c0e13;--codeink:#e8ebf3;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12141a;--surface:#1b1e28;--ink:#e9ebf2;--muted:#9aa2b4;--line:#2b303d;
+  --ok:#3cc888;--bad:#ff6b62;--warn:#f0b340;--hl:#4a3e10;--code:#0c0e13;--codeink:#e8ebf3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;background:var(--bg);color:var(--ink)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--c);z-index:50;transition:width .1s}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr)}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 16px;border-right:1px solid var(--line);background:var(--surface)}
+nav.side .brand{font-weight:800;font-size:17px;line-height:1.25;margin-bottom:4px}
+nav.side .sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+nav.side a{display:block;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px}
+nav.side a.l1{font-weight:700;margin-top:10px}
+nav.side a.l2{color:var(--muted);padding-left:22px;font-size:13px}
+nav.side a:hover,nav.side a.on{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink)}
+.theme{margin-top:16px;width:100%}
+main{padding:0 clamp(16px,4vw,56px) 90px;max-width:1000px;width:100%;margin:0 auto}
+@media(max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.side{height:auto;z-index:40;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);align-items:center;white-space:nowrap}
+  nav.side .brand,nav.side .sub,nav.side a.l2{display:none}
+  nav.side a.l1{margin:0;padding:6px 12px}
+  .theme{margin:0;width:auto}
+}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3.6vw,32px);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:20px;margin:36px 0 8px;line-height:1.3}
+h4{font-size:16px;margin:18px 0 4px}
+p{margin:8px 0 12px}
+.hero{padding:48px 0 12px}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:13px}
+.chip.hot{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,var(--surface))}
+section.chap{padding-top:56px;border-top:1px solid var(--line);margin-top:48px}
+section.chap>.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.kicker{color:var(--muted);margin-bottom:16px}
+.card,.analogy,.tip,.warn,.demo,.recap{border-radius:14px;padding:16px 18px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--line)}
+.analogy{background:color-mix(in srgb,var(--c) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 28%,var(--line));border-left:6px solid var(--c)}
+.analogy::before{content:"🧠 Analogi";display:block;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin-bottom:4px}
+.tip{background:color-mix(in srgb,var(--ok) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--ok) 35%,var(--line))}
+.tip::before{content:"💡 Tips ingat";display:block;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+.warn{background:color-mix(in srgb,var(--bad) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line))}
+.warn::before{content:"⚠️ Awas";display:block;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--bad);margin-bottom:4px}
+.recap{background:var(--surface);border:2px dashed var(--line)}
+.recap::before{content:"📌 Intinya";display:block;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+ul,ol{padding-left:22px;margin:8px 0 12px}
+li{margin:4px 0}
+code,.k{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:color-mix(in srgb,var(--ink) 8%,transparent);padding:1px 6px;border-radius:6px}
+pre{background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:12px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px 0}
+pre .c{color:#8fa0c0}pre .kw{color:#7fb4ff}pre .s{color:#9be3a8}pre .n{color:#ffcf7a}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid .card{margin:0}
+.card h4{margin-top:0}
+.big{font-size:28px}
+/* tables */
+.tw{overflow-x:auto}
+table.dt,table.plain{border-collapse:collapse;font-size:14px;width:auto;min-width:0}
+table.plain{width:100%;margin:10px 0}
+table.dt th,table.dt td,table.plain th,table.plain td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.dt th,table.plain th{background:color-mix(in srgb,var(--c) 12%,var(--surface));font-weight:700;white-space:nowrap}
+table.dt th.pk{text-decoration:underline}
+table.dt th.fk{font-style:italic}
+table.dt td{background:var(--surface)}
+table.dt tr.bad td,table.dt td.bad{background:color-mix(in srgb,var(--bad) 22%,var(--surface))}
+table.dt tr.ok td,table.dt td.ok{background:color-mix(in srgb,var(--ok) 22%,var(--surface))}
+table.dt tr.new td,table.dt td.new{animation:flash 1.4s}
+table.dt tr.del td{text-decoration:line-through;opacity:.45}
+table.dt td.dup{color:var(--muted);background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--warn) 18%,transparent) 6px 12px)}
+table.dt td.warnc{background:color-mix(in srgb,var(--warn) 30%,var(--surface))}
+.rel{display:inline-block;vertical-align:top;margin:6px 12px 6px 0;animation:rise .5s both}
+.rel-name{font-weight:800;font-size:13px;margin-bottom:3px;color:var(--c)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes flash{0%{background:var(--hl)}100%{}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes dash{to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* demo */
+.demo{background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 0 var(--line);position:relative;padding-top:34px}
+.demo::before{content:"▶ Demo interaktif";position:absolute;top:10px;left:16px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.stage{min-height:120px;padding:6px 0}
+.cap{background:color-mix(in srgb,var(--c) 8%,var(--bg));border-radius:10px;padding:10px 14px;margin:10px 0;min-height:48px;font-size:15px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn,button.b{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 14px;border-radius:99px;transition:.15s}
+.btn:hover,button.b:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.btn.p,button.b.p{background:var(--c);color:#fff;border-color:var(--c)}
+.btn.sel{background:color-mix(in srgb,var(--c) 18%,var(--surface));border-color:var(--c);font-weight:700}
+.dots{display:inline-flex;gap:5px;margin-left:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+.dots i.on{background:var(--c)}
+select,input[type=number]{font:inherit;font-size:14px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.lbl{font-size:13px;color:var(--muted)}
+/* cells row (file org) */
+.cells{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.cells span{min-width:38px;text-align:center;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:13px;transition:.2s}
+.cells span.cur{background:var(--hl);border-color:var(--warn);transform:scale(1.12)}
+.cells span.hit{background:color-mix(in srgb,var(--ok) 35%,var(--surface));border-color:var(--ok)}
+.panel{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.panel h4{margin:0 0 4px}
+.bucket{display:inline-block;border:1px dashed var(--line);border-radius:10px;padding:4px 8px;margin:3px 6px 3px 0;vertical-align:top}
+.bucket b{display:block;font-size:11px;color:var(--muted)}
+.bucket .cells{margin:2px 0}
+.bucket.cur{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+/* dense/sparse */
+.ds{display:grid;grid-template-columns:minmax(130px,.8fr) 1.6fr;gap:22px;align-items:start}
+@media(max-width:560px){.ds{grid-template-columns:1fr}}
+.ent{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);padding:4px 10px;border-radius:8px;margin:3px 0;font-size:13px;background:var(--surface);transition:.2s}
+.ent.cur{background:var(--hl);border-color:var(--warn)}
+.ent.hit{background:color-mix(in srgb,var(--ok) 35%,var(--surface));border-color:var(--ok)}
+.blk{border:2px solid var(--line);border-radius:10px;padding:4px 6px;margin:6px 0;transition:.2s}
+.blk.cur{border-color:var(--warn)}
+.blk small{color:var(--muted);font-size:11px}
+/* bpt */
+.bpt{position:relative;overflow-x:auto;padding:6px 0 10px}
+.bpt svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.bpt .lvl{display:flex;justify-content:center;gap:16px;margin:30px 0;position:relative;min-width:max-content;padding:0 8px}
+.bn{display:inline-flex;border:2px solid var(--c);border-radius:8px;background:var(--surface);overflow:hidden;transition:.25s}
+.bn.leaf{border-color:var(--ok)}
+.bn span{min-width:34px;padding:5px 8px;text-align:center;border-right:1px solid var(--line);font-size:14px;font-weight:600}
+.bn span:last-child{border-right:0}
+.bn span.e{opacity:.25}
+.bn.on{background:var(--hl);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 45%,transparent)}
+.bn.flash{animation:pop .6s}
+.bn span.hit{background:color-mix(in srgb,var(--ok) 40%,var(--surface))}
+.msg{min-height:44px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--c) 8%,var(--bg));font-size:14px;margin-top:6px}
+/* lock grid */
+.lg{border-collapse:separate;border-spacing:3px;margin:6px 0}
+.lg td,.lg th{padding:5px 12px;border-radius:6px;font-size:13px;text-align:center;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.lg th{background:transparent;border:0;color:var(--muted)}
+.lg td.locked{background:color-mix(in srgb,var(--bad) 28%,var(--surface));border-color:var(--bad)}
+.lg td.pr{outline:3px solid var(--c);outline-offset:1px;position:relative}
+.lg tr.pg td:first-child{border-left:4px solid var(--warn)}
+.pbadge{display:inline-block;font-size:11px;font-weight:800;padding:0 6px;border-radius:99px;background:var(--c);color:#fff;margin-right:4px}
+.res{display:grid;gap:4px;margin-top:8px;font-size:14px}
+/* tx demo */
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border-radius:8px;border:1px solid var(--line);margin:4px 0;font-size:14px;transition:.2s;background:var(--surface)}
+.chk li .ic{width:22px;flex:0 0 22px;text-align:center}
+.chk li.done{background:color-mix(in srgb,var(--ok) 14%,var(--surface));border-color:var(--ok)}
+.chk li.undo{background:color-mix(in srgb,var(--warn) 18%,var(--surface));border-color:var(--warn);text-decoration:line-through}
+.chk li.crash{background:color-mix(in srgb,var(--bad) 16%,var(--surface));border-color:var(--bad);animation:shake .4s}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:700;font-size:13px}
+.badge.ok{background:color-mix(in srgb,var(--ok) 22%,var(--surface));color:var(--ok)}
+.badge.bad{background:color-mix(in srgb,var(--bad) 22%,var(--surface));color:var(--bad)}
+.badge.warn{background:color-mix(in srgb,var(--warn) 25%,var(--surface));color:var(--warn)}
+.log{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--code);color:var(--codeink);padding:10px 12px;border-radius:10px;min-height:120px}
+.log div{animation:rise .3s both}
+.log .u{color:#ffcf7a}
+/* timeline demo */
+.tl{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+@media(max-width:640px){.tl{grid-template-columns:1fr}}
+.tcard{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);transition:.25s;font-size:14px}
+.tcard h4{margin:0 0 4px}
+.tcard.act{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.tcard.wait{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--surface))}
+.tcard.err{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.dbbox{text-align:center;border:3px solid var(--ink);border-radius:14px;padding:10px 18px;min-width:130px;display:flex;flex-direction:column;justify-content:center;background:var(--surface)}
+.dbbox .v{font-size:38px;font-weight:800;line-height:1.1;transition:.3s}
+.dbbox .v.bump{animation:pop .5s}
+.dbbox small{color:var(--muted)}
+.dbbox.badv{border-color:var(--bad)}
+.dbbox.goodv{border-color:var(--ok)}
+/* matrix */
+td.y{background:color-mix(in srgb,var(--ok) 22%,var(--surface));text-align:center}
+td.n{background:color-mix(in srgb,var(--bad) 22%,var(--surface));text-align:center}
+.pipe{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.pipe .ph{flex:1 1 140px;border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:var(--surface);transition:.3s;opacity:.6}
+.pipe .ph.on{border-color:var(--c);opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.pipe .ph.bad{border-color:var(--bad);opacity:1;animation:shake .4s}
+.pipe .ph.ok{border-color:var(--ok);opacity:1}
+.pipe .ph b{display:block}
+.pipe .ph small{color:var(--muted)}
+.ladder{display:grid;gap:0;margin:16px 0}
+.step{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:12px 0;border-left:3px solid var(--c);margin-left:34px;position:relative;padding-left:20px}
+.step::before{content:attr(data-n);position:absolute;left:-36px;top:10px;width:68px;text-align:center;background:var(--c);color:#fff;border-radius:99px;font-weight:800;font-size:13px;padding:3px 0}
+.step>div{grid-column:1/-1;padding-left:0}
+.flow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.flow .fb{padding:8px 14px;border-radius:10px;border:2px solid var(--c);background:var(--surface);font-weight:600;font-size:14px}
+.flow .ar{font-size:22px;color:var(--c);animation:pulse 1.4s infinite}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--surface)}
+.q p{margin:0 0 8px;font-weight:600}
+.q label{display:block;padding:6px 10px;border:1px solid var(--line);border-radius:8px;margin:4px 0;cursor:pointer}
+.q label:hover{background:color-mix(in srgb,var(--c) 8%,var(--surface))}
+.q label.right{background:color-mix(in srgb,var(--ok) 25%,var(--surface));border-color:var(--ok)}
+.q label.wrong{background:color-mix(in srgb,var(--bad) 22%,var(--surface));border-color:var(--bad)}
+.q .why{display:none;font-size:14px;color:var(--muted);margin-top:6px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--surface)}
+summary{cursor:pointer;font-weight:700}
+.fd{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:2px 10px;border-radius:8px;margin:2px 4px 2px 0;border:1px solid var(--line);background:var(--surface)}
+.fd.ffd{border-color:var(--ok);color:var(--ok)}
+.fd.pd{border-color:var(--warn);color:var(--warn)}
+.fd.td{border-color:var(--bad);color:var(--bad)}
+.io{grid-template-columns:1fr auto 1fr;align-items:center}@media(max-width:700px){.io{grid-template-columns:1fr}.io .flow .ar{transform:rotate(90deg)}}
+.rel{max-width:100%}@media(max-width:700px){table.plain{display:block;overflow-x:auto}}
+.c8{--c:#e0702e}.c10{--c:#1f9a8b}.c11{--c:#2f5bea}.c13{--c:#8a4fd6}.c0{--c:#c2185b}
+svg text{fill:var(--ink);font-family:inherit}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="layout">
+<nav class="side" id="nav">
+  <div class="brand">Panduan Belajar<br>Sistem Basis Data</div>
+  <div class="sub">TI0173 · SBD08 – SBD13</div>
+  <a class="l1" href="#peta">🗺️ Peta Belajar</a>
+  <a class="l1" href="#normalisasi">1 · Normalisasi</a>
+  <a class="l2" href="#n-anomali">Kenapa perlu?</a>
+  <a class="l2" href="#n-fd">Functional dependency</a>
+  <a class="l2" href="#n-demo">Demo UNF → 3NF</a>
+  <a class="l1" href="#fisik">2 · Desain Fisik</a>
+  <a class="l2" href="#f-field">Rancangan field</a>
+  <a class="l2" href="#f-file">Organisasi berkas</a>
+  <a class="l1" href="#index">3 · Indexing</a>
+  <a class="l2" href="#i-dense">Dense vs Sparse</a>
+  <a class="l2" href="#i-bpt">B+ Tree</a>
+  <a class="l1" href="#transaksi">4 · Transaksi & Concurrency</a>
+  <a class="l2" href="#t-acid">ACID</a>
+  <a class="l2" href="#t-masalah">3 masalah concurrency</a>
+  <a class="l2" href="#t-lock">Locking & Deadlock</a>
+  <a class="l1" href="#latihan">5 · Latihan & Kuis</a>
+  <a class="l1" href="#ringkas">6 · Contekan Cepat</a>
+  <button class="btn theme" id="themeBtn">🌓 Ganti tema</button>
+</nav>
+<main>
+
+<header class="hero" id="peta">
+  <h1>Panduan Belajar Sistem Basis Data</h1>
+  <p class="lead">Gabungan 5 slide kuliah (SBD08, 09, 10, 11, 13) jadi satu halaman. Tiap konsep dikasih <b>analogi</b>, dan bagian yang berupa <b>alur/proses</b> bisa kamu putar sebagai animasi. Klik tombol ▶ di kotak <i>Demo interaktif</i>.</p>
+  <div class="chips">
+    <span class="chip">📘 SBD08–09 Normalisasi</span>
+    <span class="chip">🏗️ SBD10 Desain Fisik</span>
+    <span class="chip">🔎 SBD11 Indexing</span>
+    <span class="chip">🔐 SBD13 Transaksi</span>
+    <span class="chip hot">📅 Jadwal di slide: 01/12 Kontrol Transaksi Bersama + Tes Kecil 2 · 08/12 Presentasi Tugas · lalu UAS</span>
+  </div>
+
+  <div class="card">
+    <h4>Cerita besarnya: dari data berantakan sampai data aman dipakai ramai-ramai</h4>
+    <div class="flow">
+      <div class="fb">Normalisasi<br><small>tabel rapi, tanpa anomali</small></div><div class="ar">➜</div>
+      <div class="fb">Desain Fisik<br><small>cara menyimpan di disk</small></div><div class="ar">➜</div>
+      <div class="fb">Index<br><small>cari data jadi cepat</small></div><div class="ar">➜</div>
+      <div class="fb">Transaksi<br><small>data tetap benar saat dipakai banyak orang</small></div>
+    </div>
+    <div class="analogy" style="--c:#c2185b">
+      Bayangkan membangun <b>perpustakaan</b>. <b>Normalisasi</b> = menentukan rak dan kategori supaya satu buku punya satu tempat (tidak ada buku ganda). <b>Desain fisik</b> = memilih bahan rak, ukuran ruangan, letak rak di gedung. <b>Index</b> = katalog kartu / daftar isi supaya tidak perlu menyisir semua rak. <b>Transaksi &amp; concurrency</b> = aturan peminjaman supaya dua orang tidak berebut buku yang sama dan catatan peminjaman tidak kacau.
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1. NORMALISASI ============ -->
+<section class="chap c8" id="normalisasi">
+  <span class="tag">Bab 1 · SBD08 &amp; SBD09</span>
+  <h2>Normalisasi: merapikan tabel</h2>
+  <p class="kicker">Teknik untuk menghasilkan sehimpunan tabel (relasi) dengan sifat tertentu. Dikembangkan E.F. (Ted) Codd tahun 1972.</p>
+
+  <div class="analogy">
+    Normalisasi itu seperti <b>merapikan lemari</b>. Lemari berantakan: kaos, celana, dan kaus kaki bercampur di satu laci, dan sepasang kaus kaki yang sama kamu simpan di tiga tempat. Lemari rapi: <i>satu barang punya satu tempat yang jelas</i>. Kalau mau ganti isinya, cukup ubah di satu tempat.
+  </div>
+
+  <div class="grid">
+    <div class="card"><h4>📍 Posisinya</h4>Berada di antara tahap <b>konseptual</b> dan <b>logikal</b> (dari konseptual–logikal–fisikal). Sebagian literatur hanya membedakan logikal–fisikal.</div>
+    <div class="card"><h4>⬆️ Bottom-up</h4>Prosesnya lebih <i>bottom-up</i> daripada top-down: mulai dari data/atribut mentah, lalu disusun jadi tabel yang makin &ldquo;normal&rdquo;.</div>
+    <div class="card"><h4>🧾 Istilah Codd</h4>Codd sering memakai kata <b>tuple</b> daripada row/baris: kumpulan item data terkait yang membentuk satu catatan logis.</div>
+  </div>
+
+  <h3 id="n-anomali">Kenapa perlu normalisasi? Rasakan sendiri anomalinya</h3>
+  <p>Tiga pertanyaan di slide: <i>Kalau Rudi pindah alamat, berapa baris harus diganti? Bisakah menambah pelanggan baru yang belum beli? Kalau transaksi dihapus, datanya ikut hilang?</i> Tujuan normalisasi adalah membuang anomali-anomali ini.</p>
+  <div class="demo" id="d-anomali"></div>
+  <div class="grid">
+    <div class="card"><h4>✏️ Anomali update</h4>Harus ubah data di <b>banyak baris</b>. Satu terlewat → data tidak konsisten.</div>
+    <div class="card"><h4>➕ Anomali insert</h4>Tidak bisa menambah data tertentu <b>tanpa data lain</b> (pelanggan baru harus punya pembelian dulu).</div>
+    <div class="card"><h4>🗑️ Anomali delete</h4><b>Kehilangan data lain</b> saat menghapus sesuatu (hapus pesanan → alamat pelanggan ikut hilang).</div>
+  </div>
+
+  <h3>Tangga normalisasi</h3>
+  <div class="ladder">
+    <div class="step" data-n="UNF"><div><b>Unnormalized</b>: tabel 2D apa adanya. Ciri khas: ada sel yang berisi <i>multivalue</i> (satu sel, banyak nilai).</div></div>
+    <div class="step" data-n="1NF"><div><b>Hilangkan multivalue.</b> Setiap sel bernilai tunggal (atomic), lalu tentukan <i>key</i>.</div></div>
+    <div class="step" data-n="2NF"><div><b>Hilangkan partial dependency.</b> Semua atribut non-kunci harus bergantung pada <u>seluruh</u> kunci utama.</div></div>
+    <div class="step" data-n="3NF"><div><b>Hilangkan transitive dependency.</b> Atribut non-kunci tidak boleh bergantung pada atribut non-kunci lain.</div></div>
+  </div>
+  <div class="tip">Hafalan terkenal: <b>&ldquo;the key (1NF), the whole key (2NF), and nothing but the key (3NF).&rdquo;</b> Setiap atribut harus menggambarkan <i>kunci</i>, seluruh kuncinya, dan tidak lain selain kunci.</div>
+
+  <h3>Bentuk Normal #1 (1NF): satu sel, satu nilai</h3>
+  <div class="analogy">Seperti <b>kotak telur</b>: satu lubang, satu telur. Kalau satu lubang berisi dua telur ("MK01, MK02" dalam satu sel), kamu tidak bisa menghitung atau mencarinya dengan rapi.</div>
+  <p><b>Aturan membentuk 1NF</b> (slide):</p>
+  <ol>
+    <li>Tiap kolom bernilai tunggal (atomic value).</li>
+    <li>Setiap kolom punya nilai bertipe data sama.</li>
+    <li>Tiap kolom punya nama yang unik.</li>
+    <li>Setelah 1NF terbentuk, tentukan identifier/key-nya (prinsip superkey dari materi sebelumnya).</li>
+    <li>Urutan data (baris maupun kolom) tidak masalah.</li>
+  </ol>
+  <p>Kebiasaan baik: letakkan kolom identifier di <b>paling kiri</b>.</p>
+
+  <h3 id="n-fd">Functional Dependency (FD): fondasi 2NF &amp; 3NF</h3>
+  <p><b>X → Y</b> dibaca &ldquo;X menentukan Y&rdquo;: nilai di kolom X menentukan <i>secara unik</i> nilai di kolom Y. Artinya <b>tidak boleh</b> ada dua baris dengan X sama tetapi Y berbeda.</p>
+  <div class="analogy">Nomor KTP → nama pemilik. Kalau kamu tahu nomor KTP, nama pasti satu. Sebaliknya <i>nama → nomor KTP</i> tidak berlaku, karena banyak orang bernama &ldquo;Rudi&rdquo;.</div>
+  <p>Coba sendiri. Pilih X dan Y, lalu lihat baris mana yang melanggar:</p>
+  <div class="demo" id="d-fd"></div>
+
+  <h3>Tiga jenis ketergantungan (dengan analogi)</h3>
+  <div class="grid">
+    <div class="card">
+      <h4><span class="fd ffd">(A,B) → C</span> Full FD</h4>
+      Atribut bergantung pada <b>seluruh</b> kunci komposit. Contoh: <code>(NIM, Kode_MK) → Nilai</code>. Nilai hanya masuk akal kalau tahu <i>siapa</i> dan <i>mata kuliah apa</i>.
+      <div class="analogy" style="margin-bottom:0">Nilai ujian: butuh nama siswa <i>dan</i> mata pelajaran, tidak bisa salah satu.</div>
+    </div>
+    <div class="card">
+      <h4><span class="fd pd">B → C</span> Partial</h4>
+      Atribut hanya bergantung pada <b>sebagian</b> kunci komposit. Contoh: <code>NIM → Nama_Mhs</code>, <code>Kode_MK → Nama_MK</code>. Muncul hanya bila PK-nya komposit.
+      <div class="analogy" style="margin-bottom:0">Di lembar absen (siswa, pelajaran), kamu menulis <i>alamat rumah siswa</i> di setiap baris. Alamat itu milik siswa, bukan milik &ldquo;siswa+pelajaran&rdquo;.</div>
+    </div>
+    <div class="card">
+      <h4><span class="fd td">A → B → C</span> Transitive</h4>
+      C bergantung pada A <b>lewat</b> B, dan B bukan bagian dari identifier. Contoh: <code>Book → Author → Author_Nationality</code>.
+      <div class="analogy" style="margin-bottom:0">Mau tahu kebangsaan penulis sebuah buku? Kamu harus lewat <i>penulisnya</i> dulu. Kebangsaan itu sifat penulis, bukan sifat buku.</div>
+    </div>
+  </div>
+  <p><b>Syarat transitif di slide:</b> A→B dan B→C, asalkan A tidak bergantung pada B atau C, dan identifier-nya hanya A (B bukan bagian dari identifier).</p>
+  <p><b>Contoh generik (A,B,C,D,E):</b> PK = (A,B), ada <span class="fd pd">B → C, D</span>. Solusi: pisah menjadi tabel <code>(A, B, E)</code> dengan <span class="fd ffd">(A,B) → E</span>, dan tabel <code>(B, C, D)</code> dengan <span class="fd">B → C, D</span>.</p>
+
+  <h3 id="n-demo">Demo: dari UNF sampai 3NF, satu per satu</h3>
+  <p>Contoh mahasiswa &amp; mata kuliah. Tekan ▶ Putar atau klik langkah satu per satu, lihat tabel &ldquo;pecah&rdquo; sendiri.</p>
+  <div class="demo" id="d-norm"></div>
+
+  <div class="card">
+    <h4>🧭 Resep praktis menormalisasi (pakai di soal latihan)</h4>
+    <ol>
+      <li>Tulis data sebagai tabel 2D. Cari sel <b>multivalue</b> → pecah jadi baris terpisah (1NF).</li>
+      <li>Tentukan <b>kunci</b> (bisa komposit). Garis bawahi PK.</li>
+      <li>Tulis semua FD. Untuk tiap atribut non-kunci tanya: &ldquo;apakah dia bergantung pada <i>seluruh</i> kunci?&rdquo; Jika hanya sebagian → <b>pisah ke tabel baru</b>, bawa kunci sebagian itu sebagai PK (2NF).</li>
+      <li>Tanya: &ldquo;apakah ada atribut non-kunci yang menentukan atribut non-kunci lain?&rdquo; Jika ya → <b>pisah</b>; atribut penentu tetap di tabel lama sebagai <b>FK</b> (3NF).</li>
+      <li>Tandai PK dan FK di tiap tabel, lalu gambar ERD logikalnya.</li>
+    </ol>
+  </div>
+
+  <div class="warn">Di slide dependency diagram: sebuah tabel bisa <b>2NF ✅ tetapi 3NF ❌</b> (masih ada transitif). Selalu cek kedua syarat, jangan berhenti di 2NF.</div>
+  <p><b>Denormalisasi</b> (Latihan Mandiri 4) adalah kebalikannya: menggabungkan lagi tabel menjadi flat file 2D, misalnya KHS berisi <code>nim, nama, kodeKelasMtk, namaMtk, sks, nilai, ips</code>. Enak dibaca/dilaporkan, tetapi membawa kembali redundansi.</p>
+
+  <div class="recap"><b>Tujuan normalisasi:</b> tidak ada data ganda (redundansi), tidak ada anomali insert/update/delete, data konsisten dan efisien diolah. Caranya: analisis <b>functional dependency</b> (siapa menentukan siapa). Pelajaran terpenting: <i>kalau kamu tidak bisa bilang &ldquo;atribut ini milik kunci yang mana&rdquo;, tabelnya belum normal.</i></div>
+</section>
+
+<!-- ============ 2. DESAIN FISIK ============ -->
+<section class="chap c10" id="fisik">
+  <span class="tag">Bab 2 · SBD10</span>
+  <h2>Perancangan Basis Data Fisik</h2>
+  <p class="kicker">Menerjemahkan deskripsi logis data menjadi spesifikasi teknis untuk menyimpan dan mengambil data.</p>
+
+  <div class="analogy">
+    <b>Logical = denah rumah</b> (apa saja ruangannya: kamar, dapur, kamar mandi). <b>Physical = gambar konstruksi</b> (bahan dinding, ukuran pipa, letak kabel). Di slide: <i>logical berhubungan dengan <b>what</b>, physical berhubungan dengan <b>how</b></i>.
+  </div>
+
+  <h3>Alur proses perancangan fisik</h3>
+  <p>Hasil normalisasi + informasi kebutuhan masuk, keputusan teknis keluar. Panah di bawah berdenyut menandakan arah alurnya.</p>
+  <div class="card">
+    <div class="two io">
+      <div><h4>📥 Input</h4><ul>
+        <li>Relasi yang sudah dinormalisasi</li>
+        <li>Definisi atribut</li>
+        <li>Perkiraan volume data</li>
+        <li>Harapan waktu respons</li>
+        <li>Kebutuhan keamanan, backup/restore</li>
+        <li>Harapan integritas</li>
+        <li>Teknologi DBMS yang dipakai</li></ul></div>
+      <div class="flow" style="flex-direction:column"><div class="ar">➜</div></div>
+      <div><h4>📤 Keputusan</h4><ul>
+        <li>Tipe data atribut</li>
+        <li>Deskripsi record fisik (tak selalu sama dengan desain logis)</li>
+        <li>Organisasi berkas</li>
+        <li>Indeks &amp; arsitektur database</li>
+        <li>Pengoptimalan kueri</li></ul></div>
+    </div>
+  </div>
+  <p><b>Sasaran:</b> desain penyimpanan yang memberi <b>kinerja memadai</b> dan menjamin <b>integritas, keamanan, dan pemulihan</b>. Desain fisik juga harus mempertimbangkan arsitektur fisik DBMS yang dipakai (mis. MySQL/MariaDB), bukan hanya model konseptual.</p>
+
+  <h3 id="f-field">Perancangan field</h3>
+  <p><b>Field</b> = unit terkecil data aplikasi yang dikenali perangkat lunak sistem. Yang diputuskan: <b>tipe data</b>; pengkodean, kompresi, enkripsi; pengendalian integritas data.</p>
+  <div class="grid">
+    <div class="card"><h4>🔤 String</h4><code>CHAR</code> panjang tetap, <code>VARCHAR</code> panjang berubah, <code>TEXT</code> teks panjang</div>
+    <div class="card"><h4>🔢 Numerik</h4><code>INT</code>, <code>DECIMAL(p,s)</code> untuk uang (presisi), <code>FLOAT</code></div>
+    <div class="card"><h4>📅 Tanggal &amp; waktu</h4><code>DATE</code>, <code>TIME</code>, <code>DATETIME</code>, <code>TIMESTAMP</code></div>
+  </div>
+  <p class="lbl">Catatan: slide menampilkan tabel tipe data MySQL berupa gambar (string, numeric, date/time). Daftar di atas hanya contoh yang paling sering dipakai; selalu cocokkan dengan DBMS yang kamu pilih (syarat Project 3 Milestone 2).</p>
+
+  <h4>Kontrol integritas data pada field</h4>
+  <div class="grid">
+    <div class="card"><b>Nilai default</b><br>Nilai yang diasumsikan bila tidak ada nilai eksplisit.</div>
+    <div class="card"><b>Kontrol rentang</b><br>Batasan nilai yang diperbolehkan (aturan validasi).</div>
+    <div class="card"><b>Kontrol NULL</b><br>Boleh atau dilarang kosong.</div>
+    <div class="card"><b>Referential integrity</b><br>FK harus cocok dengan PK yang ada.</div>
+  </div>
+<pre><span class="kw">CREATE TABLE</span> produk (
+  kode      <span class="kw">VARCHAR</span>(10)  <span class="kw">PRIMARY KEY</span>,         <span class="c">-- kunci utama, otomatis ber-index</span>
+  nama      <span class="kw">VARCHAR</span>(80)  <span class="kw">NOT NULL</span>,            <span class="c">-- kontrol NULL</span>
+  stok      <span class="kw">INT</span>          <span class="kw">DEFAULT</span> <span class="n">0</span> <span class="kw">CHECK</span> (stok &gt;= <span class="n">0</span>), <span class="c">-- default + kontrol rentang</span>
+  id_kat    <span class="kw">INT</span>,
+  <span class="kw">FOREIGN KEY</span> (id_kat) <span class="kw">REFERENCES</span> kategori(id) <span class="c">-- referential integrity</span>
+);</pre>
+
+  <h3 id="f-file">Organisasi berkas: cara menaruh record di disk</h3>
+  <p><b>Berkas fisik</b> = bagian memori sekunder yang dialokasikan untuk menyimpan catatan fisik. <b>Tablespace</b> = unit penyimpanan logis tempat data beberapa tabel/view/objek bisa disimpan. <b>Organisasi berkas</b> = teknik mengatur catatan file secara fisik di penyimpanan sekunder. Ada tiga jenis:</p>
+  <div class="grid">
+    <div class="card"><h4>1. Sekuensial</h4>Disimpan berurutan menurut kunci utama. Kalau diurutkan, tiap insert/delete harus <b>urut ulang</b>. Kalau tidak diurutkan, rata-rata cari = <b>n/2</b>.
+      <div class="analogy" style="margin-bottom:0">Membaca daftar hadir dari baris paling atas satu per satu.</div></div>
+    <div class="card"><h4>2. Terindeks</h4>Ada indeks (tabel/struktur data) untuk menemukan lokasi record. Pencarian pakai tree search: rata-rata = <b>kedalaman tree</b>. PK otomatis diindeks; field lain = <i>secondary key</i>.
+      <div class="analogy" style="margin-bottom:0">Buka daftar isi buku, langsung lompat ke halaman.</div></div>
+    <div class="card"><h4>3. Hashed</h4>Algoritma hash (biasanya sisa pembagian/modulo) menentukan posisi record. Record dengan posisi sama dikelompokkan dalam daftar.
+      <div class="analogy" style="margin-bottom:0">Lemari arsip berlaci: nomor laci dihitung dari rumus, jadi langsung ke laci yang benar.</div></div>
+  </div>
+  <p>Lihat bedanya langsung. Cari satu angka di 10 record dan bandingkan jumlah langkahnya:</p>
+  <div class="demo" id="d-file"></div>
+
+  <p><b>Faktor memilih organisasi berkas:</b> pengambilan &amp; throughput cepat · pemanfaatan ruang efisien · perlindungan dari kegagalan/kehilangan data · minim reorganisasi · bisa menampung pertumbuhan · aman dari penggunaan tak sah.</p>
+  <p><b>Join index</b> mempercepat operasi join: (a) untuk kolom non-key, (b) untuk pencocokan FK dengan PK.</p>
+
+  <h3>Kapan sebuah kolom layak diberi index? (9 aturan slide)</h3>
+  <div class="grid">
+    <div class="card">✅ <b>1.</b> Pakai pada tabel yang <b>besar</b>.</div>
+    <div class="card">✅ <b>2.</b> Indeks <b>primary key</b> tiap tabel.</div>
+    <div class="card">✅ <b>3.</b> Field yang sering di klausa <code>WHERE</code>.</div>
+    <div class="card">✅ <b>4.</b> Field di <code>ORDER BY</code> dan <code>GROUP BY</code>.</div>
+    <div class="card">✅ <b>5.</b> Jika ada <b>&gt;100 nilai berbeda</b>; jangan bila <b>&lt;30</b>.</div>
+    <div class="card">⚠️ <b>6.</b> Hindari field bernilai panjang (atau kompres dulu).</div>
+    <div class="card">⚠️ <b>7.</b> Kalau kunci dipakai menentukan lokasi, pakai pengganti (mis. nomor urut) agar tersebar merata.</div>
+    <div class="card">⚠️ <b>8.</b> DBMS membatasi jumlah indeks per tabel &amp; byte per field.</div>
+    <div class="card">⚠️ <b>9.</b> Hati-hati dengan kolom <b>NULL</b>: banyak DBMS tak mengenalinya di pencarian index.</div>
+  </div>
+  <p><b>Optimalisasi query:</b> pemrosesan query paralel (sistem multiprosesor); penulis query bisa mengesampingkan optimasi otomatis; data warehouse dikonfigurasi untuk performa query.</p>
+
+  <div class="card">
+    <h4>🎯 Tugas Project 3 yang terkait</h4>
+    <ul>
+      <li><b>Milestone 1</b>: Physical diagram, ERD final/physical + rancangan Data Dictionary (BAB 4).</li>
+      <li><b>Milestone 2</b>: Pilih DBMS (wajib melibatkan trigger &amp; stored procedure/function), tipe data sesuai DBMS, DDL &amp; DML (min. 10 row master, 50 row transaksi).</li>
+      <li><b>Milestone 3</b>: Tentukan kolom yang perlu di-index berdasar seberapa sering dipakai mencari; tulis keterangannya di Data Dictionary.</li>
+      <li><b>Milestone 4</b>: Semua tabel tambahan ada di diagram physical; trigger, stored procedure &amp; function; tunjukkan <code>CREATE INDEX</code>; query pelaporan.</li>
+    </ul>
+  </div>
+  <div class="recap">Desain fisik menjawab <b>&ldquo;bagaimana&rdquo;</b>: tipe data, integritas field, cara menaruh record (sekuensial / terindeks / hash), dan index mana yang layak dibuat. Tujuannya: kinerja cukup + data tetap benar, aman, bisa dipulihkan.</div>
+</section>
+
+<!-- ============ 3. INDEX ============ -->
+<section class="chap c11" id="index">
+  <span class="tag">Bab 3 · SBD11</span>
+  <h2>Pengindeksan Basis Data</h2>
+  <p class="kicker">Tujuan: paham fungsi index, model dasar index, dan algoritma dasar B+ Tree.</p>
+
+  <div class="analogy">
+    Index tabel = <b>indeks di bagian belakang buku</b>. Kamu cari kata &ldquo;Normalisasi&rdquo;, dapat nomor halaman, lalu langsung buka. Tanpa index kamu harus membuka buku <b>halaman demi halaman</b> (full table scan). Index lebih efisien karena datanya <b>terurut</b> dan <b>ukurannya lebih kecil</b>.
+  </div>
+
+  <h3>Konsep dasar</h3>
+  <div class="grid">
+    <div class="card"><h4>🔑 Search key</h4>Atribut yang dipakai mencari record (kata yang kamu cari di indeks buku).</div>
+    <div class="card"><h4>🗂️ Index file</h4>Berisi record berbentuk <code>[search-key | pointer]</code>. Ukurannya biasanya lebih kecil daripada file data.</div>
+    <div class="card"><h4>➡️ Pointer</h4>Penunjuk lokasi record asli (nomor halaman di indeks buku).</div>
+  </div>
+  <p><b>Kriteria menilai sebuah index:</b> <i>access time</i> (waktu cari), <i>insertion time</i>, <i>deletion time</i>, dan <i>space overhead</i> (ruang tambahan). <b>Dua tipe:</b> <b>Ordered index</b> (search key tersimpan berurutan) dan <b>Hash index</b> (search key disebar pakai fungsi hash).</p>
+
+  <h4>Data sparsity: seberapa beragam isi kolom?</h4>
+  <div class="grid">
+    <div class="card"><b>Sparsitas rendah</b> (sedikit nilai berbeda), misalnya jenis kelamin (L/P). <br>❌ Kurang cocok di-index.</div>
+    <div class="card"><b>Sparsitas tinggi</b> (banyak nilai berbeda), misalnya tanggal lahir. <br>✅ Cocok di-index.</div>
+  </div>
+  <div class="analogy">Daftar isi yang isinya cuma dua entri (&ldquo;Laki-laki: halaman 1–500&rdquo; dan &ldquo;Perempuan: halaman 1–500&rdquo;) tidak membantu apa-apa. Daftar isi yang <i>spesifik</i> (tiap tanggal lahir menunjuk 1–2 orang) baru berguna.</div>
+
+  <div class="grid">
+    <div class="card">
+      <h4>✅ Butuh index bila…</h4>
+      <ul><li>Sering <code>WHERE</code> pada kolom itu</li><li>Sering <code>JOIN</code></li><li>Sering <code>ORDER BY</code> / <code>GROUP BY</code></li><li>Tabel besar (&gt; 50.000–100.000 row)</li><li>Pencarian mulai terasa lambat</li></ul>
+    </div>
+    <div class="card">
+      <h4>❌ Tidak butuh index bila…</h4>
+      <ul><li>Kolom jarang dipakai mencari</li><li>Sering berubah (counter, status)</li><li>Nilai sedikit/repetitif (gender)</li><li>Tabel sangat kecil (&lt; 10.000 row)</li><li>Tipe LOB: <code>TEXT</code>, <code>BLOB</code></li></ul>
+    </div>
+  </div>
+  <div class="warn">Index mempercepat <b>baca</b> tetapi menambah beban saat <code>INSERT/UPDATE/DELETE</code> (index ikut diperbarui). Seperti indeks buku yang harus disusun ulang setiap kamu menambah halaman. Tidak semua kolom harus di-index; <b>desain index harus bijak</b>.</div>
+
+  <h3>Ordered index: primary vs secondary</h3>
+  <div class="grid">
+    <div class="card"><h4>Primary (clustering)</h4>Urutan search key = urutan data di file. Biasanya primary key, otomatis dibuat; hanya boleh <b>1</b>.
+      <div class="analogy" style="margin-bottom:0">Kamus: kata-katanya <i>memang</i> tersusun A–Z di halamannya.</div></div>
+    <div class="card"><h4>Secondary (non-clustering)</h4>Urutan search key <b>berbeda</b> dengan urutan data. Untuk FK, unique, atau kolom lain yang sering dicari; boleh <b>banyak</b>.
+      <div class="analogy" style="margin-bottom:0">Indeks tambahan &ldquo;nama tokoh&rdquo; di belakang buku sejarah: urutannya A–Z, sedangkan isi bukunya urut tahun.</div></div>
+  </div>
+  <p><b>Index-sequential file</b> = file sekuensial terurut dengan primary index. Secondary index punya satu item per nilai search-key; item menunjuk tempat berisi pointer ke record sebenarnya.</p>
+
+  <h3 id="i-dense">Dense vs Sparse index (animasi pencarian)</h3>
+  <div class="grid">
+    <div class="card"><h4>Dense</h4>Ada <b>satu item index untuk setiap</b> nilai search key. Berisi nilai key + pointer ke record. Umumnya <b>lebih cepat</b>.</div>
+    <div class="card"><h4>Sparse</h4>Item index hanya untuk <b>beberapa record</b> (mis. satu per blok). Cari K: temukan item dengan key terbesar yang tidak melebihi K, lalu <b>scan data</b> dari situ. Hanya bisa bila data terurut (clustering).</div>
+  </div>
+  <div class="analogy">Dense = kamus yang mencantumkan <b>setiap kata</b> di indeks. Sparse = kamus dengan <b>kata panduan di pojok atas tiap halaman</b> (&ldquo;apel … apotek&rdquo;): kamu buka halaman yang tepat, lalu telusuri halaman itu saja.</div>
+  <p>Data contoh (latihan slide, 3 record per blok, diurutkan menurut NIM). Pilih NIM yang dicari dan jenis index:</p>
+  <div class="demo" id="d-dense"></div>
+  <p><b>Kenapa sparse lebih murah perawatannya?</b> Saat insert, <i>tidak ada perubahan</i> kecuali blok baru terbentuk. Saat delete, index hanya diubah bila yang dihapus adalah record yang ditunjuk index. Dense harus menambah/menghapus item index tiap kali nilai key baru muncul/hilang. <b>Kompromi bagus:</b> sparse dengan satu entri per blok, berisi search key terkecil di blok itu: biaya terbesar hanya membawa satu blok ke memori, dan ukuran index tetap kecil.</p>
+
+  <h4>Multilevel index: index dari index</h4>
+  <div class="card">
+    <p style="margin-top:0">Masalah: 100.000 record, 10 per blok, satu item index per blok → <b>10.000 item index</b>. Kalau index sendiri terlalu besar untuk memori, pencarian jadi mahal. Solusi: simpan primary index di disk sebagai file sekuensial lalu buat <b>sparse index lagi di atasnya</b> (<i>outer index</i>; yang bawah disebut <i>inner index</i>). Boleh bertingkat lagi kalau masih terlalu besar.</p>
+    <div class="flow"><div class="fb">Outer index<br><small>kecil, di memori</small></div><div class="ar">➜</div><div class="fb">Inner index<br><small>primary index di disk</small></div><div class="ar">➜</div><div class="fb">Blok data<br><small>record asli</small></div></div>
+    <div class="analogy" style="margin-bottom:0">Perpustakaan besar: papan petunjuk lantai (outer) → label lorong (inner) → rak buku (data). Tiga langkah pendek menggantikan keliling seluruh gedung.</div>
+  </div>
+
+  <h3>Composite index &amp; aturan &ldquo;paling kiri&rdquo;</h3>
+  <p>Index dari lebih dari satu kolom, misalnya <code>INDEX (A, B, C)</code>. DBMS menyimpan urutan menurut urutan kolom dalam index. Dipakai untuk kondisi pada A; A dan B; A, B dan C. <b>Tidak</b> dipakai bila hanya B atau hanya C.</p>
+  <div class="analogy"><b>Buku telepon</b> diurutkan Nama Belakang, lalu Nama Depan. Cari &ldquo;Santoso&rdquo; → mudah. Cari &ldquo;Santoso, Budi&rdquo; → lebih mudah lagi. Cari semua orang bernama depan &ldquo;Budi&rdquo; saja → tidak ada gunanya, kamu harus baca seluruh buku.</div>
+  <div class="demo" id="d-comp"></div>
+
+  <h3>Melihat index bekerja: <code>EXPLAIN</code></h3>
+<pre><span class="kw">EXPLAIN SELECT</span> nama_pemain <span class="kw">FROM</span> pemain <span class="kw">WHERE</span> nama_pemain <span class="kw">LIKE</span> <span class="s">'%Gloria%'</span>;</pre>
+  <table class="plain">
+    <tr><th>Kolom</th><th>Artinya</th></tr>
+    <tr><td><code>id</code></td><td>Nomor urutan langkah eksekusi query</td></tr>
+    <tr><td><code>select_type</code></td><td>Jenis SELECT (SIMPLE, PRIMARY, SUBQUERY, dsb.)</td></tr>
+    <tr><td><code>table</code></td><td>Tabel mana yang diakses</td></tr>
+    <tr><td><code>type</code></td><td><b>Jenis akses</b> (ref, index, ALL, const, dll.): <i>paling penting</i></td></tr>
+    <tr><td><code>possible_keys</code></td><td>Index-index yang mungkin bisa dipakai</td></tr>
+    <tr><td><code>key</code></td><td>Index yang betul-betul dipakai</td></tr>
+    <tr><td><code>key_len</code></td><td>Panjang index yang digunakan</td></tr>
+    <tr><td><code>ref</code></td><td>Tipe perbandingan ke index</td></tr>
+    <tr><td><code>rows</code></td><td>Estimasi jumlah baris yang akan dibaca</td></tr>
+    <tr><td><code>Extra</code></td><td>Info tambahan (Using index, Using where, Using filesort, dll.)</td></tr>
+  </table>
+  <p class="lbl">Tambahan di luar slide: di MySQL/MariaDB, <code>type = ALL</code> artinya membaca seluruh tabel (paling lambat). Perhatikan juga tanda <code>%</code> di <i>depan</i> kata (<code>'%Gloria%'</code>): index B-tree umumnya tidak bisa dipakai karena awal kata tidak diketahui, seperti mencari kata di kamus yang hanya kamu tahu <i>tengah</i>-nya.</p>
+
+  <h3 id="i-bpt">B+ Tree: index yang tetap rapi walau data terus berubah</h3>
+  <p>Kelemahan index-sequential: kinerja menurun seiring file bertumbuh. <b>B+ Tree</b> menjaga efisiensi walau sering insert/delete, dengan harga biaya tambah/hapus dan ruang ekstra. Ia adalah <b>balanced tree</b>: setiap jalur dari root ke daun <b>sama panjang</b>.</p>
+  <div class="analogy">Seperti <b>struktur direktori rapi</b>: root = papan petunjuk gedung; node tengah = petunjuk lantai/lorong; <b>daun</b> = rak berisi kunci + pointer ke data, dan antar rak daun tersambung berurutan (cocok untuk membaca rentang). Pohon ini selalu <i>seimbang</i>, jadi tidak ada &ldquo;lorong&rdquo; yang jauh lebih dalam dari lainnya.</div>
+  <div class="grid">
+    <div class="card"><h4>🍃 Node daun</h4>Berisi key terurut + pointer ke record; pointer terakhir menunjuk daun berikutnya. Isi daun: antara <code>⌈(n−1)/2⌉</code> dan <code>n−1</code> key.</div>
+    <div class="card"><h4>🌿 Node bukan daun</h4>Multi-level sparse index untuk daun. Punya antara <code>⌈n/2⌉</code> dan <code>n</code> anak (root minimal 2 anak).</div>
+    <div class="card"><h4>📏 Contoh n = 5</h4>Daun: 2–4 key. Non-daun selain root: 3–5 anak. Root: ≥ 2 anak.</div>
+  </div>
+  <p>Mainkan sendiri. Di bawah dipakai <b>n = 4</b> (maks 3 key per node). Masukkan angka dan lihat pohonnya tumbuh, terutama saat <b>split</b>:</p>
+  <div class="demo" id="d-bpt"></div>
+
+  <div class="grid">
+    <div class="card"><h4>🔍 Cari key k</h4>Mulai dari root → pilih anak sesuai posisi k di antara key node → turun sampai daun → bila ada Ki = k, ikuti pointer ke record; kalau tidak, record tidak ada.</div>
+    <div class="card"><h4>➕ Insert</h4>Temukan daun L. Muat → selesai. Penuh → <b>split</b>: sebar ulang, <b>copy up</b> key tengah ke induk (daun), atau <b>push up</b> (node index). Bisa rekursif; split root menambah tinggi pohon.</div>
+    <div class="card"><h4>➖ Delete</h4>Hapus entri di daun. Masih ≥ separuh penuh → selesai. Kurang → coba <b>redistribusi</b> (pinjam dari sibling); gagal → <b>merge</b> dengan sibling lalu hapus entri di induk.</div>
+  </div>
+  <div class="tip">Beda split daun vs node index: <b>daun → COPY up</b> (key tengah tetap ada di daun, karena data aslinya hanya ada di daun) · <b>node index → PUSH up</b> (key tengah naik, tidak tersisa di bawah).</div>
+  <p><b>Latihan SGD:</b> bangun B+ Tree (n=3) untuk data NIM contoh; lalu B-Tree order 4 (bukan B+) dengan insert 1,4,7,10,17,21,31,25,19,20,28,42 dan delete 7,28,25. Boleh pakai visualisasi <i>cs.usfca.edu/~galles/visualization</i> (BTree &amp; BPlusTree) untuk membandingkan.</p>
+
+  <div class="recap">Index = jalan pintas pencarian: <b>search key + pointer</b>. Cocok untuk kolom besar &amp; beragam &amp; sering dicari. <b>Dense</b> = 1 entri per record (cepat, boros); <b>sparse</b> = 1 entri per blok (hemat). Data besar → <b>multilevel</b> / <b>B+ Tree</b> (seimbang, split saat penuh). Composite index mengikuti aturan <b>kolom paling kiri</b>.</div>
+</section>
+
+<!-- ============ 4. TRANSAKSI ============ -->
+<section class="chap c13" id="transaksi">
+  <span class="tag">Bab 4 · SBD13</span>
+  <h2>Transaksi &amp; Concurrency Control</h2>
+  <p class="kicker">Transaksi DB mewakili transaksi nyata: beli produk, registrasi mata kuliah, debet/kredit rekening bank.</p>
+
+  <div class="analogy">
+    Transaksi = <b>transfer uang lewat ATM</b>. Ada dua langkah: potong saldo A, tambah saldo B. Kalau listrik mati di tengah, <i>tidak boleh</i> uang A berkurang tapi B tidak bertambah. Transaksi adalah paket <b>&ldquo;semua berhasil atau semua dibatalkan&rdquo;</b>, tidak ada setengah jalan.
+  </div>
+  <p><b>Definisi:</b> transaksi adalah setiap aksi yang <i>membaca dari dan menulis ke</i> DB; dapat berisi gabungan <code>SELECT</code>, <code>UPDATE</code>, <code>INSERT</code>, <code>DELETE</code>. Ia adalah <b>unit logika kerja</b> yang harus seluruhnya sukses atau seluruhnya dibatalkan.</p>
+
+  <h3>Contoh di slide: penjualan satu produk</h3>
+  <p>Satu penjualan menyentuh beberapa tabel: buat invoice, kurangi stok, catat transaksi akun, perbarui saldo pelanggan. Putar dua skenario (sukses vs mati listrik) dan lihat <b>transaction log</b> bekerja:</p>
+  <div class="demo" id="d-tx"></div>
+  <p>Kalau hanya sebagian jalan, DB jadi <b>inkonsisten</b>: invoice &amp; stok sudah berubah, tapi pelanggan tidak ditagih. DBMS dengan <i>transaction management</i> akan <code>ROLLBACK</code> ke kondisi konsisten sebelumnya.</p>
+<pre><span class="kw">BEGIN TRANSACTION</span>;
+  <span class="kw">INSERT INTO</span> invoice <span class="kw">VALUES</span>(<span class="n">1009</span>, <span class="n">10016</span>, <span class="s">'23-Nov-2015'</span>, <span class="n">256.99</span>, <span class="n">20.56</span>, <span class="n">277.55</span>, <span class="s">'cred'</span>, <span class="n">0.00</span>, <span class="n">277.55</span>);
+  <span class="kw">INSERT INTO</span> line    <span class="kw">VALUES</span>(<span class="n">1009</span>, <span class="n">1</span>, <span class="s">'89-WRE-Q'</span>, <span class="n">1</span>, <span class="n">256.99</span>, <span class="n">256.99</span>);
+  <span class="kw">UPDATE</span> product <span class="kw">SET</span> prod_qoh = prod_qoh - <span class="n">1</span> <span class="kw">WHERE</span> prod_code = <span class="s">'89-WRE-Q'</span>;
+  <span class="kw">UPDATE</span> customer <span class="kw">SET</span> cust_balance = cust_balance + <span class="n">277.55</span> <span class="kw">WHERE</span> cust_number = <span class="n">10016</span>;
+  <span class="kw">INSERT INTO</span> acct_transaction <span class="kw">VALUES</span>(<span class="n">10007</span>, <span class="s">'23-Nov-2015'</span>, <span class="n">10016</span>, <span class="s">'charge'</span>, <span class="n">277.55</span>);
+<span class="kw">COMMIT</span>;  <span class="c">-- semua perubahan jadi permanen. Kalau tidak pernah sampai COMMIT → ROLLBACK otomatis</span></pre>
+  <div class="warn">DBMS menjamin transaksinya <i>selesai utuh</i>, tetapi <b>tidak menjamin SQL-nya benar secara bisnis</b>. Jual 10 unit tapi ditulis <code>prod_qoh = prod_qoh <b>+</b> 10</code>? Sintaks benar, DBMS sukses menjalankan, hasilnya salah. Tanggung jawab itu ada di desainer &amp; developer DB.</div>
+
+  <h3 id="t-acid">ACID(S): lima sifat wajib transaksi</h3>
+  <div class="grid">
+    <div class="card"><h4>⚛️ Atomicity</h4>Semua operasi sukses, atau batalkan semua. Satu unit tak terbagi.
+      <div class="analogy" style="margin-bottom:0">Pesan paket makan: nasi + lauk + minum. Tidak ada &ldquo;nasi doang&rdquo;.</div></div>
+    <div class="card"><h4>⚖️ Consistency</h4>Sebelum dan sesudah transaksi, DB harus konsisten.
+      <div class="analogy" style="margin-bottom:0">Neraca seimbang: total uang di bank sama sebelum dan sesudah transfer.</div></div>
+    <div class="card"><h4>🚪 Isolation</h4>Saat data dipakai satu transaksi, transaksi lain tidak boleh memakainya (setengah jadi).
+      <div class="analogy" style="margin-bottom:0">Bilik ujian / kamar pas: orang lain tak melihat coret-coretanmu.</div></div>
+    <div class="card"><h4>🔒 Durability</h4>Begitu <code>COMMIT</code>, tidak bisa dibatalkan apa pun yang terjadi.
+      <div class="analogy" style="margin-bottom:0">Nota yang sudah dicap &amp; diarsipkan: listrik padam pun catatannya tetap ada.</div></div>
+    <div class="card"><h4>🔀 Serializability</h4>Jadwal eksekusi bersamaan menghasilkan hasil yang sama seperti jika dijalankan satu per satu.
+      <div class="analogy" style="margin-bottom:0">Banyak loket kasir, tapi hasil akhirnya sama seperti kalau semua antre di satu loket.</div></div>
+  </div>
+  <div class="tip">DB <b>single-user</b>: isolation &amp; serializability otomatis aman (hanya satu transaksi sekali waktu), tapi <b>A, C, D</b> tetap perlu untuk listrik mati/gangguan sistem. DB <b>multi-user</b>: <b>semua</b> sifat harus jalan.</div>
+
+  <h3>Manajemen transaksi SQL &amp; Transaction Log</h3>
+  <ul>
+    <li>Standar ANSI: <b>COMMIT</b> (simpan permanen, otomatis mengakhiri transaksi) dan <b>ROLLBACK</b> (batalkan semua, kembali ke kondisi konsisten semula). Program berhenti abnormal / tidak pernah menemui COMMIT → selalu <b>ROLLBACK</b>.</li>
+    <li>Transaksi diawali <code>BEGIN</code> atau <code>SET TRANSACTION</code>.</li>
+    <li><b>Transaction log</b> menyimpan semua perubahan DB: penanda awal transaksi; per operasi (I/U/D), tabel yang terpengaruh, nilai <i>sebelum</i> dan <i>sesudah</i>, pointer ke log sebelum/sesudahnya; lalu penutup (COMMIT).</li>
+    <li>Saat kegagalan sistem: DBMS memeriksa log, <b>rollback</b> transaksi yang belum commit, dan menulis ulang yang sudah sukses tetapi belum tertulis fisik di DB. <code>ROLLBACK</code> biasa hanya membatalkan transaksi tersebut; yang sudah commit tidak ikut dibatalkan.</li>
+    <li>Log disimpan di file khusus terpisah dari file DB, sering dipetakan ke beberapa disk (RAID) karena datanya kritis.</li>
+  </ul>
+  <div class="analogy">Log = <b>buku harian kasir</b> yang selalu dicatat <i>sebelum</i> uang berpindah: &ldquo;laci tadinya 100, jadi 90&rdquo;. Kalau ada kekacauan, tinggal baca buku harian untuk mengembalikan atau menyelesaikan pekerjaan.</div>
+
+  <h3 id="t-masalah">Concurrency control: banyak transaksi, satu data</h3>
+  <p><b>Concurrency control (CC)</b> = koordinasi eksekusi transaksi yang simultan di DB multiuser. Tujuannya memastikan <b>serialisabilitas</b>. Tanpa CC ada tiga masalah utama. Ketiganya dicontohkan dengan tabel PRODUCT: <code>PROD_QOH = 35</code>, T1 beli +100, T2 jual −30. Hasil benar = <b>105</b>.</p>
+
+  <h4>① Lost update: pembaruan hilang tertimpa</h4>
+  <div class="analogy">Dua orang membuka <b>dokumen yang sama</b> dari salinan lama, masing-masing mengedit lalu menyimpan. Yang menyimpan terakhir <i>menimpa</i> hasil yang pertama, seolah pekerjaan pertama tidak pernah ada.</div>
+  <div class="demo" id="d-lost"></div>
+
+  <h4>② Uncommitted data: membaca data yang kemudian dibatalkan</h4>
+  <div class="analogy">Kamu menghitung dari <b>draf</b> catatan temanmu, lalu temanmu merobek drafnya (rollback). Hitunganmu dibangun di atas angka yang tidak pernah resmi ada. Ini melanggar sifat <b>Isolation</b>.</div>
+  <div class="demo" id="d-dirty"></div>
+
+  <h4>③ Inconsistent retrievals: baca setengah-lama setengah-baru</h4>
+  <div class="analogy">Kamu menghitung total uang di beberapa laci kasir sambil temanmu memindahkan uang antar laci. Laci pertama kamu hitung <i>sebelum</i> dipindah, laci kedua <i>sesudah</i>: uang yang sama terhitung dua kali (atau hilang).</div>
+  <div class="demo" id="d-incons"></div>
+  <p class="lbl">Angka di demo ini ilustrasi; yang penting pola kejadiannya: <code>SELECT SUM(prod_qoh)</code> berjalan saat transaksi lain memindahkan 10 unit dari produk 1558-QW1 ke 1546-QQ2.</p>
+
+  <h3>Scheduler &amp; serializable schedule</h3>
+  <ul>
+    <li>DB selalu melewati <b>inkonsistensi sementara</b> selama transaksi yang mengubah banyak tabel/row berjalan (komputer mengerjakan operasi serial). Yang berbahaya adalah ketika transaksi lain <i>mengintip</i> keadaan sementara itu.</li>
+    <li><b>Scheduler</b> = proses khusus DBMS yang menentukan urutan operasi antar transaksi concurrent; ia <i>menyisipkan (interleave)</i> operasi demi menjaga serialisabilitas &amp; isolasi.</li>
+    <li><b>Serializable schedule</b> = jadwal interleaved yang hasilnya <b>sama</b> dengan eksekusi serial. Transaksi yang tak bisa diserialkan dijalankan FIFO.</li>
+    <li>Tujuan lain: CPU &amp; storage dipakai efisien (tidak menganggur menunggu READ/WRITE).</li>
+  </ul>
+  <div class="analogy">Scheduler = <b>koki kepala</b> di dapur sibuk. Pesanan dikerjakan bergantian supaya kompor tidak nganggur, tapi hasilnya tetap seperti dikerjakan satu per satu.</div>
+  <h4>Kapan dua transaksi berkonflik?</h4>
+  <p>Konflik terjadi bila keduanya mengakses <b>data yang sama</b> dan <b>setidaknya satu melakukan WRITE</b>. Kalau mengakses data berbeda, urutan tidak masalah.</p>
+  <table class="plain" style="max-width:420px">
+    <tr><th></th><th>T2 READ</th><th>T2 WRITE</th></tr>
+    <tr><th>T1 READ</th><td class="y">✅ aman</td><td class="n">⛔ konflik</td></tr>
+    <tr><th>T1 WRITE</th><td class="n">⛔ konflik</td><td class="n">⛔ konflik</td></tr>
+  </table>
+
+  <h3 id="t-lock">Tiga metode penjadwalan</h3>
+  <div class="grid">
+    <div class="card"><h4>🔐 1. Locking</h4>Pesimis: kunci dulu baru pakai.<div class="analogy" style="margin-bottom:0">Kamar mandi dengan kunci: masuk, kunci, selesai, buka.</div></div>
+    <div class="card"><h4>🎫 2. Time stamping</h4>Tiap transaksi diberi cap waktu unik; cap menentukan urutan.<div class="analogy" style="margin-bottom:0">Nomor antrean di bank.</div></div>
+    <div class="card"><h4>🌈 3. Optimistic</h4>Anggap jarang konflik; kerjakan di salinan, cek di akhir.<div class="analogy" style="margin-bottom:0">Edit draf pribadi, baru dicek bentrok saat &ldquo;simpan&rdquo;.</div></div>
+  </div>
+
+  <h3>Metode 1: Locking</h3>
+  <p><b>Lock</b> menjamin penggunaan <i>eksklusif</i> item data oleh transaksi yang berjalan. Transaksi meminta lock saat akan mengakses data, dan melepasnya (unlock) saat selesai. Semua informasi lock dikelola oleh <b>lock manager</b>.</p>
+
+  <h4>Lock granularity: seberapa luas yang dikunci?</h4>
+  <p>Level: <b>DB → tabel → page → row → field</b>. Makin luas = makin sederhana tetapi makin banyak transaksi lain yang tertahan. Makin sempit = makin banyak concurrency, tapi overhead naik. Coba tiap level; T1 sedang mengubah <i>Baris 3, kolom QOH</i>, dan kotak biru adalah probe T2:</p>
+  <div class="demo" id="d-lockgrid"></div>
+  <ul>
+    <li><b>DB-level</b>: seluruh DB terkunci. <b>Table-level</b>: seluruh tabel. <b>Page-level</b>: satu page (bisa berisi beberapa row, satu tabel bisa terdiri banyak page).</li>
+    <li><b>Row-level</b>: transaksi concurrent boleh mengakses row berbeda walau satu tabel &amp; satu page (paling longgar yang umum dipakai).</li>
+    <li><b>Field-level</b>: row yang sama boleh diakses asal field berbeda. Terlihat paling fleksibel, tapi <b>sangat jarang</b> dipakai karena overhead ekstrem tinggi.</li>
+  </ul>
+
+  <h4>Jenis lock</h4>
+  <div class="grid">
+    <div class="card"><h4>Binary lock</h4>Dua kondisi: <b>locked (1)</b> / <b>unlocked (0)</b>. Objek terkunci → tidak ada transaksi lain yang boleh memakainya. Setelah transaksi selesai, semua dibuka.</div>
+    <div class="card"><h4>Shared / Exclusive</h4><b>Shared</b> (read) boleh dipegang banyak transaksi selama tidak ada Exclusive. <b>Exclusive</b> (write) hanya jika tidak ada lock lain. Kondisi objek: unlocked, shared, exclusive.</div>
+  </div>
+  <div class="analogy"><b>Shared</b> = banyak orang membaca <i>papan pengumuman</i> bersamaan. <b>Exclusive</b> = satu orang menghapus dan menulis ulang papan itu: selama ia menulis, tak seorang pun boleh membaca maupun menulis.</div>
+  <table class="plain" style="max-width:460px">
+    <tr><th>Sudah dipegang ↓ / diminta →</th><th>Shared</th><th>Exclusive</th></tr>
+    <tr><th>Shared</th><td class="y">✅ boleh</td><td class="n">⛔ tunggu</td></tr>
+    <tr><th>Exclusive</th><td class="n">⛔ tunggu</td><td class="n">⛔ tunggu</td></tr>
+  </table>
+  <p>Konsekuensinya: tiga operasi lock (READ_LOCK, WRITE_LOCK, UNLOCK), tipe lock harus diketahui dulu, ada <i>lock upgrade</i> (shared→exclusive) dan <i>downgrade</i>. Risiko: jadwal <b>tidak serializable</b> dan <b>deadlock</b>. Solusinya: <b>two-phase locking</b> + teknik deteksi/pencegahan deadlock.</p>
+
+  <h4>Two-Phase Locking (2PL)</h4>
+  <div class="analogy">Seperti <b>belanja di supermarket</b>: fase 1 kamu hanya <i>mengambil</i> barang sampai keranjang lengkap; fase 2 kamu hanya <i>membayar &amp; melepas</i>. Begitu mulai melepas, kamu tidak boleh mengambil barang baru.</div>
+  <div class="demo" id="d-2pl"></div>
+  <ul>
+    <li><b>Growing phase</b>: transaksi meminta lock tanpa unlock. Ketika semua lock didapat = <b>locked point</b>.</li>
+    <li><b>Shrinking phase</b>: transaksi melepas semua lock dan tidak boleh meminta lock lagi.</li>
+    <li>Aturan: dua transaksi tidak boleh berkonflik; tak ada unlock yang mendahului lock di transaksi yang sama; tak ada data yang terpengaruh sebelum semua lock didapat (sampai locked point).</li>
+  </ul>
+
+  <h4>Deadlock: saling tunggu selamanya</h4>
+  <div class="analogy">Dua mobil bertemu di <b>jembatan sempit</b>: masing-masing menunggu lawan mundur. Atau dua orang makan, masing-masing memegang satu sumpit dan menunggu sumpit satunya yang dipegang lawan.</div>
+  <div class="demo" id="d-dead"></div>
+  <p>Contoh slide: T1 mengakses X lalu Y, T2 mengakses Y lalu X. Jika T1 belum unlock Y → T2 tak bisa jalan; jika T2 belum unlock X → T1 tak bisa jalan.</p>
+
+  <h3>Metode 2: Time stamping</h3>
+  <p>Setiap transaksi mendapat <b>time stamp global dan unik</b> sehingga urutan eksekusi jelas. Dua sifat wajib: <b>uniqueness</b> (tidak ada nilai kembar) dan <b>monotonicity</b> (selalu bertambah). Untuk mencegah deadlock, tiap permintaan lock juga punya <b>time-out</b>: bila lock tak kunjung diberikan, transaksi otomatis di-rollback.</p>
+  <p>Dua skema memutuskan siapa yang dirollback. <b>Time stamp kecil = transaksi lebih tua.</b> Pilih skema dan siapa peminta lock:</p>
+  <div class="demo" id="d-wd"></div>
+  <table class="plain">
+    <tr><th>Peminta lock</th><th>Pemegang lock</th><th>Skema WAIT/DIE</th><th>Skema WOUND/WAIT</th></tr>
+    <tr><td>T1 (stamp 11548789, <b>lebih tua</b>)</td><td>T2 (19562545)</td><td>T1 <b>menunggu</b> T2 selesai &amp; lepas lock</td><td>T1 <b>me-rollback T2</b>; T2 dijadwal ulang dengan time stamp yang sama</td></tr>
+    <tr><td>T2 (19562545, <b>lebih muda</b>)</td><td>T1 (11548789)</td><td>T2 <b>mati</b> (rollback), dijadwal ulang dengan stamp yang sama</td><td>T2 <b>menunggu</b> T1 selesai &amp; lepas lock</td></tr>
+  </table>
+  <div class="tip">Wait/die: <b>yang tua sabar menunggu, yang muda &ldquo;mati&rdquo;</b>. Wound/wait: <b>yang tua &ldquo;melukai&rdquo; yang muda, yang muda menunggu</b>. Dalam kedua skema, yang direset adalah transaksi <i>muda</i>.</div>
+  <p class="lbl">Catatan: slide menulis skema wait/die sebagai &ldquo;transaksi lama menunggu transaksi lebih muda selesai&rdquo;; tabel perbandingan di slide yang sama dan keterangan di atas mengikuti tabel tersebut.</p>
+
+  <h3>Metode 3: Optimistic</h3>
+  <p>Asumsi: <b>mayoritas operasi tidak konflik</b>. Tanpa locking dan tanpa time stamping: transaksi berjalan bebas sampai commit, lewat tiga fase:</p>
+  <div class="demo" id="d-opt"></div>
+  <p>Cocok bila beban baca sangat tinggi dan konflik update jarang: sistem akademik (melihat nilai), aplikasi analisis data (banyak SELECT), aplikasi stok barang yang lebih sering dibaca daripada diubah.</p>
+
+  <h3>Perbandingan cepat</h3>
+  <table class="plain">
+    <tr><th>Metode</th><th>Ide</th><th>Cocok bila</th><th>Risiko / biaya</th></tr>
+    <tr><td><b>Locking</b></td><td>Kunci data sebelum dipakai</td><td>Konflik sering</td><td>Deadlock, overhead lock manager</td></tr>
+    <tr><td><b>Time stamping</b></td><td>Urutan ditentukan cap waktu</td><td>Perlu urutan eksplisit</td><td>Rollback &amp; reschedule transaksi muda</td></tr>
+    <tr><td><b>Optimistic</b></td><td>Kerja di salinan, validasi di akhir</td><td>Baca banyak, update jarang</td><td>Rollback bila validasi gagal</td></tr>
+  </table>
+
+  <div class="recap">Transaksi = unit kerja <b>semua-atau-tidak-sama-sekali</b> (ACID). <b>Log</b> membuat rollback/recovery mungkin. Tanpa CC muncul <b>lost update, uncommitted data, inconsistent retrievals</b>. <b>Scheduler</b> mengatur interleaving agar <b>serializable</b>, lewat <b>locking</b> (2PL, hati-hati deadlock), <b>time stamping</b> (wait/die, wound/wait), atau <b>optimistic</b>.</div>
+  <details>
+    <summary>Pertanyaan diskusi dari slide (untuk latihan esai)</summary>
+    <ol>
+      <li>Jelaskan mengapa transactions penting diberi perhatian!</li>
+      <li>Carilah contoh database yang membutuhkan Transactions!</li>
+      <li>Properti ACID melindungi transaction dari kegagalan integritas data. Beri contohnya (bukan definisinya).</li>
+      <li>Jelaskan pentingnya mengontrol transaksi konkuren!</li>
+      <li>Buat contoh lain Lost Updates, Uncommitted Data, dan Inconsistent Retrievals!</li>
+      <li>Jelaskan kelebihan dan kelemahan masing-masing Lock Granularity!</li>
+    </ol>
+  </details>
+</section>
+
+<!-- ============ 5. LATIHAN ============ -->
+<section class="chap c0" id="latihan">
+  <span class="tag">Bab 5 · Latihan &amp; Kuis</span>
+  <h2>Uji pemahamanmu</h2>
+
+  <h3>Contoh soal normalisasi + pembahasan</h3>
+  <p>Dua soal dari slide, dibahas langkah demi langkah. Coba kerjakan dulu sebelum membuka jawaban.</p>
+
+  <details>
+    <summary>Latihan Mandiri 2: tabel pesanan (klik untuk lihat pembahasan)</summary>
+    <div class="tw"><table class="dt"><thead><tr><th>No. Pesanan</th><th>Nama Pelanggan</th><th>Alamat Pelanggan</th><th>Produk Dipesan</th><th>Jumlah</th></tr></thead>
+      <tbody><tr><td>001</td><td>Ali</td><td>Jl. Merdeka No.1</td><td>Laptop, Smartphone</td><td>2, 1</td></tr>
+      <tr><td>002</td><td>Budi</td><td>Jl. Merdeka No.2</td><td>Tablet</td><td>1</td></tr>
+      <tr><td>003</td><td>Ali</td><td>Jl. Merdeka No.1</td><td>Laptop</td><td>1</td></tr></tbody></table></div>
+    <p><b>1NF.</b> Pecah multivalue (&ldquo;Laptop, Smartphone&rdquo; dan &ldquo;2, 1&rdquo;). Satu baris per produk. PK komposit = <code>(NoPesanan, Produk)</code>.</p>
+    <p><b>Dependency:</b> <span class="fd ffd">(NoPesanan, Produk) → Jumlah</span> <span class="fd pd">NoPesanan → Nama, Alamat</span> <span class="fd td">NoPesanan → Nama → Alamat</span></p>
+    <p><b>2NF.</b> Pisahkan yang hanya bergantung pada NoPesanan:</p>
+    <div>
+      <div class="rel"><div class="rel-name">Pesanan</div><table class="dt"><thead><tr><th class="pk">NoPesanan 🔑</th><th>Nama</th><th>Alamat</th></tr></thead><tbody><tr><td>001</td><td>Ali</td><td>Jl. Merdeka No.1</td></tr><tr><td>002</td><td>Budi</td><td>Jl. Merdeka No.2</td></tr><tr><td>003</td><td>Ali</td><td>Jl. Merdeka No.1</td></tr></tbody></table></div>
+      <div class="rel"><div class="rel-name">DetailPesanan</div><table class="dt"><thead><tr><th class="pk fk">NoPesanan 🔑↗</th><th class="pk">Produk 🔑</th><th>Jumlah</th></tr></thead><tbody><tr><td>001</td><td>Laptop</td><td>2</td></tr><tr><td>001</td><td>Smartphone</td><td>1</td></tr><tr><td>002</td><td>Tablet</td><td>1</td></tr><tr><td>003</td><td>Laptop</td><td>1</td></tr></tbody></table></div>
+    </div>
+    <p><b>3NF.</b> Di <code>Pesanan</code>, Alamat bergantung pada Nama (bukan pada NoPesanan langsung) → transitif. Alamat Ali tertulis dua kali: tanda redundansi. Pisahkan <code>Pelanggan(Nama 🔑, Alamat)</code>; <code>Pesanan(NoPesanan 🔑, Nama ↗)</code>.</p>
+    <div class="tip">Di dunia nyata nama tidak unik. Tambahkan <code>IdPelanggan</code> sebagai PK tabel Pelanggan, dan jadikan FK di Pesanan.</div>
+  </details>
+
+  <details>
+    <summary>Latihan 3 (SBD08): tiket penerbangan (klik untuk lihat pembahasan)</summary>
+    <p>Sel kosong di slide berarti nilai sama dengan baris di atasnya (002B → GA-101, Tokyo, TYO; 004D → SQ-505, Singapura, SIN).</p>
+    <p><b>Key</b>: <code>TicketID</code> (satu kolom) → tidak mungkin ada partial dependency, jadi 1NF otomatis 2NF.</p>
+    <p><b>Dependency:</b> <span class="fd ffd">TicketID → FlightCode, Passenger, Seat</span> <span class="fd td">FlightCode → Gate, DestCity</span> <span class="fd td">DestCity → CityCode</span> (jadi <code>TicketID → Gate/DestCity/CityCode</code> bersifat transitif).</p>
+    <div>
+      <div class="rel"><div class="rel-name">Ticket</div><table class="dt"><thead><tr><th class="pk">TicketID 🔑</th><th class="fk">FlightCode ↗</th><th>PassengerName</th><th>Seat</th></tr></thead><tbody><tr><td>001A</td><td>GA-101</td><td>Budi Santoso</td><td>12A</td></tr><tr><td>002B</td><td>GA-101</td><td>Siti Aisyah</td><td>12B</td></tr><tr><td>003C</td><td>SQ-505</td><td>Joko Anwar</td><td>23C</td></tr></tbody></table></div>
+      <div class="rel"><div class="rel-name">Flight</div><table class="dt"><thead><tr><th class="pk">FlightCode 🔑</th><th>Gate</th><th class="fk">CityCode ↗</th></tr></thead><tbody><tr><td>GA-101</td><td>5</td><td>TYO</td></tr><tr><td>SQ-505</td><td>10</td><td>SIN</td></tr></tbody></table></div>
+      <div class="rel"><div class="rel-name">City</div><table class="dt"><thead><tr><th class="pk">CityCode 🔑</th><th>CityName</th></tr></thead><tbody><tr><td>TYO</td><td>Tokyo</td></tr><tr><td>SIN</td><td>Singapura</td></tr></tbody></table></div>
+    </div>
+  </details>
+
+  <div class="card"><h4>Soal lain di slide untuk dicoba sendiri</h4>
+    <ul>
+      <li>SBD08: royalti penulis-buku (ISBN, IdPenulis, Royalti, Edisi…), skill karyawan, Latihan Mandiri 1 (order mebel), Latihan Mandiri 3 (aset-proyek-karyawan), Latihan Mandiri 4 (denormalisasi KHS).</li>
+      <li>SBD09: Latihan 1–6 (identifikasi FFD/PD/TD, diagram dependency tabel invoice, sewa film, kursus karyawan, tabel dengan kesalahan kecil, diagram 1NF→2NF→3NF + ERD logikal).</li>
+    </ul>
+    <p style="margin-bottom:0" class="lbl">Resep di bagian Normalisasi bisa dipakai untuk semuanya.</p>
+  </div>
+
+  <h3>Kuis kilat (klik jawabanmu)</h3>
+  <div id="quiz"></div>
+  <div class="card" id="score" style="display:none"></div>
+</section>
+
+<!-- ============ 6. CONTEKAN ============ -->
+<section class="chap c0" id="ringkas">
+  <span class="tag">Bab 6 · Contekan</span>
+  <h2>Contekan cepat: istilah &amp; analogi</h2>
+  <table class="plain">
+    <tr><th>Istilah</th><th>Satu kalimat</th><th>Analogi</th></tr>
+    <tr><td>Normalisasi</td><td>Merapikan tabel untuk membuang anomali</td><td>Merapikan lemari</td></tr>
+    <tr><td>1NF</td><td>Tiap sel nilai tunggal</td><td>Satu lubang, satu telur</td></tr>
+    <tr><td>Functional dependency</td><td>X menentukan Y secara unik</td><td>No. KTP → nama</td></tr>
+    <tr><td>2NF / partial dep.</td><td>Non-kunci bergantung pada <i>seluruh</i> kunci</td><td>Alamat siswa ditulis di tiap lembar absen</td></tr>
+    <tr><td>3NF / transitive dep.</td><td>Non-kunci tidak bergantung pada non-kunci lain</td><td>Kebangsaan penulis lewat buku</td></tr>
+    <tr><td>Desain fisik</td><td>&ldquo;Bagaimana&rdquo; menyimpan data</td><td>Gambar konstruksi vs denah</td></tr>
+    <tr><td>File: sekuensial / terindeks / hash</td><td>Cara menaruh record di disk</td><td>Baca dari atas / daftar isi / laci berumus</td></tr>
+    <tr><td>Index</td><td>Search key + pointer untuk cari cepat</td><td>Indeks belakang buku</td></tr>
+    <tr><td>Dense / Sparse</td><td>1 entri per record / per blok</td><td>Semua kata / kata panduan halaman</td></tr>
+    <tr><td>Composite index</td><td>Index multi-kolom, aturan paling kiri</td><td>Buku telepon: nama belakang → depan</td></tr>
+    <tr><td>B+ Tree</td><td>Pohon seimbang, split saat penuh</td><td>Papan petunjuk gedung bertingkat</td></tr>
+    <tr><td>Transaksi / ACID</td><td>Semua-atau-tidak, konsisten, terisolasi, permanen</td><td>Transfer ATM</td></tr>
+    <tr><td>Transaction log</td><td>Catatan before/after untuk recovery</td><td>Buku harian kasir</td></tr>
+    <tr><td>Lost update / dirty read / inconsistent read</td><td>Tiga masalah concurrency</td><td>Dokumen ditimpa / baca draf / hitung sambil dipindah</td></tr>
+    <tr><td>Shared / Exclusive lock</td><td>Baca bersama / tulis sendirian</td><td>Papan pengumuman</td></tr>
+    <tr><td>2PL</td><td>Growing lalu shrinking</td><td>Belanja lalu bayar</td></tr>
+    <tr><td>Deadlock</td><td>Saling menunggu lock</td><td>Dua mobil di jembatan sempit</td></tr>
+    <tr><td>Wait/die · Wound/wait</td><td>Aturan siapa dirollback berdasar time stamp</td><td>Senior vs junior di antrean</td></tr>
+    <tr><td>Optimistic</td><td>Read → validation → write</td><td>Edit draf pribadi, cek bentrok saat simpan</td></tr>
+  </table>
+  <p class="lbl" style="margin-top:28px">Dibuat dari slide SBD08, SBD09, SBD10, SBD11, SBD13. Diagram dan gambar di slide asli tidak ikut terekstrak, jadi bila ada contoh bergambar (mis. tabel tipe data MySQL, contoh B+ Tree n=4/5) lihat kembali slide aslinya.</p>
+</section>
+
+</main>
+</div>
+<script>
+
+/* ================= helpers ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+(function(){const st=document.createElement('style');st.textContent='.bpt .nx{align-self:center;color:var(--ok);font-weight:800}.modes{margin:0 0 8px}.kv{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.kv .fd{margin:0}';document.head.appendChild(st);})();
+
+function T(name,cols,rows,o={}){
+  const pk=o.pk||[],fk=o.fk||[];
+  const th=cols.map(c=>`<th class="${pk.includes(c)?'pk':''} ${fk.includes(c)?'fk':''}">${c}${pk.includes(c)?' 🔑':''}${fk.includes(c)?' ↗':''}</th>`).join('');
+  const tr=rows.map(r=>{const cells=r.c||r;const k=r.k||'';return `<tr class="${k}">`+cells.map(x=>(x!==null&&typeof x==='object')?`<td class="${x.k||''}">${x.v}</td>`:`<td>${x}</td>`).join('')+`</tr>`}).join('');
+  return `<div class="rel">${name?`<div class="rel-name">${name}</div>`:''}<div class="tw"><table class="dt"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div></div>`;
+}
+
+/* generic stepper: modes=[{label,steps:[{t,h}]}] */
+function stepper(id,modes,interval){
+  interval=interval||2600;
+  const root=document.getElementById(id); let m=0,i=0,tm=null;
+  root.insertAdjacentHTML('beforeend',
+    (modes.length>1?`<div class="row modes">${modes.map((x,k)=>`<button class="btn ${k===0?'sel':''}" data-m="${k}">${x.label}</button>`).join('')}</div>`:'')+
+    `<div class="stage"></div><div class="cap"></div><div class="ctrl"><button class="b" data-a="prev">◀ Mundur</button><button class="b p" data-a="play">▶ Putar</button><button class="b" data-a="next">Maju ▶</button><button class="b" data-a="reset">↺ Ulang</button><span class="dots"></span></div>`);
+  const stage=$('.stage',root),cap=$('.cap',root),dots=$('.dots',root),play=$('[data-a=play]',root);
+  const S=()=>modes[m].steps;
+  function show(k){
+    i=k;const s=S()[k];
+    stage.innerHTML=s.h;cap.innerHTML=`<b>Langkah ${k+1}/${S().length}:</b> ${s.t}`;
+    dots.innerHTML=S().map((_,j)=>`<i class="${j===k?'on':''}"></i>`).join('');
+  }
+  function stop(){if(tm){clearInterval(tm);tm=null}play.textContent='▶ Putar'}
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.m!==undefined){stop();m=+b.dataset.m;$$('.modes .btn',root).forEach((x,k)=>x.classList.toggle('sel',k===m));show(0);return}
+    const a=b.dataset.a;
+    if(a==='next'){stop();if(i<S().length-1)show(i+1)}
+    if(a==='prev'){stop();if(i>0)show(i-1)}
+    if(a==='reset'){stop();show(0)}
+    if(a==='play'){
+      if(tm){stop();return}
+      if(i>=S().length-1)show(0);
+      play.textContent='⏸ Jeda';
+      tm=setInterval(()=>{if(i<S().length-1)show(i+1);else stop()},interval);
+    }
+  });
+  show(0);
+}
+
+/* ================= 1. anomali ================= */
+(function(){
+  const cols=['Order','Pelanggan','Alamat','Produk'];
+  const A='Jl. Mawar 5',B='Jl. Anggrek 9';
+  const base=(a1,a2,a3)=>[[1,'Rudi',a1,'Pensil'],[2,'Rudi',a2,'Buku'],[3,'Rudi',a3,'Penggaris'],[4,'Sari','Jl. Melati 2','Pensil']];
+  const tb=r=>T('Tabel pesanan (belum normal)',cols,r);
+  const steps=[
+    {t:'Satu tabel besar. Alamat Rudi tertulis <b>3 kali</b> (redundansi). Sekarang Rudi pindah rumah…',h:tb(base(A,A,A))},
+    {t:'Kamu hanya mengganti baris 1. Baris 2 dan 3 lupa. Sekarang Rudi punya <b>dua alamat</b> sekaligus: <b>anomali update</b>.',h:tb([[1,'Rudi',{v:B,k:'ok'},'Pensil'],[2,'Rudi',{v:A,k:'bad'},'Buku'],[3,'Rudi',{v:A,k:'bad'},'Penggaris'],[4,'Sari','Jl. Melati 2','Pensil']])},
+    {t:'Supaya benar, <b>semua 3 baris</b> harus diubah. Makin banyak pesanan Rudi, makin banyak yang harus diubah (dan makin besar peluang salah).',h:tb([[1,'Rudi',{v:B,k:'ok'},'Pensil'],[2,'Rudi',{v:B,k:'ok'},'Buku'],[3,'Rudi',{v:B,k:'ok'},'Penggaris'],[4,'Sari','Jl. Melati 2','Pensil']])},
+    {t:'Tono pelanggan baru yang <b>belum beli apa-apa</b>. Kolom Order (kunci) dan Produk harus kosong, jadi barisnya tak bisa disimpan: <b>anomali insert</b>.',h:tb([[1,'Rudi',B,'Pensil'],[2,'Rudi',B,'Buku'],[3,'Rudi',B,'Penggaris'],[4,'Sari','Jl. Melati 2','Pensil'],{c:['<i>kosong?!</i>','Tono','Jl. Dahlia 7','<i>kosong?!</i>'],k:'bad new'}])},
+    {t:'Sari membatalkan pesanan #4, baris dihapus. Alamat Sari <b>ikut hilang</b> padahal ia masih pelanggan: <b>anomali delete</b>.',h:tb([[1,'Rudi',B,'Pensil'],[2,'Rudi',B,'Buku'],[3,'Rudi',B,'Penggaris'],{c:[4,'Sari','Jl. Melati 2','Pensil'],k:'del'}])},
+    {t:'<b>Solusi normalisasi:</b> pisah jadi dua tabel. Alamat Rudi ditulis <b>sekali</b> (ubah 1 baris), pelanggan bisa ada tanpa pesanan, hapus pesanan tak menghapus pelanggan.',h:
+      T('Pelanggan',['Pelanggan','Alamat'],[['Rudi',B],['Sari','Jl. Melati 2'],{c:['Tono','Jl. Dahlia 7'],k:'new'}],{pk:['Pelanggan']})+
+      T('Pesanan',['Order','Pelanggan','Produk'],[[1,'Rudi','Pensil'],[2,'Rudi','Buku'],[3,'Rudi','Penggaris'],[4,'Sari','Pensil']],{pk:['Order'],fk:['Pelanggan']})}
+  ];
+  stepper('d-anomali',[{label:'',steps}]);
+})();
+
+/* ================= FD checker ================= */
+(function(){
+  const root=$('#d-fd');
+  const cols=['NIM','Nama','Prodi','DosenWali','MK','Ruang'];
+  const data=[['21001','Rudi','TI','Bu Rosa','MK01','R101'],['21001','Rudi','TI','Bu Rosa','MK02','R202'],['21002','Sari','SI','Pak Budi','MK01','R101'],['21003','Rudi','SI','Pak Budi','MK02','R202']];
+  const opt=(sel)=>cols.map(c=>`<option ${c===sel?'selected':''}>${c}</option>`).join('');
+  root.insertAdjacentHTML('beforeend',`<div class="row"><b>Apakah</b> <select id="fx">${opt('NIM')}</select> <b>→</b> <select id="fy">${opt('Nama')}</select> <b>?</b></div>
+  <div class="row"><span class="lbl">Contoh cepat:</span>
+   ${[['NIM','Nama'],['Nama','Prodi'],['Prodi','DosenWali'],['NIM','Ruang'],['MK','Ruang']].map(p=>`<button class="btn" data-p="${p.join('|')}">${p[0]} → ${p[1]}</button>`).join('')}</div>
+  <div id="fo"></div><div class="cap" id="fc"></div>`);
+  const fx=$('#fx',root),fy=$('#fy',root);
+  function run(){
+    const xi=cols.indexOf(fx.value),yi=cols.indexOf(fy.value);
+    const map={};data.forEach(r=>{(map[r[xi]]=map[r[xi]]||new Set()).add(r[yi])});
+    const bad=Object.keys(map).filter(k=>map[k].size>1);
+    const rows=data.map(r=>{const isb=bad.includes(r[xi]);return {c:r.map((v,ci)=>ci===xi?{v,k:isb?'bad':'ok'}:ci===yi?{v,k:isb?'bad':'ok'}:v),k:''}});
+    $('#fo',root).innerHTML=T('',cols,rows);
+    const f=`<b>${fx.value} → ${fy.value}</b>`;
+    $('#fc',root).innerHTML=bad.length?`❌ ${f} <b>tidak berlaku</b>. Contoh pelanggaran: ${fx.value} = <b>${bad[0]}</b> punya lebih dari satu ${fy.value} (${[...map[bad[0]]].join(' / ')}).`:`✅ ${f} <b>berlaku</b>: setiap nilai ${fx.value} hanya punya satu ${fy.value} (di data ini).`;
+  }
+  root.addEventListener('change',run);
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const[p,q]=b.dataset.p.split('|');fx.value=p;fy.value=q;run()});
+  run();
+})();
+
+/* ================= UNF -> 3NF ================= */
+(function(){
+  const fd=(c,t)=>`<span class="fd ${c}">${t}</span>`;
+  const unf=T('Data awal (UNF)',['NIM','Nama','Prodi','DosenWali','Kode_MK','Nama_MK','Nilai'],[
+    ['21001','Rudi','TI','Bu Rosa','MK01<br>MK02','Basis Data<br>Jaringan','A<br>B'],
+    ['21002','Sari','SI','Pak Budi','MK01','Basis Data','B']]);
+  const flatRows=(dup)=>[
+    ['21001','Rudi','TI','Bu Rosa','MK01','Basis Data','A'],
+    [{v:'21001',k:dup?'dup':''},{v:'Rudi',k:dup?'dup':''},{v:'TI',k:dup?'dup':''},{v:'Bu Rosa',k:dup?'dup':''},'MK02','Jaringan','B'],
+    ['21002','Sari','SI','Pak Budi','MK01',{v:'Basis Data',k:dup?'dup':''},'B']];
+  const f1=T('Tabel 1NF',['NIM','Nama','Prodi','DosenWali','Kode_MK','Nama_MK','Nilai'],flatRows(true),{pk:['NIM','Kode_MK']});
+  const steps=[
+    {t:'<b>UNF.</b> Ada sel multivalue: Rudi mengambil 2 mata kuliah, jadi sel Kode_MK, Nama_MK, Nilai berisi 2 nilai (ditumpuk). Belum boleh disebut tabel relasional.',h:unf},
+    {t:'<b>1NF.</b> Pecah multivalue jadi baris sendiri; kunci = <code>(NIM, Kode_MK)</code>. Sel bergaris-miring kuning adalah data yang <b>berulang</b>, pertanda masalah berikutnya.',h:f1+`<div class="kv">${fd('ffd','(NIM,Kode_MK) → Nilai  [Full FD]')}${fd('pd','NIM → Nama, Prodi, DosenWali  [Partial]')}${fd('pd','Kode_MK → Nama_MK  [Partial]')}${fd('td','Prodi → DosenWali  [Transitif]')}</div>`},
+    {t:'<b>2NF.</b> Buang <b>partial dependency</b>: atribut yang hanya bergantung pada sebagian kunci dipindah ke tabel sendiri. Nama_MK pindah ke MataKuliah, data mahasiswa pindah ke Mahasiswa. Tabel Nilai tinggal yang bergantung pada <i>kedua</i> kunci. Tapi di Mahasiswa, <b>DosenWali</b> (kuning) masih ikut Prodi: 2NF ✅ tetapi 3NF ❌.',
+     h:T('Mahasiswa',['NIM','Nama','Prodi','DosenWali'],[['21001','Rudi','TI',{v:'Bu Rosa',k:'warnc'}],['21002','Sari','SI',{v:'Pak Budi',k:'warnc'}]],{pk:['NIM']})+
+       T('MataKuliah',['Kode_MK','Nama_MK'],[['MK01','Basis Data'],['MK02','Jaringan']],{pk:['Kode_MK']})+
+       T('Nilai',['NIM','Kode_MK','Nilai'],[['21001','MK01','A'],['21001','MK02','B'],['21002','MK01','B']],{pk:['NIM','Kode_MK'],fk:['NIM','Kode_MK']})},
+    {t:'<b>3NF.</b> Buang <b>transitive dependency</b> NIM → Prodi → DosenWali: pisahkan Prodi dan DosenWali ke tabel Prodi. Mahasiswa menyimpan Prodi sebagai <b>foreign key</b>. Sekarang setiap fakta tersimpan di <b>satu tempat</b>.',
+     h:T('Mahasiswa',['NIM','Nama','Prodi'],[['21001','Rudi','TI'],['21002','Sari','SI']],{pk:['NIM'],fk:['Prodi']})+
+       T('Prodi',['Prodi','DosenWali'],[{c:['TI','Bu Rosa'],k:'new'},{c:['SI','Pak Budi'],k:'new'}],{pk:['Prodi']})+
+       T('MataKuliah',['Kode_MK','Nama_MK'],[['MK01','Basis Data'],['MK02','Jaringan']],{pk:['Kode_MK']})+
+       T('Nilai',['NIM','Kode_MK','Nilai'],[['21001','MK01','A'],['21001','MK02','B'],['21002','MK01','B']],{pk:['NIM','Kode_MK'],fk:['NIM','Kode_MK']})}
+  ];
+  stepper('d-norm',[{label:'',steps}],3200);
+})();
+
+/* ================= file organization ================= */
+(function(){
+  const root=$('#d-file');
+  const vals=[12,47,5,33,28,91,60,19,74,8],sorted=[...vals].sort((a,b)=>a-b),M=5;
+  const buckets=[[],[],[],[],[]];vals.forEach(v=>buckets[v%M].push(v));
+  const cells=a=>`<div class="cells">${a.map(v=>`<span>${v}</span>`).join('')}</div>`;
+  root.insertAdjacentHTML('beforeend',`
+   <div class="row"><b>Cari angka</b> <select id="ft"><option>74</option><option>47</option><option>8</option><option value="50">50 (tidak ada)</option></select> <button class="btn p" id="fgo">🔍 Cari!</button></div>
+   <div class="panel" id="p1"><h4>1. Sekuensial <small class="lbl">(baca dari awal, tanpa urut)</small></h4>${cells(vals)}<div class="lbl cnt">–</div></div>
+   <div class="panel" id="p2"><h4>2. Terindeks <small class="lbl">(terurut, lompat ke tengah seperti tree search)</small></h4>${cells(sorted)}<div class="lbl cnt">–</div></div>
+   <div class="panel" id="p3"><h4>3. Hash <small class="lbl">(laci = nilai mod ${M})</small></h4><div class="bks">${buckets.map((b,i)=>`<div class="bucket"><b>laci ${i}</b>${b.length?cells(b):'<div class="lbl">kosong</div>'}</div>`).join('')}</div><div class="lbl cnt">–</div></div>`);
+  let timers=[];
+  const sc=id=>$$('.cells span',$(id,root)), cn=id=>$('.cnt',$(id,root));
+  function anim(id,seq,found,pre){
+    sc(id).forEach(c=>c.className='');const c=sc(id),cnt=cn(id);cnt.textContent=pre||'';
+    if(!seq.length){cnt.textContent=(pre||'')+' → laci kosong, langsung tahu tidak ada ❌';return}
+    seq.forEach((ix,k)=>timers.push(setTimeout(()=>{c.forEach(x=>x.classList.remove('cur'));c[ix].classList.add('cur');
+      cnt.textContent=(pre?pre+' → ':'')+(k+1)+' pengecekan';
+      if(k===seq.length-1){c[ix].classList.remove('cur');if(found)c[ix].classList.add('hit');cnt.textContent=(pre?pre+' → ':'')+(found?'✅ ketemu dalam ':'❌ tidak ada setelah ')+(k+1)+' pengecekan'}
+    },k*520)));
+  }
+  $('#fgo',root).onclick=()=>{
+    timers.forEach(clearTimeout);timers=[];$$('.bucket',root).forEach(b=>b.classList.remove('cur'));
+    const t=+$('#ft',root).value;
+    const s=[];for(let i=0;i<vals.length;i++){s.push(i);if(vals[i]===t)break}
+    anim('#p1',s,vals.includes(t));
+    let lo=0,hi=sorted.length-1;const b=[];while(lo<=hi){const mid=(lo+hi)>>1;b.push(mid);if(sorted[mid]===t)break;if(sorted[mid]<t)lo=mid+1;else hi=mid-1}
+    anim('#p2',b,sorted.includes(t));
+    const bk=t%M;let off=0;for(let k=0;k<bk;k++)off+=buckets[k].length;
+    const h=[];for(let j=0;j<buckets[bk].length;j++){h.push(off+j);if(buckets[bk][j]===t)break}
+    $$('.bucket',root)[bk].classList.add('cur');
+    anim('#p3',h,buckets[bk].includes(t),`${t} mod ${M} = ${bk}`);
+  };
+})();
+
+/* ================= dense vs sparse ================= */
+(function(){
+  const root=$('#d-dense');
+  const recs=[[71231234,'Abu Nawas'],[71233456,'Aladin'],[71243920,'Superman'],[71246312,'Iron Man'],[71255312,'Batman'],[71258982,'Spiderman'],[71259482,'Arjuna']];
+  const blocks=[recs.slice(0,3),recs.slice(3,6),recs.slice(6)];
+  let mode='dense',timers=[];
+  root.insertAdjacentHTML('beforeend',`<div class="row modes"><button class="btn sel" data-md="dense">Dense index</button><button class="btn" data-md="sparse">Sparse index</button><span class="lbl">&nbsp;cari NIM:</span><select id="dk">${recs.map(r=>`<option>${r[0]}</option>`).join('')}</select><button class="btn p" id="dgo">🔍 Cari!</button></div><div class="ds" id="dview"></div><div class="cap" id="dmsg">Pilih jenis index dan NIM, lalu tekan Cari.</div>`);
+  $('#dk',root).value=71255312;
+  function build(){
+    let idx='';
+    if(mode==='dense')recs.forEach((r,i)=>idx+=`<div class="ent" id="ie${i}"><span>${r[0]}</span><span>→</span></div>`);
+    else blocks.forEach((b,j)=>idx+=`<div class="ent" id="ie${j}"><span>${b[0][0]}</span><span>→ blok ${j+1}</span></div>`);
+    let dat='',n=0;
+    blocks.forEach((b,j)=>{dat+=`<div class="blk" id="bk${j}"><small>Blok ${j+1}</small>`+b.map(r=>`<div class="ent" id="re${n++}"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')+`</div>`});
+    $('#dview',root).innerHTML=`<div><div class="lbl"><b>Index ${mode}</b> (${mode==='dense'?recs.length:blocks.length} entri)</div>${idx}</div><div><div class="lbl"><b>File data</b> (3 record/blok)</div>${dat}</div>`;
+  }
+  const clr=()=>{timers.forEach(clearTimeout);timers=[];$$('.ent,.blk',root).forEach(e=>e.classList.remove('cur','hit'))};
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;mode=b.dataset.md;$$('[data-md]',root).forEach(x=>x.classList.toggle('sel',x===b));clr();build();$('#dmsg',root).textContent='Pilih NIM lalu tekan Cari.'});
+  $('#dgo',root).onclick=()=>{
+    clr();const K=+$('#dk',root).value;const ri=recs.findIndex(r=>r[0]===K);let bi=0,c=0;blocks.forEach((b,j)=>{if(ri>=c&&ri<c+b.length)bi=j;c+=b.length});
+    const seq=[];
+    if(mode==='dense'){
+      seq.push({e:['#ie'+ri],m:`Index <b>dense</b> punya entri untuk <b>setiap</b> NIM, jadi ${K} langsung ketemu di index.`});
+      seq.push({e:['#bk'+bi],m:`Ikuti pointer ke <b>blok ${bi+1}</b>.`});
+      seq.push({e:['#re'+ri],hit:1,m:`✅ Record ${recs[ri][1]} ditemukan langsung. Total: 1 lookup index + 1 blok.`});
+    }else{
+      seq.push({e:['#ie'+bi],m:`Index <b>sparse</b> hanya punya entri per blok. Cari entri dengan key terbesar yang ≤ ${K}: yaitu <b>${blocks[bi][0][0]}</b> → blok ${bi+1}.`});
+      seq.push({e:['#bk'+bi],m:`Buka <b>blok ${bi+1}</b> lalu <b>scan</b> record di dalamnya dari awal.`});
+      let start=0;for(let j=0;j<bi;j++)start+=blocks[j].length;
+      for(let r=start;r<=ri;r++)seq.push({e:['#re'+r],hit:r===ri,m:r===ri?`✅ Ketemu: ${recs[ri][1]}. Dibaca ${ri-start+1} record dalam blok.`:`Bukan ${K}, lanjut ke record berikutnya…`});
+    }
+    seq.forEach((s,k)=>timers.push(setTimeout(()=>{$$('.ent,.blk',root).forEach(x=>x.classList.remove('cur'));s.e.forEach(q=>$(q,root).classList.add(s.hit?'hit':'cur'));$('#dmsg',root).innerHTML=s.m},k*900)));
+  };
+  build();
+})();
+
+/* ================= composite index ================= */
+(function(){
+  const root=$('#d-comp');
+  root.insertAdjacentHTML('beforeend',`<div class="row"><b>Index:</b> <code>INDEX (A, B, C)</code>. Kondisi <code>WHERE</code> memakai kolom:
+    <label><input type="checkbox" value="A"> A</label> <label><input type="checkbox" value="B"> B</label> <label><input type="checkbox" value="C"> C</label></div>
+    <div class="row"><span class="lbl">Cepat:</span><button class="btn" data-s="A">A</button><button class="btn" data-s="AB">A,B</button><button class="btn" data-s="ABC">A,B,C</button><button class="btn" data-s="B">hanya B</button><button class="btn" data-s="C">hanya C</button><button class="btn" data-s="AC">A,C</button></div>
+    <div class="pipe" id="cp"></div><div class="cap" id="cm"></div>`);
+  const cbs=$$('input',root);
+  function run(){
+    const on={A:cbs[0].checked,B:cbs[1].checked,C:cbs[2].checked};let pref=0;
+    for(const k of ['A','B','C']){if(on[k])pref++;else break}
+    $('#cp',root).innerHTML=['A','B','C'].map((k,i)=>`<div class="ph ${i<pref?'ok':on[k]?'bad':''}" style="opacity:1"><b>${k}</b><small>${i<pref?'✅ dipakai index':on[k]?'⚠️ difilter biasa':'tidak ada kondisi'}</small></div>`).join('');
+    const none=!on.A&&!on.B&&!on.C;
+    $('#cm',root).innerHTML=none?'Tanpa kondisi: seluruh tabel dibaca.':!on.A?'❌ <b>Index tidak dipakai</b>: kondisi tidak mencakup kolom paling kiri (A). Seperti mencari nama depan di buku telepon yang diurutkan nama belakang.':pref===3?'✅ <b>Dipakai penuh</b> untuk A, B, dan C.':pref===2&&on.C?'✅ Index dipakai untuk <b>A dan B</b>; C hanya difilter setelahnya.':`✅ Index dipakai untuk kolom awal yang berurutan: <b>${'ABC'.slice(0,pref).split('').join(', ')}</b>${on.C&&pref===1?' (C difilter setelahnya karena B tidak ada, perilaku umum, tergantung DBMS)':''}.`;
+  }
+  root.addEventListener('change',run);
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;cbs.forEach(c=>c.checked=b.dataset.s.includes(c.value));run()});
+  cbs[0].checked=true;run();
+})();
+
+/* ================= B+ tree ================= */
+(function(){
+  const root=$('#d-bpt');
+  const MAX=3;let nid=0;
+  const mk=leaf=>({id:++nid,leaf,keys:[],ch:[]});
+  let tree={root:mk(true)};let fresh=new Set();
+  function insert(k){
+    const log=[];fresh=new Set();
+    const rec=n=>{
+      if(n.leaf){
+        if(n.keys.includes(k)){log.push('key sudah ada');return null}
+        let i=n.keys.findIndex(x=>x>k);if(i<0)i=n.keys.length;n.keys.splice(i,0,k);fresh.add(n.id);
+        if(n.keys.length>MAX){const mid=Math.ceil(n.keys.length/2);const r=mk(true);r.keys=n.keys.splice(mid);fresh.add(r.id);log.push(`daun penuh → <b>split</b> jadi [${n.keys}] dan [${r.keys}]; <b>copy up</b> ${r.keys[0]} ke induk`);return{key:r.keys[0],right:r}}
+        return null;
+      }
+      let i=n.keys.findIndex(x=>k<x);if(i<0)i=n.keys.length;
+      const s=rec(n.ch[i]);if(!s)return null;
+      n.keys.splice(i,0,s.key);n.ch.splice(i+1,0,s.right);fresh.add(n.id);
+      if(n.keys.length>MAX){const mid=Math.floor(n.keys.length/2);const up=n.keys[mid];const r=mk(false);r.keys=n.keys.splice(mid+1);n.keys.pop();r.ch=n.ch.splice(mid+1);fresh.add(r.id);log.push(`node index penuh → <b>split</b>; <b>push up</b> ${up}`);return{key:up,right:r}}
+      return null;
+    };
+    const s=rec(tree.root);
+    if(s){const nr=mk(false);nr.keys=[s.key];nr.ch=[tree.root,s.right];tree.root=nr;fresh.add(nr.id);log.push('root ikut split → pohon bertambah <b>satu level</b>')}
+    return log;
+  }
+  function path(k){const p=[];let n=tree.root;for(;;){p.push(n);if(n.leaf)break;let i=n.keys.findIndex(x=>k<x);if(i<0)i=n.keys.length;n=n.ch[i]}return p}
+  root.insertAdjacentHTML('beforeend',`<div class="row"><input type="number" id="bk" value="25" style="width:90px"> <button class="btn p" id="bi">➕ Insert</button><button class="btn" id="bs">🔍 Cari</button><button class="btn" id="bd">⚡ Isi contoh otomatis</button><button class="btn" id="br">↺ Reset</button></div><div class="bpt" id="bv"><svg></svg><div id="bl"></div></div><div class="msg" id="bm">Pohon masih kosong. Coba tekan “Isi contoh otomatis”, atau masukkan angka sendiri.</div>`);
+  const box=$('#bv',root),L=$('#bl',root),msg=$('#bm',root);let timers=[];
+  function render(){
+    const lv=[[tree.root]];while(!lv[lv.length-1][0].leaf)lv.push(lv[lv.length-1].flatMap(n=>n.ch));
+    L.innerHTML=lv.map(l=>`<div class="lvl">${l.map((n,k)=>`<div class="bn ${n.leaf?'leaf':''} ${fresh.has(n.id)?'flash':''}" data-id="${n.id}">${Array.from({length:MAX},(_,i)=>`<span class="${i<n.keys.length?'':'e'}">${i<n.keys.length?n.keys[i]:'·'}</span>`).join('')}</div>${n.leaf&&k<l.length-1?'<span class="nx">→</span>':''}`).join('')}</div>`).join('');
+    requestAnimationFrame(lines);
+  }
+  function lines(){
+    const svg=$('svg',box),br=box.getBoundingClientRect();svg.setAttribute('width',box.scrollWidth);svg.setAttribute('height',box.scrollHeight);
+    const els={};$$('.bn',box).forEach(e=>els[e.dataset.id]=e);let h='';
+    (function walk(n){if(n.leaf)return;const a=els[n.id].getBoundingClientRect();n.ch.forEach(c=>{const b=els[c.id].getBoundingClientRect();
+      h+=`<path d="M${a.left+a.width/2-br.left+box.scrollLeft},${a.bottom-br.top} C${a.left+a.width/2-br.left+box.scrollLeft},${(a.bottom+b.top)/2-br.top} ${b.left+b.width/2-br.left+box.scrollLeft},${(a.bottom+b.top)/2-br.top} ${b.left+b.width/2-br.left+box.scrollLeft},${b.top-br.top}" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6"/>`;walk(c)})})(tree.root);
+    svg.innerHTML=h;svg.style.color='var(--c)';
+  }
+  function hl(k,cb){
+    timers.forEach(clearTimeout);timers=[];fresh=new Set();render();
+    const p=path(k);
+    p.forEach((n,i)=>timers.push(setTimeout(()=>{$$('.bn',box).forEach(e=>e.classList.remove('on'));const el=$(`.bn[data-id="${n.id}"]`,box);if(el)el.classList.add('on');
+      msg.innerHTML=n.leaf?`Sampai di <b>daun</b> [${n.keys.join(', ')}].`:`Node index [${n.keys.join(', ')}]: tentukan anak untuk ${k}…`;
+      if(i===p.length-1)timers.push(setTimeout(()=>cb(n),600))},i*700)));
+  }
+  $('#bi',root).onclick=()=>{
+    const k=+$('#bk',root).value;if(!Number.isFinite(k))return;
+    hl(k,leaf=>{const log=insert(k);render();msg.innerHTML=`<b>Insert ${k}:</b> `+(log.length?log.join('; '):'muat di daun, <b>tidak perlu split</b>.')});
+  };
+  $('#bs',root).onclick=()=>{
+    const k=+$('#bk',root).value;
+    hl(k,leaf=>{const f=leaf.keys.includes(k);if(f){const i=leaf.keys.indexOf(k);const el=$(`.bn[data-id="${leaf.id}"]`,box);$$('span',el)[i].classList.add('hit')}
+      msg.innerHTML=f?`✅ <b>${k}</b> ditemukan di daun, ikuti pointer ke record. Jumlah node dilewati: ${path(k).length} (sama untuk semua key, karena pohon seimbang).`:`❌ <b>${k}</b> tidak ada di daun → record tidak ada.`});
+  };
+  $('#br',root).onclick=()=>{timers.forEach(clearTimeout);nid=0;tree={root:mk(true)};fresh=new Set();render();msg.textContent='Pohon di-reset.'};
+  $('#bd',root).onclick=()=>{
+    timers.forEach(clearTimeout);nid=0;tree={root:mk(true)};fresh=new Set();render();
+    [10,20,30,40,50,60,70,80,35,45].forEach((k,i)=>timers.push(setTimeout(()=>{const log=insert(k);render();msg.innerHTML=`<b>Insert ${k}:</b> `+(log.length?log.join('; '):'muat di daun, tidak perlu split.')},i*1500+400)));
+  };
+  window.addEventListener('resize',lines);
+  render();
+})();
+
+/* ================= transaction demo ================= */
+(function(){
+  const items=['INSERT baris invoice 1009','INSERT baris line (invoice 1009)','UPDATE product: PROD_QOH − 1','UPDATE customer: CUST_BALANCE + 277.55','INSERT acct_transaction 10007'];
+  const logs=[['I','INVOICE','— → (1009, 10016, 277.55)'],['I','LINE','— → (1009, 1, 89-WRE-Q)'],['U','PRODUCT.PROD_QOH','12 → 11'],['U','CUSTOMER.CUST_BALANCE','0.00 → 277.55'],['I','ACCT_TRANSACTION','— → (10007, charge, 277.55)']];
+  function H(o){
+    const done=o.done||0;
+    const lis=items.map((x,i)=>{let c='',ic='⬜';if(i<done){c='done';ic='✅'}if(o.undone&&i<done){c='undo';ic='↩️'}if(o.crash&&i===done){c='crash';ic='💥'}return `<li class="${c}"><span class="ic">${ic}</span><span>${i+1}. ${x}</span></li>`}).join('');
+    let b;if(o.commit)b='<span class="badge ok">✅ COMMIT: perubahan permanen, DB konsisten</span>';else if(o.undone)b='<span class="badge ok">✅ ROLLBACK selesai: DB konsisten lagi</span>';else if(o.crash)b='<span class="badge bad">💥 DB INKONSISTEN: invoice &amp; stok berubah, pelanggan tidak ditagih</span>';else if(done)b='<span class="badge warn">⏳ Sementara belum konsisten (wajar sebelum COMMIT)</span>';else b='<span class="badge ok">✅ Konsisten (kondisi awal)</span>';
+    let lg='<div>[T1] BEGIN TRANSACTION</div>';
+    for(let i=0;i<done;i++)lg+=`<div>[T1] ${logs[i][0]} ${logs[i][1]}  ${logs[i][2]}</div>`;
+    if(o.commit)lg+='<div>[T1] COMMIT</div>';
+    if(o.crash)lg+='<div class="u">-- ⚡ listrik mati, tidak ada COMMIT</div>';
+    if(o.undone){lg+='<div class="u">-- pulih: baca log, transaksi tanpa COMMIT di-ROLLBACK</div>';for(let i=done-1;i>=0;i--)lg+=`<div class="u">UNDO ${logs[i][1]}: kembalikan nilai “sebelum”</div>`;lg+='<div class="u">-- selesai ✅</div>'}
+    return `<div class="two"><div><ul class="chk">${lis}</ul><div style="margin-top:8px">${b}</div></div><div><div class="lbl">Transaction log (DBMS menulis ini)</div><div class="log">${lg}</div></div></div>`;
+  }
+  const ok=[{t:'Transaksi dimulai. DB konsisten.',h:H({})}];
+  for(let i=1;i<=5;i++)ok.push({t:`Statement ${i} dijalankan dan dicatat di log (nilai sebelum &amp; sesudah).`,h:H({done:i})});
+  ok.push({t:'<b>COMMIT</b>: semua perubahan disimpan permanen, transaksi selesai.',h:H({done:5,commit:true})});
+  const bad=[{t:'Transaksi dimulai. DB konsisten.',h:H({})},
+    {t:'Statement 1 jalan.',h:H({done:1})},{t:'Statement 2 jalan.',h:H({done:2})},{t:'Statement 3 jalan (stok sudah berkurang).',h:H({done:3})},
+    {t:'💥 <b>Mati listrik</b> sebelum statement 4! Pelanggan belum ditagih, acct_transaction belum ada.',h:H({done:3,crash:true})},
+    {t:'DBMS menyala lagi, membaca <b>transaction log</b>, dan meng-<b>ROLLBACK</b> semua yang belum COMMIT. Data kembali ke kondisi awal.',h:H({done:3,undone:true})}];
+  stepper('d-tx',[{label:'✅ Skenario sukses',steps:ok},{label:'💥 Skenario mati listrik',steps:bad}],2200);
+})();
+
+/* ================= lost update / dirty / inconsistent ================= */
+function tl(s){return `<div class="tl"><div class="tcard ${s.a1||''}"><h4>T1 · beli +100</h4>${s.t1}</div><div class="dbbox ${s.dbk||''}"><small>PROD_QOH di DB</small><div class="v ${s.bump?'bump':''}">${s.db}</div><small>${s.lock||'&nbsp;'}</small></div><div class="tcard ${s.a2||''}"><h4>T2 · jual −30</h4>${s.t2}</div></div>`}
+(function(){
+  const nolock=[
+    {t:'Awal: <code>PROD_QOH = 35</code>. T1 menambah 100, T2 mengurangi 30. Hasil benar: 35 + 100 − 30 = <b>105</b>.',h:tl({db:35,t1:'menunggu giliran',t2:'menunggu giliran'})},
+    {t:'T1 <b>READ</b> PROD_QOH → 35.',h:tl({db:35,t1:'READ → 35',a1:'act',t2:'menunggu'})},
+    {t:'T2 <b>READ</b> PROD_QOH → 35 juga. T1 <u>belum commit</u>, dan tak ada yang mencegahnya.',h:tl({db:35,t1:'sudah baca 35',t2:'READ → 35',a2:'act'})},
+    {t:'T1 menghitung 35 + 100 = 135, lalu <b>WRITE 135</b> dan COMMIT.',h:tl({db:135,bump:1,t1:'WRITE 135 · COMMIT ✅',a1:'act',t2:'masih memegang angka 35'})},
+    {t:'T2 menghitung dari angka basi: 35 − 30 = <b>5</b>, lalu <b>WRITE 5</b>. Hasil T1 <b>tertimpa</b>.',h:tl({db:5,bump:1,dbk:'badv',t1:'WRITE 135 · COMMIT ✅',t2:'hitung 35 − 30 = 5<br>WRITE 5 · COMMIT',a2:'err'})},
+    {t:'❌ Hasil akhir <b>5</b>, seharusnya <b>105</b>. Pembelian 100 unit &ldquo;hilang&rdquo;: <b>lost update</b>.',h:tl({db:5,dbk:'badv',t1:'update-nya hilang 😢',a1:'err',t2:'selesai'})}];
+  const lock=[
+    {t:'Awal sama: <code>PROD_QOH = 35</code>. Kali ini DBMS memakai <b>lock</b>.',h:tl({db:35,t1:'menunggu giliran',t2:'menunggu giliran'})},
+    {t:'T1 meminta <b>exclusive lock</b> → diberikan, lalu READ → 35.',h:tl({db:35,lock:'🔒 dipegang T1',t1:'LOCK ✔ · READ → 35',a1:'act',t2:'menunggu'})},
+    {t:'T2 juga ingin akses, tetapi lock dipegang T1 → T2 <b>MENUNGGU</b>.',h:tl({db:35,lock:'🔒 dipegang T1',t1:'bekerja…',a1:'act',t2:'minta LOCK ⏳ menunggu',a2:'wait'})},
+    {t:'T1 menulis 135, COMMIT, lalu <b>UNLOCK</b>.',h:tl({db:135,bump:1,lock:'🔓 bebas',t1:'WRITE 135 · COMMIT · UNLOCK',a1:'act',t2:'masih menunggu',a2:'wait'})},
+    {t:'T2 mendapat lock dan membaca nilai <b>terbaru</b>: 135.',h:tl({db:135,lock:'🔒 dipegang T2',t1:'selesai ✅',t2:'LOCK ✔ · READ → 135',a2:'act'})},
+    {t:'✅ T2: 135 − 30 = <b>105</b>. Sama dengan hasil eksekusi serial. Tidak ada update yang hilang.',h:tl({db:105,bump:1,dbk:'goodv',lock:'🔓 bebas',t1:'selesai ✅',t2:'WRITE 105 · COMMIT · UNLOCK',a2:'act'})}];
+  stepper('d-lost',[{label:'😬 Tanpa kontrol',steps:nolock},{label:'🔐 Dengan lock',steps:lock}],2400);
+  const dirty=[
+    {t:'Awal: <code>PROD_QOH = 35</code>. T1 menambah 100 (bagian dari transaksi yang lebih panjang). T2 menjual 30. Hasil benar bila T1 batal: 35 − 30 = <b>5</b>.',h:tl({db:35,t1:'menunggu',t2:'menunggu'})},
+    {t:'T1 <b>WRITE 135</b>, tetapi <u>belum COMMIT</u> (masih mengerjakan bagian lain).',h:tl({db:135,bump:1,lock:'belum commit!',t1:'WRITE 135 (belum COMMIT)',a1:'act',t2:'menunggu'})},
+    {t:'T2 <b>membaca 135</b>: data yang belum resmi (uncommitted). Ini melanggar <b>Isolation</b>.',h:tl({db:135,lock:'belum commit!',t1:'masih bekerja',t2:'READ → 135 😱',a2:'act'})},
+    {t:'Bagian kedua T1 error → T1 <b>ROLLBACK</b>. DB kembali ke 35. T2 tidak tahu.',h:tl({db:35,bump:1,t1:'ERROR → ROLLBACK ↩️',a1:'err',t2:'masih memegang angka 135'})},
+    {t:'T2 menghitung 135 − 30 = <b>105</b> dan menulisnya.',h:tl({db:105,bump:1,dbk:'badv',t1:'sudah dibatalkan',t2:'WRITE 105 · COMMIT',a2:'err'})},
+    {t:'❌ Hasil <b>105</b>, seharusnya <b>5</b>. T2 membangun hasil dari angka (135) yang tak pernah resmi ada: <b>uncommitted data</b>.',h:tl({db:105,dbk:'badv',t1:'batal',t2:'hasilnya salah'})}];
+  stepper('d-dirty',[{label:'',steps:dirty}],2400);
+})();
+(function(){
+  const P=(a,b,c)=>T('PRODUCT',['Produk','PROD_QOH'],[a,b,c],{pk:['Produk']});
+  const I=s=>`<div class="two"><div>${s.p}</div><div><div class="tcard ${s.a1||''}"><h4>T1 · SELECT SUM(prod_qoh)</h4>${s.t1}</div><div class="tcard ${s.a2||''}" style="margin-top:8px"><h4>T2 · pindah 10 unit: QW1 → QQ2</h4>${s.t2}</div></div></div>`;
+  const steps=[
+    {t:'Awal: 18 + 5 + 20 = <b>43</b>. T2 akan memperbaiki kesalahan input: kurangi 10 dari 1558-QW1, tambah 10 ke 1546-QQ2. Total seharusnya tetap 43 sebelum &amp; sesudah.',h:I({p:P(['1558-QW1',18],['1546-QQ2',5],['1570-ZZ9',20]),t1:'belum mulai',t2:'belum mulai'})},
+    {t:'T1 mulai menjumlah: membaca 1558-QW1 = <b>18</b> (sebelum dikurangi T2).',h:I({p:P({c:['1558-QW1',{v:18,k:'ok'}]},['1546-QQ2',5],['1570-ZZ9',20]),t1:'sum = 18',a1:'act',t2:'belum mulai'})},
+    {t:'T2 berjalan di tengah: QW1 → 8, QQ2 → 15, lalu COMMIT. (Total DB tetap 43.)',h:I({p:P(['1558-QW1',{v:8,k:'new'}],['1546-QQ2',{v:15,k:'new'}],['1570-ZZ9',20]),t1:'sum = 18 (sudah baca QW1 versi lama)',t2:'UPDATE ×2 · COMMIT ✅',a2:'act'})},
+    {t:'T1 melanjutkan: membaca 1546-QQ2 = <b>15</b> (versi baru).',h:I({p:P(['1558-QW1',8],{c:['1546-QQ2',{v:15,k:'ok'}]},['1570-ZZ9',20]),t1:'sum = 18 + 15 = 33',a1:'act',t2:'selesai ✅'})},
+    {t:'T1 membaca 1570-ZZ9 = 20.',h:I({p:P(['1558-QW1',8],['1546-QQ2',15],{c:['1570-ZZ9',{v:20,k:'ok'}]}),t1:'sum = 33 + 20 = <b>53</b>',a1:'act',t2:'selesai ✅'})},
+    {t:'❌ T1 melaporkan <b>53</b>, padahal total sebenarnya <b>43</b>. T1 melihat sebagian data sebelum diubah (18) dan sebagian sesudah (15): <b>inconsistent retrieval</b>.',h:I({p:P(['1558-QW1',8],['1546-QQ2',15],['1570-ZZ9',20]),t1:'hasil: <b>53 ≠ 43</b>',a1:'err',t2:'selesai ✅'})}];
+  stepper('d-incons',[{label:'',steps}],2600);
+})();
+
+/* ================= lock granularity ================= */
+(function(){
+  const root=$('#d-lockgrid');
+  const lv=[['db','DB'],['table','Tabel'],['page','Page'],['row','Row'],['field','Field']];
+  const desc={db:'Paling sederhana, tapi <b>semua</b> transaksi lain tertahan.',table:'Seluruh tabel PRODUCT terkunci; tabel lain bebas.',page:'Satu page (di sini 2 baris) terkunci. Baris tetangga di page yang sama ikut tertahan.',row:'Hanya baris itu. Baris lain (bahkan satu page) bebas. Paling umum dipakai.',field:'Hanya satu sel. Paling fleksibel, tetapi overhead sangat tinggi sehingga <b>sangat jarang</b> dipakai.'};
+  const cov=(l,t,r,c)=>({db:true,table:t==='P',page:t==='P'&&(r>>1)===1,row:t==='P'&&r===2,field:t==='P'&&r===2&&c===2})[l];
+  const pr=[{t:'C',r:0,c:0,n:'A',d:'tabel CUSTOMER'},{t:'P',r:6,c:2,n:'B',d:'baris 7 (page lain)'},{t:'P',r:3,c:2,n:'C',d:'baris 4 (satu page dengan baris 3)'},{t:'P',r:2,c:1,n:'D',d:'kolom Nama di baris 3 (row yang sama)'}];
+  root.insertAdjacentHTML('beforeend',`<div class="row modes">${lv.map((x,i)=>`<button class="btn ${x[0]==='row'?'sel':''}" data-l="${x[0]}">${x[1]}-level</button>`).join('')}</div><div class="two"><div id="lgv"></div><div><div class="res" id="lgr"></div></div></div><div class="cap" id="lgc"></div>`);
+  function draw(l){
+    const cell=(t,r,c,txt)=>{const p=pr.find(x=>x.t===t&&x.r===r&&x.c===c);return `<td class="${cov(l,t,r,c)?'locked':''} ${p?'pr':''}">${p?`<span class="pbadge">${p.n}</span>`:''}${txt}</td>`};
+    let h='<div class="lbl"><b>PRODUCT</b> (baris bergaris kiri oranye = awal page baru). T1 mengubah baris 3 kolom QOH 🔒</div><table class="lg"><tr><th>Kode</th><th>Nama</th><th>QOH</th></tr>';
+    const nm=['Pensil','Buku','Pulpen','Penghapus','Spidol','Map','Stapler','Lem'];
+    for(let r=0;r<8;r++)h+=`<tr class="${r%2===0?'pg':''}">${cell('P',r,0,'P'+(r+1))}${cell('P',r,1,nm[r])}${cell('P',r,2,(r===2?'<b>35</b>':10+r*3))}</tr>`;
+    h+='</table><div class="lbl"><b>CUSTOMER</b></div><table class="lg"><tr><th>ID</th><th>Nama</th></tr><tr>'+cell('C',0,0,'10016')+cell('C',0,1,'Budi')+'</tr></table>';
+    $('#lgv',root).innerHTML=h;
+    $('#lgr',root).innerHTML='<b>Bisa diakses T2?</b>'+pr.map(p=>`<div><span class="pbadge">${p.n}</span> ${p.d}: ${cov(l,p.t,p.r,p.c)?'<b style="color:var(--bad)">⛔ harus menunggu</b>':'<b style="color:var(--ok)">✅ boleh</b>'}</div>`).join('');
+    $('#lgc',root).innerHTML=desc[l];
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;$$('[data-l]',root).forEach(x=>x.classList.toggle('sel',x===b));draw(b.dataset.l)});
+  draw('row');
+})();
+
+/* ================= 2PL ================= */
+(function(){
+  const root=$('#d-2pl');
+  root.insertAdjacentHTML('beforeend',`<div id="tp"></div><div class="ctrl"><button class="b p" id="tpr">▶ Putar animasi</button></div>`);
+  function draw(){
+    $('#tp',root).innerHTML=`<svg viewBox="0 0 540 230" style="width:100%;max-width:640px;display:block"><rect x="40" y="20" width="180" height="170" fill="var(--ok)" opacity=".10"/><rect x="340" y="20" width="160" height="170" fill="var(--bad)" opacity=".10"/>
+    <text x="130" y="38" text-anchor="middle" font-size="13" font-weight="700">Growing phase</text><text x="130" y="54" text-anchor="middle" font-size="11" opacity=".7">hanya minta lock</text>
+    <text x="420" y="38" text-anchor="middle" font-size="13" font-weight="700">Shrinking phase</text><text x="420" y="54" text-anchor="middle" font-size="11" opacity=".7">hanya lepas lock</text>
+    <line x1="40" y1="190" x2="520" y2="190" stroke="currentColor" opacity=".4"/><line x1="40" y1="20" x2="40" y2="190" stroke="currentColor" opacity=".4"/>
+    <text x="280" y="222" text-anchor="middle" font-size="12" opacity=".7">waktu →</text><text x="14" y="110" font-size="12" opacity=".7" transform="rotate(-90 14 110)">jumlah lock dipegang</text>
+    <path id="tpp" d="M40,190 H100 V160 H160 V130 H220 V100 H340 V130 H400 V160 H460 V190 H510" fill="none" stroke="var(--c)" stroke-width="4" stroke-linejoin="round"/>
+    <g font-size="11" font-weight="700"><text x="100" y="178">Lock A</text><text x="160" y="148">Lock B</text><text x="220" y="118">Lock C</text><text x="340" y="148" text-anchor="start" dx="6">Unlock A</text><text x="400" y="178" dx="6">Unlock B</text><text x="456" y="206">Unlock C</text></g>
+    <circle cx="220" cy="100" r="6" fill="var(--warn)"/><text x="228" y="94" font-size="11" fill="var(--warn)" font-weight="800" style="fill:var(--warn)">LOCKED POINT</text></svg>`;
+    const p=$('#tpp',root),len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.animation='dash 3.6s ease-in-out forwards';
+  }
+  $('#tpr',root).onclick=draw;draw();
+})();
+
+/* ================= deadlock ================= */
+(function(){
+  const A='<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>';
+  function svg(s){
+    const box=(x,y,w,h,txt,cls,sub)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--surface)" stroke="${cls}" stroke-width="3"/><text x="${x+w/2}" y="${y+h/2+(sub?-2:5)}" text-anchor="middle" font-weight="800" font-size="15">${txt}</text>${sub?`<text x="${x+w/2}" y="${y+h/2+14}" text-anchor="middle" font-size="11">${sub}</text>`:''}</g>`;
+    const hold=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ok)" stroke-width="3.5" marker-end="url(#ah)"/>`;
+    const want=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--bad)" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ah)"/>`;
+    let g=box(40,20,130,54,'T1',s.dead?'var(--bad)':s.r?'var(--ok)':'var(--c)')+
+      box(350,20,130,54,'T2',s.dead?'var(--bad)':s.r?'var(--muted)':'var(--c)',s.r?'ROLLBACK ↩️':'')+
+      box(40,170,130,54,'Data X','var(--line)',s.x)+box(350,170,130,54,'Data Y','var(--line)',s.y);
+    if(s.h1)g+=hold(105,74,105,168);
+    if(s.h2)g+=hold(415,74,415,168);
+    if(s.w1)g+=want(170,66,348,182);
+    if(s.w2)g+=want(350,66,172,182);
+    if(s.r2)g+=hold(170,58,348,196);
+    return `<svg viewBox="0 0 520 240" style="width:100%;max-width:600px;display:block;margin:auto"><defs>${A}</defs>${g}${s.dead?'<text x="260" y="128" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--bad)">💀 DEADLOCK</text>':''}</svg><div class="lbl" style="text-align:center"><span style="color:var(--ok)"><b>━▶</b> memegang lock</span> &nbsp; <span style="color:var(--bad)"><b>╍▶</b> menunggu lock</span></div>`;
+  }
+  const steps=[
+    {t:'T1 butuh data X lalu Y. T2 butuh Y lalu X. Awalnya semua bebas.',h:svg({x:'bebas',y:'bebas'})},
+    {t:'T1 mengunci <b>X</b>.',h:svg({x:'🔒 T1',y:'bebas',h1:1})},
+    {t:'T2 mengunci <b>Y</b>.',h:svg({x:'🔒 T1',y:'🔒 T2',h1:1,h2:1})},
+    {t:'T1 minta <b>Y</b>, tapi Y dipegang T2 → T1 <b>menunggu</b>.',h:svg({x:'🔒 T1',y:'🔒 T2',h1:1,h2:1,w1:1})},
+    {t:'T2 minta <b>X</b>, tapi X dipegang T1 → T2 <b>menunggu</b>. Keduanya saling tunggu selamanya: <b>deadlock</b>.',h:svg({x:'🔒 T1',y:'🔒 T2',h1:1,h2:1,w1:1,w2:1,dead:1})},
+    {t:'<b>Penyelesaian:</b> DBMS memilih korban (lewat time-out, deteksi deadlock, atau skema wait/die &amp; wound/wait). T2 di-<b>rollback</b>, melepas Y, lalu T1 bisa lanjut.',h:svg({x:'🔒 T1',y:'🔒 T1',h1:1,r2:1,r:1})}];
+  stepper('d-dead',[{label:'',steps}],2400);
+})();
+
+/* ================= wait/die ================= */
+(function(){
+  const root=$('#d-wd');
+  root.insertAdjacentHTML('beforeend',`<div class="row"><b>Skema:</b><button class="btn sel" data-s="wd">WAIT / DIE</button><button class="btn" data-s="ww">WOUND / WAIT</button></div><div class="row"><b>Yang meminta lock:</b><button class="btn sel" data-r="old">Transaksi TUA (stamp kecil)</button><button class="btn" data-r="young">Transaksi MUDA (stamp besar)</button></div><div class="stage" id="wv"></div><div class="cap" id="wc"></div>`);
+  let s='wd',r='old';
+  function draw(){
+    const req=r==='old'?{n:'T1',ts:'11548789',tag:'tua'}:{n:'T2',ts:'19562545',tag:'muda'};
+    const hold=r==='old'?{n:'T2',ts:'19562545',tag:'muda'}:{n:'T1',ts:'11548789',tag:'tua'};
+    let reqState='',holdState='',txt='';
+    if(s==='wd'){if(r==='old'){reqState='⏳ MENUNGGU';txt=`<b>${req.n}</b> (tua) meminta lock milik ${hold.n} (muda) → <b>menunggu</b> sampai ${hold.n} selesai &amp; melepas lock.`}else{reqState='💀 MATI (rollback)';txt=`<b>${req.n}</b> (muda) meminta lock milik ${hold.n} (tua) → <b>${req.n} mati</b>: di-rollback dan dijadwal ulang dengan time stamp yang sama.`}}
+    else{if(r==='old'){holdState='💥 DI-ROLLBACK';txt=`<b>${req.n}</b> (tua) meminta lock milik ${hold.n} (muda) → ${req.n} <b>melukai</b> ${hold.n}: ${hold.n} di-rollback &amp; dijadwal ulang dengan stamp yang sama.`}else{reqState='⏳ MENUNGGU';txt=`<b>${req.n}</b> (muda) meminta lock milik ${hold.n} (tua) → <b>menunggu</b> sampai ${hold.n} selesai &amp; melepas lock.`}}
+    $('#wv',root).innerHTML=`<div class="tl" style="grid-template-columns:1fr auto 1fr"><div class="tcard ${reqState.includes('MATI')?'err':reqState?'wait':'act'}"><h4>${req.n} · ${req.tag}</h4><small>stamp ${req.ts}</small><br>meminta lock ➜<br><b>${reqState||'lanjut'}</b></div><div style="align-self:center;font-size:26px">🔒</div><div class="tcard ${holdState?'err':'act'}"><h4>${hold.n} · ${hold.tag}</h4><small>stamp ${hold.ts}</small><br>memegang lock<br><b>${holdState||'lanjut bekerja'}</b></div></div>`;
+    $('#wc',root).innerHTML=txt;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){s=b.dataset.s;$$('[data-s]',root).forEach(x=>x.classList.toggle('sel',x===b))}if(b.dataset.r){r=b.dataset.r;$$('[data-r]',root).forEach(x=>x.classList.toggle('sel',x===b))}draw()});
+  draw();
+})();
+
+/* ================= optimistic ================= */
+(function(){
+  const P=(a,b,c,note)=>`<div class="pipe"><div class="ph ${a||''}"><b>1 · Read</b><small>baca DB, hitung, update ke <i>salinan pribadi</i> (file temporer)</small></div><div class="ph ${b||''}"><b>2 · Validation</b><small>cek: apakah perubahan merusak integritas / bentrok?</small></div><div class="ph ${c||''}"><b>3 · Write</b><small>simpan permanen ke DB</small></div></div>${note?`<p style="margin:10px 0 0">${note}</p>`:''}`;
+  const base=[{t:'Transaksi berjalan <b>tanpa lock dan tanpa time stamp</b>; diasumsikan jarang konflik.',h:P()},{t:'<b>Read phase:</b> transaksi membaca DB dan mengerjakan semuanya di <b>salinan pribadi</b>. DB asli belum disentuh.',h:P('on')},{t:'<b>Validation phase:</b> sebelum commit, sistem memeriksa apakah hasilnya aman.',h:P('ok','on')}];
+  const good=base.concat([{t:'✅ Valid → <b>Write phase</b>: perubahan disimpan permanen di DB. Selesai tanpa pernah menunggu.',h:P('ok','ok','on')}]);
+  const conf=base.concat([{t:'❌ Validasi gagal (data diubah transaksi lain sejak dibaca) → <b>rollback</b>: salinan dibuang, transaksi diulang.',h:P('ok','bad','','↩️ Salinan pribadi dibuang, DB asli aman.')}]);
+  stepper('d-opt',[{label:'😊 Tidak ada konflik',steps:good},{label:'⚡ Ada konflik',steps:conf}],2300);
+})();
+
+/* ================= quiz ================= */
+(function(){
+  const Q=[
+    ['Alamat Rudi tertulis di 5 baris, lalu ia pindah rumah dan hanya 3 baris yang diubah. Masalah ini disebut…',['Anomali insert','Anomali update','Anomali delete','Deadlock'],1,'Data yang sama harus diubah di banyak baris → anomali update.'],
+    ['PK = (NIM, Kode_MK). Atribut Nama_Mhs hanya bergantung pada NIM. Ini melanggar…',['1NF','2NF (partial dependency)','3NF (transitive dependency)','Isolation'],1,'Bergantung pada sebagian kunci komposit = partial dependency → pelanggaran 2NF.'],
+    ['Book → Author dan Author → Author_Nationality. Maka Book → Author_Nationality adalah ketergantungan…',['Penuh','Parsial','Transitif','Multivalue'],2,'Lewat atribut non-kunci perantara (Author) = transitif → pelanggaran 3NF.'],
+    ['Kolom mana yang paling layak diberi index?',['Jenis kelamin (L/P)','Status (aktif/non-aktif)','Tanggal lahir','Kolom TEXT berisi artikel panjang'],2,'Tanggal lahir bersparsitas tinggi (banyak nilai berbeda); yang lain bernilai sedikit/repetitif atau LOB.'],
+    ['Ada INDEX (A, B, C). Query dengan WHERE hanya pada kolom B dan C. Index…',['Dipakai penuh','Tidak dipakai (tak mencakup kolom paling kiri A)','Dipakai untuk B saja','Dipakai untuk C saja'],1,'Composite index mengikuti aturan kolom paling kiri.'],
+    ['Saat daun B+ Tree penuh dan di-split, key tengah…',['Dihapus','Di-copy up ke induk (tetap ada di daun)','Di-push up dan hilang dari daun','Dipindah ke daun sebelah'],1,'Daun → copy up; node index → push up.'],
+    ['Dibanding dense index, sparse index…',['Lebih cepat selalu','Lebih hemat ruang & murah perawatan, tapi data harus terurut','Bisa dipakai pada data tak terurut','Tidak butuh pointer'],1,'Sparse: satu entri per blok; syaratnya data terurut (clustering).'],
+    ['Setelah COMMIT, listrik mati, tetapi data tetap tersimpan. Sifat ACID yang berperan…',['Atomicity','Consistency','Isolation','Durability'],3,'Durability: transaksi yang sudah commit tidak hilang apa pun yang terjadi.'],
+    ['T1 dan T2 sama-sama membaca 35. T1 menulis 135, T2 menulis 5. Hasil akhir 5. Masalahnya…',['Lost update','Uncommitted data','Inconsistent retrieval','Deadlock'],0,'Hasil T1 tertimpa T2 → lost update.'],
+    ['T1 memegang X dan minta Y; T2 memegang Y dan minta X. Ini…',['Two-phase locking','Deadlock','Optimistic validation','Lock upgrade'],1,'Saling menunggu lock → deadlock.'],
+    ['Skema WAIT/DIE: transaksi yang MUDA meminta lock milik transaksi yang TUA. Hasilnya…',['Si muda menunggu','Si muda mati (rollback & dijadwal ulang)','Si tua di-rollback','Keduanya lanjut'],1,'Wait/die: yang tua menunggu, yang muda mati.'],
+    ['Dua transaksi sama-sama meminta SHARED lock pada data yang sama. Hasilnya…',['Salah satu menunggu','Deadlock','Keduanya boleh (kompatibel)','Keduanya rollback'],2,'Shared–shared kompatibel; baru konflik bila ada exclusive.']
+  ];
+  const box=$('#quiz');let answered=0,right=0;
+  Q.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map((o,j)=>`<label data-j="${j}">${String.fromCharCode(65+j)}. ${o}</label>`).join('')+`<div class="why">💬 ${q[3]}</div>`;
+    d.addEventListener('click',e=>{const l=e.target.closest('label');if(!l||d.dataset.done)return;d.dataset.done=1;const j=+l.dataset.j;
+      $$('label',d).forEach(x=>{if(+x.dataset.j===q[2])x.classList.add('right')});if(j!==q[2])l.classList.add('wrong');
+      $('.why',d).style.display='block';answered++;if(j===q[2])right++;
+      if(answered===Q.length){const s=$('#score');s.style.display='block';s.innerHTML=`<h4>Skor kamu: ${right} / ${Q.length}</h4>${right>=10?'Mantap! Tinggal latihan soal normalisasi dan B+ Tree.':right>=7?'Bagus. Ulangi bagian yang salah lewat demo-nya.':'Masih bisa naik. Buka lagi analogi + demo tiap bab, lalu coba ulang (muat ulang halaman).'}`}});
+    box.appendChild(d);
+  });
+})();
+
+/* ================= nav, progress, theme ================= */
+(function(){
+  const bar=$('#bar');
+  addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+  const links=$$('nav.side a[href^="#"]');const map={};links.forEach(a=>map[a.getAttribute('href').slice(1)]=a);
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map[e.target.id];if(a)a.classList.add('on');const c=e.target.closest('section.chap');if(c)bar.style.background=getComputedStyle(c).getPropertyValue('--c')}})},{rootMargin:'-20% 0px -70% 0px'});
+  Object.keys(map).forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
+  $('#themeBtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'};
+})();
+</script></body></html>
