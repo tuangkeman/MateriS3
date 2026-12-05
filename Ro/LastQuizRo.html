@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Riset Operasi: Transportasi, Penugasan, IP</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--fg:#1d2433;--mut:#5b6578;--card:#f3f5f9;--ac:#1f6feb;--bd:#d5dae3;--code:#0f1623;--cf:#d6e2ff;--ok:#e8f6ec;--wr:#fff4dd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161f;--fg:#e6e9f0;--mut:#9aa4b8;--card:#1b2130;--ac:#6ea8ff;--bd:#2b3347;--code:#0a0e16;--cf:#cfe0ff;--ok:#16301f;--wr:#3a3018}}
+:root[data-theme="dark"]{--bg:#12161f;--fg:#e6e9f0;--mut:#9aa4b8;--card:#1b2130;--ac:#6ea8ff;--bd:#2b3347;--code:#0a0e16;--cf:#cfe0ff;--ok:#16301f;--wr:#3a3018}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:.3em 0}h2{font-size:1.25rem;margin:0 0 .4em;color:var(--ac)}h3{font-size:1rem;margin:1em 0 .3em}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}nav a{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:4px 12px;font-size:.85rem;color:var(--fg);text-decoration:none}
+section{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:16px 0}
+.box{border-radius:8px;padding:8px 12px;margin:10px 0;font-size:.93rem}.ok{background:var(--ok)}.wr{background:var(--wr)}
+.sv{overflow-x:auto}svg{max-width:100%;height:auto;display:block;margin:8px auto}svg text{fill:var(--fg);font:11px system-ui}svg .l{stroke:var(--mut);stroke-width:1.5}svg .n{fill:var(--bg);stroke:var(--ac);stroke-width:1.5}
+.cfg{overflow-x:auto;border:1px solid var(--bd);border-radius:8px;margin:8px 0}table{border-collapse:collapse;width:100%;font-size:.88rem}
+td{padding:4px 8px;vertical-align:top;border-top:1px solid var(--bd)}tr:first-child td{border-top:0}td:first-child{background:var(--code);color:var(--cf);font:12.5px ui-monospace,Menlo,monospace;white-space:pre;width:1%}td:last-child{min-width:200px}
+.dev{font-weight:700;padding:4px 8px;background:var(--bd)}
+.hero{background:linear-gradient(135deg,#1f6feb,#7c3aed);color:#fff;border-radius:16px;padding:24px 20px;margin:4px 0 12px;box-shadow:0 8px 24px rgba(31,111,235,.25)}.hero h1{color:#fff;font-size:1.7rem;line-height:1.25;margin:0 0 6px}.hero p{margin:0;opacity:.92}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chips span{background:rgba(255,255,255,.2);border-radius:20px;padding:2px 10px;font-size:.8rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);padding:8px 0;margin:0 0 4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;transition:.15s}nav a:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+section{border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);border-left:5px solid var(--ac);padding:20px}
+h2{display:flex;align-items:center;gap:10px;font-size:1.2rem;line-height:1.3}.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:1rem}
+h2+p{background:color-mix(in srgb,var(--ac) 10%,transparent);border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-size:.95rem}
+.sv{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:6px;margin:8px 0}svg .n{fill:color-mix(in srgb,var(--ac) 12%,var(--bg))}svg .rt{fill:color-mix(in srgb,var(--ac) 28%,var(--bg))}svg .l{stroke:var(--ac);opacity:.7}
+.cfg{border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}td:first-child{padding:8px 12px;line-height:1.5}td:last-child{padding:8px 12px}tr:nth-child(even) td:last-child{background:color-mix(in srgb,var(--ac) 4%,transparent)}
+.dev{background:color-mix(in srgb,var(--ac) 22%,var(--card));color:var(--fg);font-size:.85rem;letter-spacing:.03em;text-transform:uppercase}
+.box{border-left:4px solid #e0a100}.box.ok{border-left-color:#2da44e}code{background:var(--card);border:1px solid var(--bd);border-radius:4px;padding:0 4px}
+.cfg{overflow:hidden}table,tbody,tr,td{display:block;width:100%}tr{border-top:1px solid var(--bd)}tr:first-child{border-top:0}td{border-top:0}td:first-child{white-space:pre-wrap;overflow-wrap:anywhere;width:auto;border-radius:0}td:last-child{min-width:0;padding:8px 12px 10px}td:last-child:not(.dev)::before{content:"Fungsi: ";font-weight:700;color:var(--ac)}td.dev{white-space:normal;font:700 .85rem system-ui}tr:nth-child(even) td:last-child{background:none}
+tr{display:grid;grid-template-columns:minmax(0,56%) minmax(0,44%)}td{width:auto}td.dev{grid-column:1/-1}td:last-child:not(.dev)::before{content:none}td:first-child{font-size:12px;padding:8px 10px}td:last-child:not(.dev){font-size:.85rem;padding:8px 10px;border-left:3px solid var(--ac);align-self:stretch}
+html,body{height:auto;overflow-x:hidden;overflow-y:auto}nav{position:static;overflow:visible;flex-wrap:wrap}body::before{display:none}.cfg{overflow:visible}.sv{overflow-x:auto;-webkit-overflow-scrolling:touch}td:first-child{overflow-x:auto}
+@media (max-width:520px){main{padding:10px}section{padding:14px}.hero h1{font-size:1.4rem}}
+#ink{position:fixed;inset:0;z-index:20;pointer-events:none;touch-action:none}#ink.on{pointer-events:auto;cursor:crosshair}
+#tb{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 24px);background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px 12px;box-shadow:0 6px 24px rgba(0,0,0,.28);font:13px system-ui;color:var(--fg);user-select:none}
+#tb button{font:inherit;cursor:pointer;color:var(--fg)}#tb .m{border:1px solid var(--bd);background:var(--bg);padding:5px 11px;border-radius:8px}#tb .m.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#tb .sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);padding:0}#tb .sw.on{outline:2px solid var(--ac);outline-offset:2px}#tb input[type=range]{width:90px}main{padding-bottom:100px}
+main{max-width:min(1400px,100%);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.sv svg{width:100%;max-width:780px}
+@media (min-width:1100px){body{font-size:17px}}
+@media (pointer:coarse){#tb button.m{padding:9px 14px}#tb .sw{width:30px;height:30px}#tb input[type=range]{width:120px}}
+@media (max-width:520px){#tb{left:8px;right:8px;justify-content:center}}
+@media (max-width:420px){tr{grid-template-columns:minmax(0,58%) minmax(0,42%)}td:first-child{font-size:11px}}
+#tb .m.dg{background:#d1242f;color:#fff;border-color:#d1242f}
+:fullscreen{background:var(--bg);overflow:auto}
+b,strong{background:color-mix(in srgb,#f59e0b 28%,transparent);border-radius:3px;padding:0 3px}.pk{fill:#f59e0b;stroke:#fff;stroke-width:2}.cap{margin:0 0 10px;font-size:.82rem;color:var(--mut);text-align:center}.rem{border-left:4px solid #e0a100;background:var(--wr);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:.93rem}
+@media (prefers-reduced-motion:reduce){.pk{display:none}}
+/* toolbar bisa disembunyikan: #bh (di toolbar) menutup, #tbo (pil kecil) membuka lagi */
+#tbo{display:none;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;font:600 13px system-ui;cursor:pointer;color:#fff;background:var(--ac);border:0;border-radius:999px;padding:9px 14px;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+body.tbh #tb{display:none}body.tbh #tbo{display:block}body.tbh main{padding-bottom:60px}
+#tb .hd{margin-left:auto}
+/* graf: vertex bulat (g), vertex sorot (gs), sisi berarah/berbobot/sorot */
+svg .hv{fill:#fde68a;stroke:#f59e0b}svg .hvt{fill:#1d2433}svg .gt{font-weight:700;font-size:12px}svg .ah{fill:var(--ac);opacity:.8}svg .ahh{fill:#f59e0b}
+svg .l.hl{stroke:#f59e0b;stroke-width:3.5;opacity:1}svg .wl{font-weight:700;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+h3{color:var(--ac)}
+/* tabel biasa (langkah, perbandingan): jangan dikena aturan grid tabel config */
+.dt{margin:10px 0}.dt .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}
+.dt table{display:table;width:100%;border-collapse:collapse;font-size:.85rem}.dt thead{display:table-header-group}.dt tbody{display:table-row-group}.dt tr{display:table-row;border:0}
+.dt th,.dt td,.dt td:first-child,.dt td:last-child:not(.dev){display:table-cell;width:auto;padding:6px 10px;border:0;border-top:1px solid var(--bd);border-radius:0;background:none;color:var(--fg);font:inherit;font-size:.85rem;text-align:center;white-space:nowrap;overflow:visible;align-self:auto}
+.dt th{background:color-mix(in srgb,var(--ac) 18%,var(--card));font-weight:700;border-top:0}.dt tbody tr:nth-child(even) td,.dt tbody tr:nth-child(even) td:last-child:not(.dev){background:color-mix(in srgb,var(--ac) 6%,transparent)}
+.dt.lf td,.dt.lf th{text-align:left;white-space:normal;vertical-align:top}.dt.lf td:first-child{font-weight:700}
+td.dev,tr:nth-child(even) td.dev{background:color-mix(in srgb,var(--ac) 22%,var(--card))!important;color:var(--fg)!important}
+details.box>summary{cursor:pointer;margin-bottom:6px}.box p{margin:6px 0}.box ol{margin:6px 0;padding-left:22px}
+pre.code{background:var(--code);color:var(--cf);border-radius:10px;padding:10px 12px;margin:8px 0;font:12.5px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto;white-space:pre}
+/* simulator langkah demi langkah */
+.sim{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:14px 0}
+.sim .sh{font-weight:700;color:var(--ac);margin-bottom:8px}
+.sim .sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:8px}
+.sim label{display:flex;flex-direction:column;gap:3px;font-size:.82rem;color:var(--mut)}
+.sim label.ck{flex-direction:row;align-items:center;gap:6px;color:var(--fg)}
+.sim textarea,.sim input[type=text],.sim select{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;width:100%;box-sizing:border-box;min-width:0}
+.sim textarea{min-height:110px;resize:vertical}
+.sim select{font-family:inherit}
+.sim .sc2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.sim button{font:inherit;font-size:.88rem;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:36px}
+.sim button.pri{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+.sim button:disabled{opacity:.4;cursor:default}
+.sim .sp{flex-direction:row;align-items:center;gap:6px;margin-left:auto}.sim .sp select{width:auto}
+.sim input[type=range]{flex:1;min-width:120px}
+.sim .sx{font-size:.8rem;color:var(--mut)}
+.sim .sm{color:#b42318;font-size:.88rem}.sim .sm:empty{display:none}
+.sim .sbox{background:var(--card);border-left:4px solid var(--ac);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem;min-height:2.6em}
+.sim .sv2{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:4px;margin:8px 0}
+.sim .sv2 svg{width:100%;max-width:560px}
+.sim svg .nlb{font-size:11px;font-weight:700;fill:var(--ac)}
+.sim svg .fr{stroke:#f59e0b;stroke-width:2.5}.sim svg .ok.n,.sim svg circle.ok{fill:#bbf7d0;stroke:#16a34a}.sim svg text.ok{fill:#14532d}
+.sim svg .l.cu{stroke:#a855f7;stroke-width:3;stroke-dasharray:5 3;opacity:1}.sim svg .l.rj{stroke:#dc2626;stroke-width:2.5;stroke-dasharray:2 4;opacity:.9}
+.sim svg .ahr{fill:#dc2626}
+.sim .sgw{overflow-x:auto}
+.sim .sgr{display:inline-grid;gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:8px;overflow:hidden;font-size:.84rem;margin:6px 0}
+.sim .gh,.sim .gc{background:var(--card);padding:4px 10px;text-align:center;white-space:nowrap}
+.sim .gh{font-weight:700;background:color-mix(in srgb,var(--ac) 18%,var(--card))}
+.sim .gc.hr{background:#fde68a;color:#1d2433;font-weight:600}
+.sim .slg{font-size:.88rem;color:var(--mut);font-family:ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.sim .kb{display:flex;height:34px;border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin:8px 0 2px;background:var(--card)}
+.sim .kb span{display:flex;align-items:center;justify-content:center;font-size:.75rem;color:#1d2433;overflow:hidden;white-space:nowrap}.sim .ke{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--bd) 6px 7px)}
+.sim .kt{font-size:.8rem;color:var(--mut)}
+</style></head><body><main>
+<div class="hero"><h1>Riset Operasi: Transportasi, Penugasan, Integer Programming</h1><p>Dari model transportasi sampai metode Gomory, ringkas tapi lengkap, dengan contoh hitungan dan latihan. Coret-coret langsung di halaman.</p><div class="chips"><span>6 bab</span><span>Transportasi</span><span>Hungarian</span><span>Branch and Bound</span><span>Gomory</span></div></div>
+<div class="box wr"><b>Catatan jujur:</b> semua file terbaca. Jawaban latihan yang bertanda “hitunganku” kuhitung sendiri (dan kucek dengan solver), bukan dari sumber. Latihan transportasi nomor 1 dan 3 sengaja dibiarkan sebagai soal.</div>
+<nav id="nav"></nav><div id="app"></div>
+<section><h2>Catatan salah ketik di materi sumber</h2><div class="box ok">(a) Metode_Gomory: potongan kedua ditulis <code>sg2 − 1/7 s1 − 6/7 sg1</code>, yang benar <code>s2</code> (tabelnya memakai kolom s2). (b) RO-12 slide transportasi: label permintaan ketiga tertulis “pasar 1” semua, seharusnya pasar 1, 2, 3. (c) Soal Gomory contoh 2: ada simbol “$” nyasar di “5/12$” pada Tabel 3, dan Tabel 6 tidak ditampilkan. (d) RO-13: Z awal VAM ditulis 1.225 untuk X21 = 175 × 7, benar dan konsisten dengan 5.125.</div></section>
+</main>
+<script type="application/json" id="pen-data">{"t":0,"s":[]}</script>
+<script>
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+// ---- gambar topologi: node [id,x,y,tipe,label], link [a,b,label]
+function topo(N,L,w,h,F){let P={};N.forEach(n=>P[n[0]]=n);const R=t=>t=='r'?20:(t=='g'||t=='gs')?15:0;let s=`<svg viewBox="0 0 ${w} ${h}" width="${w}"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker><marker id="arh" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path class="ahh" d="M0 0L10 5L0 10z"/></marker></defs>`;
+// link [a,b,label,opsi]; opsi: d = berarah (panah), w = label bobot di tengah garis, h = sisi disorot (oranye)
+L.forEach(l=>{let a=P[l[0]],b=P[l[1]],o=l[3]||'',d=o.includes('d'),hl=o.includes('h'),x1=a[1],y1=a[2],x2=b[1],y2=b[2];
+if(d){const dx=x2-x1,dy=y2-y1,n=Math.hypot(dx,dy)||1;x1+=dx/n*R(a[3]);y1+=dy/n*R(a[3]);x2-=dx/n*(R(b[3])+2);y2-=dy/n*(R(b[3])+2)}
+s+=`<line class="l${hl?' hl':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${d?` marker-end="url(#${hl?'arh':'ar'})"`:''}/>`;
+if(l[2]!==undefined&&l[2]!=='')s+=o.includes('w')?`<text class="wl" x="${(a[1]+b[1])/2}" y="${(a[2]+b[2])/2+4}" text-anchor="middle">${l[2]}</text>`:`<text x="${(a[1]+b[1])/2+4}" y="${(a[2]+b[2])/2-3}">${l[2]}</text>`});
+N.forEach(n=>{let[,x,y,t,lb]=n;if(t=='g'||t=='gs'){const q=lb.split('|');s+=`<circle class="n${t=='gs'?' hv':''}" cx="${x}" cy="${y}" r="15"/><text class="gt${t=='gs'?' hvt':''}" x="${x}" y="${y+4}" text-anchor="middle">${q[0]}</text>`;q.slice(1).forEach((z,i)=>s+=`<text x="${x}" y="${y+28+i*12}" text-anchor="middle">${z}</text>`);return}
+if(t=='r')s+=`<circle class="n rt" cx="${x}" cy="${y}" r="20"/>`;else if(t=='s')s+=`<rect class="n" x="${x-24}" y="${y-12}" width="48" height="24" rx="4"/>`;else s+=`<rect class="n" x="${x-16}" y="${y-12}" width="32" height="24" rx="3" stroke-dasharray="3 2"/>`;
+lb.split('|').forEach((q,i)=>s+=`<text x="${x}" y="${y+(t=='r'?34:26)+i*12}" text-anchor="middle">${q}</text>`)});if(F&&F.length>1){const d=F.map((id,i)=>(i?'L':'M')+P[id][1]+' '+P[id][2]).join(' ');s+=`<circle class='pk' r='7'><animateMotion dur='${F.length*1.3}s' repeatCount='indefinite' path='${d}'/></circle>`}return s+'</svg>'}
+// tabel biasa {c:'judul',h:['kolom'],r:[[sel]],l:1 (rata kiri, teks panjang)}; sel boleh berisi <b>
+function dtab(t){return `<div class="dt${t.l?' lf':''}">${t.c?`<p class="cap">${t.c}</p>`:''}<div class="sc"><table>${t.h?`<thead><tr>${t.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead>`:''}<tbody>${t.r.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}
+// blok: judul kecil (c), diagram (tp, h, wd, fl, fln), tabel (tb), html bebas (ex)
+function blk(o){return `${o.c&&!o.h2?`<h3>${o.c}</h3>`:''}${o.tp?`<div class="sv">${topo(o.tp[0].map(n=>[n[0],+n[1],n[2],n[3],n[4]]),o.tp[1],o.wd||480,o.h||130,o.fl)}</div>`:''}${o.fl?`<p class='cap'>Animasi: ${o.fln||'jalur data dari awal sampai tujuan'}</p>`:''}${(o.tb||[]).map(dtab).join('')}${o.ex||''}${o.sim?`<div class="sim" data-k="${o.sim}"${o.alg?` data-alg="${o.alg}"`:''}></div>`:''}`}
+// blok kode: KD(`kode`) membungkus teks jadi kotak kode (tanda < dan & diamankan)
+const KD=c=>'<pre class="code">'+c.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>';
+// ===== SIMULATOR langkah demi langkah: jeda, lanjut, auto, dan input sendiri =====
+// Pakai di bab: {sim:'nama', alg:'opsional'} -> kotak simulasi di bawah diagram bab.
+// Simulator baru: SIMS.nama={title,fields,presets,build(v)}. build mengembalikan {err} atau {G,steps};
+// G (opsional, untuk graf)={N,E,P,dir,wt}; step={m:'teks',hn:{simpul:'cur|vis|fro|ok'},he:{indeksEdge:'sel|cu|rj'},nl:{simpul:'teks'},g:{head,rows,hl},l:['baris'],html,svg}.
+const SIMS={};let SUID=0;
+const sortN=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fm=x=>x===Infinity?'∞':(Math.round(x*100)/100).toString().replace('.',',');
+const pNum=s=>{const n=parseFloat(String(s).replace(',','.'));return isNaN(n)?null:n};
+function pEdges(txt){const E=[],N=[];const add=n=>{if(!N.includes(n))N.push(n)};
+for(const raw of String(txt).split('\n')){const s=raw.replace(/[→–—]|->/g,'-').trim();if(!s)continue;
+const m=s.match(/^([^\s,\-]+)\s*-\s*([^\s,\-]+)\s*(?:[\s,:]\s*(-?\d+(?:[.,]\d+)?))?$/);
+if(!m)return{err:'Baris tidak dikenali: “'+esc(raw.trim())+'”. Format: A-B 4 (simpul, tanda -, simpul, lalu bobot).'};
+if(m[1]==m[2])return{err:'Loop (“'+esc(raw.trim())+'”) tidak didukung di simulasi ini.'};
+add(m[1]);add(m[2]);E.push({u:m[1],v:m[2],w:m[3]===undefined?1:pNum(m[3])})}
+if(!E.length)return{err:'Isi minimal satu edge, mis. A-B 4.'};return{E,N}}
+function layout(N){const n=N.length,P={};N.forEach((id,i)=>{if(n==1){P[id]=[240,150];return}const a=-Math.PI/2+2*Math.PI*i/n;P[id]=[240+190*Math.cos(a),150+115*Math.sin(a)]});return P}
+function pGraph(v,wt){const r=pEdges(v.e);if(r.err)return r;const N=r.N;
+const start=(v.s||'').trim()||N[0];if(!N.includes(start))return{err:'Simpul awal “'+esc(start)+'” tidak ada di graf. Simpul yang ada: '+N.map(esc).join(', ')+'.'};
+if(N.length>12)return{err:'Maksimal 12 simpul supaya gambarnya terbaca.'};
+return{G:{N,E:r.E,P:layout(N),dir:!!v.dir,wt},start}}
+const eIdx=G=>{const m={};G.E.forEach((e,i)=>{m[e.u+'\u0001'+e.v]=i;if(!G.dir)m[e.v+'\u0001'+e.u]=i});return m};
+const nbr=(G,u)=>{const o=[];G.E.forEach((e,i)=>{if(e.u==u)o.push({v:e.v,w:e.w,i});else if(!G.dir&&e.v==u)o.push({v:e.u,w:e.w,i})});return o};
+function gsvg(G,st,uid){const{N,E,P,dir,wt}=G,hn=st.hn||{},he=st.he||{},nl=st.nl||{};
+let s=`<svg class="ss" viewBox="0 0 480 300"><defs>${[['a','ah'],['o','ahh'],['r','ahr']].map(([k,c])=>`<marker id="m${k}${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path class="${c}" d="M0 0L10 5L0 10z"/></marker>`).join('')}</defs>`;
+const has=new Set(E.map(e=>e.u+'\u0001'+e.v));let lab='';
+E.forEach((e,i)=>{const a=P[e.u],b=P[e.v],c=he[i]||'',dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,cv=dir&&has.has(e.v+'\u0001'+e.u)?18:0,nx=-uy*cv,ny=ux*cv;
+const x1=a[0]+(dir?ux*17:0),y1=a[1]+(dir?uy*17:0),x2=b[0]-(dir?ux*19:0),y2=b[1]-(dir?uy*19:0),cx=(a[0]+b[0])/2+nx*1.6,cy=(a[1]+b[1])/2+ny*1.6;
+const cl='l'+(c=='sel'?' hl':c=='cu'?' cu':c=='rj'?' rj':''),mk=dir?` marker-end="url(#m${c=='sel'?'o':c=='rj'?'r':'a'}${uid})"`:'';
+s+=cv?`<path class="${cl}" fill="none" d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}"${mk}/>`:`<line class="${cl}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${mk}/>`;
+if(wt)lab+=`<text class="wl" x="${cv?(x1+2*cx+x2)/4:(a[0]+b[0])/2}" y="${(cv?(y1+2*cy+y2)/4:(a[1]+b[1])/2)+4}" text-anchor="middle">${fm(e.w)}</text>`});
+s+=lab;
+N.forEach(id=>{const[x,y]=P[id],h=hn[id]||'',k=h=='cur'?' hv':h=='vis'||h=='ok'?' ok':h=='fro'?' fr':'';
+s+=`<circle class="n${k}" cx="${x}" cy="${y}" r="17"/><text class="gt${k?' hvt':''}" x="${x}" y="${y+4}" text-anchor="middle">${esc(id)}</text>`;if(nl[id]!==undefined)s+=`<text class="nlb" x="${x}" y="${y+33}" text-anchor="middle">${nl[id]}</text>`});
+return s+'</svg>'}
+// ---------- BFS / DFS ----------
+SIMS.trav={title:'Simulasi BFS dan DFS: isi graf sendiri, lalu jalankan langkah demi langkah',
+fields:[{id:'alg',l:'Algoritma',t:'sel',o:[['bfs','BFS (queue)'],['dfs','DFS (stack)']]},{id:'e',l:'Edge (satu per baris, mis. A-B)',t:'ta',v:'A-B\nA-D\nB-C\nB-E\nD-E'},{id:'s',l:'Simpul awal',t:'tx',v:'A'},{id:'dir',l:'Graf berarah',t:'chk',v:0}],
+presets:[['Graf kode slide (A–E)',{e:'A-B\nA-D\nB-C\nB-E\nD-E',s:'A',dir:0}],['Pohon A–F (slide BFS/DFS)',{e:'A-B\nA-C\nB-D\nB-E\nC-F',s:'A',dir:0}],['Graf berarah dengan siklus',{e:'A-B\nB-C\nC-A\nC-D',s:'A',dir:1}]],
+build(v){const r=pGraph(v,false);if(r.err)return r;const{G,start}=r,K=eIdx(G),bfs=v.alg=='bfs',steps=[],vis=[],par={};let q=[{n:start,p:null}];const inq=new Set([start]);
+const snap=(m,cur)=>{const hn={},he={};q.forEach(x=>{if(!vis.includes(x.n))hn[x.n]='fro'});vis.forEach(n=>{hn[n]='vis';if(par[n]!=null)he[K[par[n]+'\u0001'+n]]='sel'});if(cur)hn[cur]='cur';
+steps.push({m,hn,he,l:[(bfs?'Queue (depan di kiri): [':'Stack (top di kanan): [')+q.map(x=>x.n).join(', ')+']','Urutan kunjungan: '+(vis.join(' → ')||'-')]})};
+snap('Mulai: masukkan <b>'+esc(start)+'</b> ke '+(bfs?'queue':'stack')+'.');
+while(q.length){const x=bfs?q.shift():q.pop(),u=x.n;
+if(!bfs&&vis.includes(u)){snap('Pop <b>'+esc(u)+'</b>: sudah dikunjungi, lewati.');continue}
+vis.push(u);par[u]=x.p;const nb=[...new Set(nbr(G,u).map(o=>o.v))].filter(w=>bfs?!inq.has(w):!vis.includes(w)).sort(sortN);
+if(bfs){nb.forEach(w=>{q.push({n:w,p:u});inq.add(w)})}else nb.slice().reverse().forEach(w=>q.push({n:w,p:u}));
+snap((bfs?'Ambil <b>'+esc(u)+'</b> dari depan queue':'Pop <b>'+esc(u)+'</b> dari stack')+' dan kunjungi. '+(nb.length?(bfs?'Tetangga baru masuk queue: ':'Tetangga yang belum dikunjungi didorong (urutan abjad terbalik, supaya yang awal di-pop dulu): ')+'<b>'+nb.map(esc).join(', ')+'</b>.':'Tidak ada tetangga baru.'),u)}
+const un=G.N.filter(n=>!vis.includes(n));
+snap('<b>Selesai.</b> Urutan kunjungan: <b>'+vis.map(esc).join(' → ')+'</b>.'+(un.length?' Tidak terjangkau dari '+esc(start)+': '+un.map(esc).join(', ')+'.':''));return{G,steps}}};
+// ---------- Dijkstra ----------
+SIMS.dijkstra={title:'Simulasi Dijkstra: isi graf berbobot sendiri',
+fields:[{id:'e',l:'Edge berbobot (A-B 4, satu per baris)',t:'ta',v:'A-B 1\nB-C 3\nA-C 7\nC-D 1\nC-E 5\nD-E 7\nA-E 2'},{id:'s',l:'Simpul awal',t:'tx',v:'A'},{id:'dir',l:'Graf berarah',t:'chk',v:0}],
+presets:[['Contoh 1 slide (tak berarah, dari A)',{e:'A-B 1\nB-C 3\nA-C 7\nC-D 1\nC-E 5\nD-E 7\nA-E 2',s:'A',dir:0}],['Contoh 2 slide (berarah, dari S)',{e:'S-A 3\nS-C 2\nS-F 6\nC-A 2\nA-B 6\nA-D 1\nC-D 3\nD-E 4\nB-E 1\nF-E 2',s:'S',dir:1}],['Latihan 1 (berarah, dari s)',{e:'s-a 1\ns-b 5\na-c 2\na-b 2\na-d 1\nc-d 3\nc-e 1\nb-d 2\nd-e 2',s:'s',dir:1}],['Bobot negatif: Dijkstra gagal',{e:'A-B 5\nA-C 2\nB-C -10',s:'A',dir:1}]],
+build(v){const r=pGraph(v,true);if(r.err)return r;const{G,start}=r,steps=[],dist={},prev={},pe={},fin=new Set(),neg=G.E.some(e=>e.w<0);G.N.forEach(n=>dist[n]=Infinity);dist[start]=0;
+const snap=(m,cur,ce,res)=>{const hn={},he={},nl={};G.N.forEach(n=>{nl[n]=dist[n]===Infinity?'∞':fm(dist[n]);if(fin.has(n))hn[n]='ok';else if(dist[n]<Infinity)hn[n]='fro'});if(cur)hn[cur]='cur';G.N.forEach(n=>{if(pe[n]!=null)he[pe[n]]='sel'});if(ce!=null)he[ce]='cu';
+const path=n=>{const p=[];for(let x=n;x!=null;x=prev[x])p.unshift(x);return p.join('–')};
+steps.push({m,hn,he,nl,g:{head:res?['Vertex','Jarak','Jalur']:['Vertex','dist','prev','status'],rows:G.N.map(n=>res?[esc(n),fm(dist[n]),dist[n]===Infinity?'tak terjangkau':esc(path(n))]:[esc(n),fm(dist[n]),prev[n]!=null?esc(prev[n]):'-',fin.has(n)?'final':dist[n]<Infinity?'sementara':'-']),hl:cur?[G.N.indexOf(cur)]:[]}})};
+snap('Inisialisasi: dist['+esc(start)+'] = 0, semua simpul lain = ∞.'+(neg?' <b>Peringatan:</b> ada bobot negatif, Dijkstra bisa memberi hasil salah (lihat bab Bellman-Ford).':''));
+for(;;){let u=null;G.N.forEach(n=>{if(!fin.has(n)&&dist[n]<Infinity&&(u==null||dist[n]<dist[u]))u=n});if(u==null)break;fin.add(u);
+snap('Pilih simpul belum final dengan dist terkecil: <b>'+esc(u)+'</b> (dist = '+fm(dist[u])+'). Jaraknya dianggap <b>final</b>.',u);
+nbr(G,u).forEach(o=>{if(fin.has(o.v)){snap('Edge '+esc(u)+'→'+esc(o.v)+' ('+fm(o.w)+'): '+esc(o.v)+' sudah final, dilewati.'+(dist[u]+o.w<dist[o.v]?' <b>Padahal '+fm(dist[u])+' + '+fm(o.w)+' = '+fm(dist[u]+o.w)+' &lt; '+fm(dist[o.v])+'</b>: inilah kegagalan Dijkstra pada bobot negatif.':''),u,o.i);return}
+const alt=dist[u]+o.w;if(alt<dist[o.v]){const was=dist[o.v];dist[o.v]=alt;prev[o.v]=u;pe[o.v]=o.i;snap('Relaksasi '+esc(u)+'→'+esc(o.v)+': '+fm(dist[u])+' + '+fm(o.w)+' = <b>'+fm(alt)+'</b> &lt; '+fm(was)+', jadi dist['+esc(o.v)+'] = '+fm(alt)+', prev = '+esc(u)+'.',u,o.i)}
+else snap('Relaksasi '+esc(u)+'→'+esc(o.v)+': '+fm(dist[u])+' + '+fm(o.w)+' = '+fm(alt)+' tidak lebih kecil dari '+fm(dist[o.v])+', tidak berubah.',u,o.i)})}
+snap('<b>Selesai.</b> Jarak terpendek dari '+esc(start)+' ke tiap simpul ada di tabel (garis oranye = pohon jalur terpendek).'+(neg?' Ingat: ada bobot negatif, hasil ini belum tentu benar.':''),null,null,1);return{G,steps}}};
+// ---------- Bellman-Ford ----------
+SIMS.bf={title:'Simulasi Bellman-Ford: coba bobot negatif dan negative cycle',
+fields:[{id:'e',l:'Edge berbobot (urutan baris = urutan relaksasi)',t:'ta',v:'A-B 4\nA-C 5\nB-C -2\nB-D 6\nC-D 3'},{id:'s',l:'Simpul awal',t:'tx',v:'A'},{id:'dir',l:'Graf berarah',t:'chk',v:1},{id:'stop',l:'Berhenti dini bila satu iterasi tanpa perubahan',t:'chk',v:0}],
+presets:[['Contoh slide (A–D)',{e:'A-B 4\nA-C 5\nB-C -2\nB-D 6\nC-D 3',s:'A',dir:1,stop:0}],['Latihan: ada negative cycle (a–f)',{e:'a-c 14\nc-d -8\nd-e 2\ne-c 5\ne-f 9',s:'a',dir:1,stop:0}],['Soal dari titik 0',{e:'0-1 1\n0-2 10\n1-3 2\n2-3 -10\n3-4 3',s:'0',dir:1,stop:0}]],
+build(v){const r=pGraph(v,true);if(r.err)return r;const{G,start}=r,steps=[],dist={},prev={},pe={},hist=[],V=G.N.length;
+const arcs=[];G.E.forEach((e,i)=>{arcs.push({u:e.u,v:e.v,w:e.w,i});if(!G.dir)arcs.push({u:e.v,v:e.u,w:e.w,i})});
+if(V*arcs.length>700)return{err:'Terlalu banyak langkah. Kurangi jumlah simpul/edge.'};
+G.N.forEach(n=>dist[n]=Infinity);dist[start]=0;
+const snap=(m,cur,fin)=>{const hn={},he={},nl={};G.N.forEach(n=>{nl[n]=dist[n]===Infinity?'∞':fm(dist[n]);if(dist[n]<Infinity)hn[n]='fro'});G.N.forEach(n=>{if(pe[n]!=null)he[pe[n]]='sel'});if(cur){he[cur.i]='cu';hn[cur.u]='cur'}
+steps.push({m,hn,he,nl,g:{head:['Vertex','dist','parent'],rows:G.N.map(n=>[esc(n),fm(dist[n]),prev[n]!=null?esc(prev[n]):'-'])},l:hist.slice()})};
+const relax=(a,verbose)=>{const t=esc(a.u)+'→'+esc(a.v)+' ('+fm(a.w)+')';if(dist[a.u]===Infinity){snap('Edge '+t+': dist['+esc(a.u)+'] masih ∞, dilewati.',a);return false}
+const alt=dist[a.u]+a.w;if(alt<dist[a.v]){const was=dist[a.v];dist[a.v]=alt;prev[a.v]=a.u;pe[a.v]=a.i;snap('Edge '+t+': '+fm(dist[a.u])+' + '+fm(a.w)+' = <b>'+fm(alt)+'</b> &lt; '+fm(was)+', perbarui dist['+esc(a.v)+'] = '+fm(alt)+' (parent '+esc(a.u)+').',a);return true}
+snap('Edge '+t+': '+fm(dist[a.u])+' + '+fm(a.w)+' = '+fm(alt)+' tidak lebih kecil dari '+fm(dist[a.v])+', tidak berubah.',a);return false};
+snap('Inisialisasi: dist['+esc(start)+'] = 0, lainnya ∞. Relaksasi semua edge sebanyak |V| − 1 = <b>'+(V-1)+'</b> iterasi.');
+let ran=0;for(let it=1;it<=V-1;it++){let ch=false;arcs.forEach(a=>{if(relax(a))ch=true});ran=it;hist.push('Iterasi '+it+': '+G.N.map(n=>esc(n)+'='+fm(dist[n])).join(', '));
+snap('<b>Akhir iterasi '+it+'</b>: '+(ch?'ada jarak yang berubah.':'tidak ada perubahan.'));if(!ch&&v.stop){steps[steps.length-1].m+=' Berhenti dini, tidak mungkin ada perubahan lagi.';break}}
+let neg=null;for(const a of arcs){if(dist[a.u]<Infinity&&dist[a.u]+a.w<dist[a.v]){neg=a;snap('<b>Pengecekan negative cycle:</b> edge '+esc(a.u)+'→'+esc(a.v)+' ('+fm(a.w)+') masih bisa memperkecil dist['+esc(a.v)+']: '+fm(dist[a.u]+a.w)+' &lt; '+fm(dist[a.v])+'.',a);break}}
+if(neg)snap('<b>Ada negative cycle</b> yang terjangkau dari '+esc(start)+'. Jarak terpendek tidak terdefinisi (−∞) untuk simpul pada atau setelah siklus itu.',neg);
+else snap('<b>Pengecekan selesai: tidak ada negative cycle.</b> Tabel menunjukkan jarak terpendek final dari '+esc(start)+'.');return{G,steps}}};
+// ---------- MST: Kruskal dan Prim ----------
+SIMS.mst={title:'Simulasi Kruskal dan Prim: isi graf berbobot sendiri',
+fields:[{id:'alg',l:'Algoritma',t:'sel',o:[['kruskal','Kruskal'],['prim','Prim']]},{id:'e',l:'Edge berbobot (tak berarah)',t:'ta',v:'A-B 4\nA-C 2\nA-D 3\nA-E 9\nB-C 6\nD-E 2'},{id:'s',l:'Simpul awal (untuk Prim)',t:'tx',v:'A'}],
+presets:[['Graf slide Kruskal/Prim',{e:'A-B 4\nA-C 2\nA-D 3\nA-E 9\nB-C 6\nD-E 2',s:'A'}],['Contoh MST slide (total 12)',{e:'1-2 1\n2-3 2\n1-4 5\n2-5 4\n1-5 9\n4-5 7',s:'1'}]],
+build(v){const r=pGraph(Object.assign({},v,{dir:0}),true);if(r.err)return r;const{G,start}=r,K=eIdx(G),n=G.N.length,steps=[],took=[];let tot=0;
+const key=e=>[e.u,e.v].sort(sortN).join('|'),nm=e=>'('+esc(e.u)+', '+esc(e.v)+')';
+if(v.alg=='kruskal'){const ord=G.E.map((e,i)=>Object.assign({i},e)).sort((a,b)=>a.w-b.w||sortN(key(a),key(b))),rej=new Set(),root={};G.N.forEach(x=>root[x]=x);const find=x=>root[x]==x?x:root[x]=find(root[x]);
+const snap=(m,cur,st)=>{const he={},hn={};took.forEach(e=>{he[e.i]='sel'});rej.forEach(i=>he[i]='rj');if(cur)he[cur.i]=st;const comp={};G.N.forEach(x=>{const rr=find(x);comp[rr]=(comp[rr]||[]);comp[rr].push(x)});
+steps.push({m,hn,he,g:{head:['#','Edge','Bobot','Status'],rows:ord.map((e,k)=>['<span>'+(k+1)+'</span>',nm(e),fm(e.w),took.includes(e)?'diambil':rej.has(e.i)?'ditolak (cycle)':'-']),hl:cur?[ord.indexOf(cur)]:[]},l:['Komponen: '+Object.values(comp).map(c=>'{'+c.map(esc).join(', ')+'}').join(' '),'Total bobot sementara: '+fm(tot)]})};
+snap('Edge diurutkan menurut bobot (bobot sama: urut abjad). Tiap simpul awalnya satu komponen sendiri.');
+for(const e of ord){if(took.length==n-1)break;const a=find(e.u),b=find(e.v);if(a!=b){root[a]=b;took.push(e);tot+=e.w;snap('Periksa '+nm(e)+' bobot '+fm(e.w)+': '+esc(e.u)+' dan '+esc(e.v)+' beda komponen, <b>ambil</b>.',e,'sel')}
+else{rej.add(e.i);snap('Periksa '+nm(e)+' bobot '+fm(e.w)+': '+esc(e.u)+' dan '+esc(e.v)+' sudah satu komponen, bila diambil jadi <b>cycle</b>, tolak.',e,'rj')}}
+snap(took.length==n-1?'<b>Selesai:</b> terkumpul n − 1 = '+(n-1)+' edge. Total bobot MST = <b>'+fm(tot)+'</b>.':'<b>Selesai:</b> graf tidak terhubung, hasilnya spanning forest dengan total bobot <b>'+fm(tot)+'</b>.')}
+else{const T=new Set([start]);const snap=(m,cands,pick)=>{const hn={},he={};T.forEach(x=>hn[x]='ok');took.forEach(e=>he[e.i]='sel');(cands||[]).forEach(e=>he[e.i]='cu');if(pick)he[pick.i]='sel';
+steps.push({m,hn,he,g:cands&&cands.length?{head:['Kandidat','Bobot'],rows:cands.map(e=>[nm(e),fm(e.w)]),hl:[cands.indexOf(pick)]}:null,l:['Himpunan T: {'+[...T].map(esc).join(', ')+'}','Total bobot sementara: '+fm(tot)]})};
+snap('Mulai dari <b>'+esc(start)+'</b>: T = {'+esc(start)+'}.');
+while(T.size<n){const c=G.E.map((e,i)=>Object.assign({i},e)).filter(e=>T.has(e.u)!=T.has(e.v)).sort((a,b)=>a.w-b.w||sortN(key(a),key(b)));if(!c.length)break;const p=c[0],nv=T.has(p.u)?p.v:p.u;T.add(nv);took.push(p);tot+=p.w;
+snap('Kandidat = edge dari T ke luar T. Termurah: '+nm(p)+' bobot <b>'+fm(p.w)+'</b>, masukkan <b>'+esc(nv)+'</b> ke T.',c,p)}
+snap(T.size==n?'<b>Selesai:</b> semua simpul sudah di T. Total bobot MST = <b>'+fm(tot)+'</b>.':'<b>Selesai:</b> graf tidak terhubung dari '+esc(start)+', hanya '+T.size+' dari '+n+' simpul terjangkau. Total = <b>'+fm(tot)+'</b>.')}
+return{G,steps}}};
+// ---------- Knapsack ----------
+function bar(taken,cap){const used=taken.reduce((s,t)=>s+t.w,0);return `<div class="kb">${taken.map(t=>`<span style="flex:${t.w/cap};background:hsl(${(t.id*67)%360} 65% 70%)">#${t.id}${t.fr<1?' ('+fm(t.fr)+')':''}</span>`).join('')}<span style="flex:${Math.max(0,cap-used)/cap}" class="ke"></span></div><div class="kt">Terpakai ${fm(used)} dari kapasitas ${fm(cap)}</div>`}
+SIMS.knap={af:'mode',title:'Simulasi knapsack greedy: isi barang dan kapasitas sendiri',
+fields:[{id:'mode',l:'Jenis',t:'sel',o:[['01','0/1 knapsack (utuh atau tidak)'],['fr','Fractional (boleh sebagian)']]},{id:'st',l:'Strategi greedy',t:'sel',o:[['density','By density (value/weight)'],['weight','By weight (terkecil dulu)'],['value','By value (terbesar dulu)']]},{id:'it',l:'Barang (satu per baris: weight value)',t:'ta',v:'6 12\n5 15\n10 50\n5 10'},{id:'cap',l:'Kapasitas',t:'tx',v:'16'}],
+presets:[['0/1 soal slide (kapasitas 16)',{mode:'01',st:'density',it:'6 12\n5 15\n10 50\n5 10',cap:'16'}],['0/1 latihan (kapasitas 100, greedy gagal)',{mode:'01',st:'density',it:'100 40\n50 35\n45 18\n20 4\n10 10\n5 2',cap:'100'}],['Fractional k = 20',{mode:'fr',st:'density',it:'18 25\n15 24\n10 15',cap:'20'}],['Fractional latihan k = 15',{mode:'fr',st:'density',it:'1 5\n3 10\n5 15\n4 7\n1 8\n3 9\n2 4',cap:'15'}]],
+build(v){const cap=pNum(v.cap);if(cap==null||cap<=0)return{err:'Kapasitas harus angka positif.'};const items=[];
+for(const raw of v.it.split('\n')){const s=raw.trim();if(!s)continue;const t=s.split(/[\s,;]+/).map(pNum);if(t.length!=2||t.some(x=>x==null)||t[0]<=0||t[1]<0)return{err:'Baris “'+esc(s)+'” tidak valid. Format: weight value (weight &gt; 0).'};items.push({id:items.length+1,w:t[0],v:t[1],d:t[1]/t[0]})}
+if(!items.length)return{err:'Isi minimal satu barang.'};if(items.length>20)return{err:'Maksimal 20 barang.'};
+const key={weight:(a,b)=>a.w-b.w,value:(a,b)=>b.v-a.v,density:(a,b)=>b.d-a.d}[v.st],ord=items.slice().sort(key),fr=v.mode=='fr',steps=[],st={},taken=[];let rem=cap,tv=0;
+const snap=(m,hl)=>steps.push({m,html:bar(taken,cap),g:{head:['No','Weight','Value','V/W','Status'],rows:items.map(i=>[i.id,fm(i.w),fm(i.v),fm(i.d),st[i.id]||'-']),hl:hl?[hl-1]:[]},l:['Nilai total: '+fm(tv)+' | sisa kapasitas: '+fm(rem)]});
+snap('Urutan pertimbangan ('+({weight:'berat terkecil',value:'nilai terbesar',density:'density terbesar'})[v.st]+'): '+ord.map(i=>'#'+i.id).join(', ')+'.');
+for(const i of ord){if(rem<=0)break;if(i.w<=rem){taken.push({id:i.id,w:i.w,fr:1});rem-=i.w;tv+=i.v;st[i.id]='diambil utuh';snap('Barang #'+i.id+' (w '+fm(i.w)+', v '+fm(i.v)+') muat, <b>ambil utuh</b>.',i.id)}
+else if(fr){const f=rem/i.w;taken.push({id:i.id,w:rem,fr:f});tv+=i.v*f;st[i.id]='diambil '+fm(f);snap('Barang #'+i.id+' tidak muat utuh; ambil <b>sebagian '+fm(rem)+'/'+fm(i.w)+' = '+fm(f)+'</b>, nilai '+fm(i.v*f)+'. Tas penuh.',i.id);rem=0}
+else{st[i.id]='dilewati (tidak muat)';snap('Barang #'+i.id+' (w '+fm(i.w)+') <b>tidak muat</b> (sisa '+fm(rem)+'), lewati.',i.id)}}
+let end='<b>Selesai.</b> Total weight '+fm(cap-rem)+', total value <b>'+fm(tv)+'</b>.';
+if(!fr){const n=items.length;let best=0,bm=0;for(let m=0;m<(1<<n);m++){let w=0,s=0;for(let k=0;k<n;k++)if(m>>k&1){w+=items[k].w;s+=items[k].v}if(w<=cap&&s>best){best=s;bm=m}}
+end+=' Optimal (brute force, 2^'+n+' = '+(1<<n)+' kombinasi): <b>'+fm(best)+'</b> dengan barang '+items.filter((_,k)=>bm>>k&1).map(i=>'#'+i.id).join(', ')+'. '+(tv<best-1e-9?'<b>Greedy ini TIDAK optimal</b> untuk 0/1 knapsack.':'Kali ini greedy kebetulan optimal.')}
+else{let r2=cap,b=0;for(const i of items.slice().sort(key.density||((a,c)=>c.d-a.d))){if(r2<=0)break;const t=Math.min(i.w,r2);b+=i.v*t/i.w;r2-=t}end+=' Optimal fractional (greedy by density): <b>'+fm(b)+'</b>. '+(tv<b-1e-9?'Strategi ini tidak optimal; by density yang selalu optimal.':'Hasil ini sama dengan optimal.')}
+snap(end);return{steps}}};
+// ---------- Huffman ----------
+SIMS.huff={title:'Simulasi Huffman coding: isi frekuensi sendiri',
+fields:[{id:'f',l:'Karakter dan frekuensi (A=5 B=9 ...)',t:'ta',v:'A=5\nB=9\nC=12\nD=13\nE=16\nF=45'}],
+presets:[['Contoh slide (A–F, total 100)',{f:'A=5\nB=9\nC=12\nD=13\nE=16\nF=45'}],['Latihan di rumah',{f:'A=7\nB=12\nC=10\nD=18\nE=25\nF=28'}]],
+build(v){const t=v.f.replace(/[=:]/g,' ').split(/[\s,;]+/).filter(Boolean);if(t.length%2||t.length<4)return{err:'Isi minimal 2 karakter, format: A=5 B=9 (karakter lalu frekuensi).'};
+let ord=0;const nodes=[];for(let i=0;i<t.length;i+=2){const f=pNum(t[i+1]);if(f==null||f<=0)return{err:'Frekuensi “'+esc(t[i+1])+'” harus angka positif.'};if(nodes.some(n=>n.s==t[i]))return{err:'Karakter “'+esc(t[i])+'” muncul dua kali.'};nodes.push({s:t[i],f,o:ord++})}
+if(nodes.length>12)return{err:'Maksimal 12 karakter.'};
+const tot=nodes.reduce((s,n)=>s+n.f,0),steps=[];let q=nodes.slice();const sort=()=>q.sort((a,b)=>a.f-b.f||a.o-b.o);sort();
+const lbl=n=>n.s!=null?esc(n.s)+fm(n.f):fm(n.f);
+function draw(roots,done){let x=0;const pos=new Map();let md=0;const walk=(n,d)=>{md=Math.max(md,d);if(!n.c){pos.set(n,[x++,d]);return}n.c.forEach(c=>walk(c,d+1));pos.set(n,[(pos.get(n.c[0])[0]+pos.get(n.c[1])[0])/2,d])};
+roots.forEach((r,i)=>{if(i)x+=.6;walk(r,0)});const W=480,u=Math.min(64,(W-50)/Math.max(1,x-1)),ox=(W-u*(x-1))/2,H=md*60+70,P=n=>[ox+pos.get(n)[0]*u,28+pos.get(n)[1]*60];let s=`<svg class="ss" viewBox="0 0 ${W} ${H}">`,lab='',nd='';
+const go=n=>{if(!n.c)return;n.c.forEach((c,k)=>{const a=P(n),b=P(c);s+=`<line class="l" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;lab+=`<text class="wl" x="${(a[0]+b[0])/2}" y="${(a[1]+b[1])/2+4}" text-anchor="middle">${k}</text>`;go(c)})};roots.forEach(go);
+const nn=n=>{const[a,b]=P(n);nd+=`<circle class="n${n.s!=null?' hv':n===done?' ok':''}" cx="${a}" cy="${b}" r="16"/><text class="gt${n.s!=null||n===done?' hvt':''}" x="${a}" y="${b+4}" text-anchor="middle">${n.s!=null?esc(n.s):fm(n.f)}</text>`+(n.s!=null?`<text class="nlb" x="${a}" y="${b+30}" text-anchor="middle">${fm(n.f)}</text>`:'');if(n.c)n.c.forEach(nn)};roots.forEach(nn);return s+lab+nd+'</svg>'}
+const snap=(m,done)=>steps.push({m,svg:draw(q,done),l:['Priority queue (kecil → besar): '+q.map(lbl).join(', ')]});
+snap('Priority queue awal diurutkan dari frekuensi terkecil. Total frekuensi = '+fm(tot)+'. Label 0 = cabang kiri, 1 = cabang kanan.');
+if(nodes.length==1){const n=nodes[0];steps.push({m:'Hanya satu karakter: kode = 0.',svg:draw(q),l:[]});return{steps}}
+while(q.length>1){const a=q.shift(),b=q.shift(),n={f:a.f+b.f,c:[a,b],o:ord++};q.push(n);sort();snap('Ambil dua terkecil: <b>'+lbl(a)+'</b> dan <b>'+lbl(b)+'</b>, gabung menjadi <b>'+fm(n.f)+'</b> (kiri '+lbl(a)+', kanan '+lbl(b)+') dan masukkan lagi ke queue.',n)}
+const codes={},go=(n,c)=>{if(!n.c){codes[n.s]=c||'0';return}go(n.c[0],c+'0');go(n.c[1],c+'1')};go(q[0],'');let bits=0;const rows=nodes.map(n=>{bits+=n.f*codes[n.s].length;return[esc(n.s),fm(n.f),codes[n.s],fm(n.f)+' × '+codes[n.s].length+' = '+fm(n.f*codes[n.s].length)]});
+const fx=Math.max(1,Math.ceil(Math.log2(nodes.length)));
+steps.push({m:'<b>Selesai.</b> Total bit Huffman = <b>'+fm(bits)+'</b>, dibanding fixed-length '+fx+' bit × '+fm(tot)+' = <b>'+fm(fx*tot)+'</b> bit'+(bits<fx*tot?' (hemat '+fm(fx*tot-bits)+' bit).':'.'),svg:draw(q),g:{head:['Kar','Freq','Kode','Bit'],rows},l:[]});return{steps}}};
+// ---------- Koin ----------
+SIMS.coin={title:'Simulasi koin minimum (greedy): coba pecahan koin sendiri',
+fields:[{id:'c',l:'Nilai koin (pisahkan spasi atau koma)',t:'tx',v:'1 5 10 50 100 500 1000'},{id:'t',l:'Target uang pas',t:'tx',v:'29'}],
+presets:[['Yen (target 29)',{c:'1 5 10 50 100 500 1000',t:'29'}],['Greedy gagal: 1, 3, 4, 5 → 7',{c:'1 3 4 5',t:'7'}],['Greedy gagal: 1, 3, 4 → 6',{c:'1 3 4',t:'6'}]],
+build(v){const c=[...new Set(v.c.split(/[\s,;]+/).filter(Boolean).map(pNum))],T=pNum(v.t);if(!c.length||c.some(x=>x==null||x<=0||x!=Math.floor(x)))return{err:'Nilai koin harus bilangan bulat positif.'};if(T==null||T<=0||T!=Math.floor(T)||T>100000)return{err:'Target harus bilangan bulat positif (maksimal 100000).'};
+c.sort((a,b)=>b-a);const steps=[],cnt={};let rem=T,tot=0;
+const snap=(m,cur)=>steps.push({m,g:{head:['Koin','Jumlah dipakai','Nilai'],rows:c.map(x=>[fm(x),cnt[x]??'-',cnt[x]?fm(cnt[x]*x):'-']),hl:cur!=null?[c.indexOf(cur)]:[]},l:['Sisa: '+fm(rem)+' | koin terpakai: '+tot]});
+snap('Mulai dari koin terbesar. Target = '+fm(T)+'.');
+for(const x of c){const k=Math.floor(rem/x);cnt[x]=k;tot+=k;const was=rem;rem-=k*x;snap('Koin <b>'+fm(x)+'</b>: ⌊'+fm(was)+' / '+fm(x)+'⌋ = <b>'+k+'</b> koin, sisa '+fm(was)+' mod '+fm(x)+' = '+fm(rem)+'.',x)}
+const dp=[0];for(let a=1;a<=T;a++){dp[a]=Infinity;for(const x of c)if(x<=a&&dp[a-x]+1<dp[a])dp[a]=dp[a-x]+1}
+let end;if(rem>0)end='<b>Greedy gagal:</b> sisa '+fm(rem)+' tidak bisa dibayar pas.'+(dp[T]<Infinity?' Padahal ada solusi dengan '+dp[T]+' koin.':'');
+else end='<b>Selesai.</b> Greedy memakai <b>'+tot+'</b> koin. '+(dp[T]<tot?'Optimum sebenarnya <b>'+dp[T]+'</b> koin (hitung dengan dynamic programming), jadi <b>greedy tidak optimal</b> untuk set koin ini.':'Sama dengan optimum ('+dp[T]+' koin).');
+snap(end);return{steps}}};
+function fieldHtml(f){if(f.t=='ta')return `<label>${f.l}<textarea data-f="${f.id}" spellcheck="false">${esc(f.v)}</textarea></label>`;
+if(f.t=='tx')return `<label>${f.l}<input type="text" data-f="${f.id}" value="${esc(f.v)}" spellcheck="false" autocomplete="off"></label>`;
+if(f.t=='chk')return `<label class="ck"><input type="checkbox" data-f="${f.id}"${f.v?' checked':''}> ${f.l}</label>`;
+return `<label>${f.l}<select data-f="${f.id}">${f.o.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></label>`}
+function simMount(el){const D=SIMS[el.dataset.k];if(!D)return;const uid=++SUID;let ST=[],G=null,ix=0,tm=0,play=false;
+el.innerHTML=`<div class="sh">${D.title}</div>${D.presets?`<div class="sf"><label>Contoh siap pakai<select data-a="pre"><option value="">pilih contoh...</option>${D.presets.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')}</select></label></div>`:''}<div class="sf">${D.fields.map(fieldHtml).join('')}</div><div class="sc2"><button class="pri" data-a="apply">Terapkan dan mulai</button><span class="sx">Ctrl+Enter di kotak isian = terapkan</span></div><div class="sm" data-r="err" role="alert"></div>
+<div data-r="body" hidden><div class="sc2"><button data-a="first" title="Ke langkah awal">⏮</button><button data-a="prev" title="Langkah sebelumnya">◀ Mundur</button><button class="pri" data-a="play">▶ Auto</button><button data-a="next" title="Langkah berikutnya">Maju ▶</button><button data-a="last" title="Ke langkah akhir">⏭</button><label class="sp">Kecepatan<select data-a="spd"><option value="2200">Lambat</option><option value="1300" selected>Sedang</option><option value="550">Cepat</option></select></label></div>
+<div class="sc2"><input type="range" data-a="scrub" min="0" max="0" value="0" aria-label="Pilih langkah"><span class="sx" data-r="cnt"></span></div><div class="sbox" data-r="msg" aria-live="polite"></div><div data-r="viz"></div><div class="sgw" data-r="grid"></div><div class="slg" data-r="lines"></div></div>`;
+const Q=s=>el.querySelector(s),F=id=>el.querySelector('[data-f="'+id+'"]');
+const AF=F(D.af||'alg');if(el.dataset.alg&&AF)AF.value=el.dataset.alg;
+const vals=()=>{const v={};D.fields.forEach(f=>{const e=F(f.id);v[f.id]=f.t=='chk'?e.checked:e.value});return v};
+const setv=o=>{Object.keys(o).forEach(k=>{const e=F(k);if(!e)return;if(e.type=='checkbox')e.checked=!!o[k];else e.value=o[k]})};
+const stop=()=>{play=false;clearTimeout(tm);Q('[data-a=play]').textContent=ix>=ST.length-1&&ST.length?'↻ Ulang':ix>0?'▶ Lanjut':'▶ Auto'};
+function render(){const s=ST[ix];if(!s)return;Q('[data-r=msg]').innerHTML=s.m;Q('[data-r=viz]').innerHTML=s.svg?'<div class="sv2">'+s.svg+'</div>':s.html?s.html:G?'<div class="sv2">'+gsvg(G,s,uid)+'</div>':'';
+const g=s.g;Q('[data-r=grid]').innerHTML=g?`<div class="sgr" style="grid-template-columns:repeat(${g.head.length},auto)">${g.head.map(h=>`<div class="gh">${h}</div>`).join('')}${g.rows.map((r,ri)=>r.map(c=>`<div class="gc${(g.hl||[]).includes(ri)?' hr':''}">${c}</div>`).join('')).join('')}</div>`:'';
+Q('[data-r=lines]').innerHTML=(s.l||[]).map(x=>`<div>${x}</div>`).join('');Q('[data-r=cnt]').textContent='Langkah '+(ix+1)+' dari '+ST.length;const r=Q('[data-a=scrub]');r.max=ST.length-1;r.value=ix;
+Q('[data-a=prev]').disabled=ix==0;Q('[data-a=first]').disabled=ix==0;Q('[data-a=next]').disabled=ix>=ST.length-1;Q('[data-a=last]').disabled=ix>=ST.length-1;if(!play)Q('[data-a=play]').textContent=ix>=ST.length-1?'↻ Ulang':ix>0?'▶ Lanjut':'▶ Auto'}
+const go=n=>{ix=Math.max(0,Math.min(ST.length-1,n));render()};
+function tick(){if(!play)return;if(ix>=ST.length-1){stop();render();return}go(ix+1);if(ix>=ST.length-1){stop();render();return}tm=setTimeout(tick,+Q('[data-a=spd]').value)}
+function apply(){stop();const r=D.build(vals());if(r.err){Q('[data-r=err]').innerHTML=r.err;return}Q('[data-r=err]').innerHTML='';G=r.G||null;ST=r.steps;ix=0;Q('[data-r=body]').hidden=false;render()}
+el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+if(a=='apply')apply();else if(a=='first'){stop();go(0)}else if(a=='prev'){stop();go(ix-1)}else if(a=='next'){stop();go(ix+1)}else if(a=='last'){stop();go(ST.length-1)}
+else if(a=='play'){if(play){stop();render()}else{if(ix>=ST.length-1)ix=0;play=true;b.textContent='⏸ Jeda';go(ix);tm=setTimeout(tick,+Q('[data-a=spd]').value)}}});
+el.addEventListener('input',e=>{if(e.target.dataset.a=='scrub'){stop();go(+e.target.value)}});
+el.addEventListener('change',e=>{const t=e.target;if(t.dataset.a=='pre'&&t.value!==''){setv(D.presets[+t.value][1]);apply();t.value=''}else if(t.dataset.f&&(t.tagName=='SELECT'||t.type=='checkbox'))apply()});
+el.addEventListener('keydown',e=>{const t=e.target;if(/INPUT|TEXTAREA|SELECT/.test(t.tagName)&&t.dataset.a!='scrub'){if(e.key=='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();apply()}return}if(!ST.length)return;if(e.key=='ArrowRight'){stop();go(ix+1)}else if(e.key=='ArrowLeft'){stop();go(ix-1)}});
+apply()}
+
+const S=[
+{id:'b1',n:'Solusi awal',t:'1. Model transportasi dan solusi awal',
+why:'Transportasi = memindahkan barang dari <b>sumber (supply)</b> ke <b>tujuan (demand)</b> dengan biaya total minimum; biaya diasumsikan <b>proporsional dengan jumlah unit</b>. Balanced bila supply = demand, unbalanced bila beda. Alurnya: susun tabel, cari <b>solusi awal</b> (North-West, Least Cost, Vogel), lalu perbaiki ke <b>solusi optimum</b> (Stepping Stone atau MODI).',
+tb:[{c:'Tiga metode solusi awal (hasil pada contoh slide)',h:['Metode','Aturan','Hasil Z'],l:1,r:[
+['North-West Corner','Mulai sel kiri atas, alokasikan min(supply, demand). Supply habis: coret baris, turun. Demand habis: coret kolom, ke kanan. Ulangi sampai semua 0.','2690 (contoh 3 pabrik x 3 pasar)'],
+['Least Cost','Pilih sel biaya terkecil, alokasikan min(supply, demand), coret baris/kolom yang habis. Biaya sama: pilih yang bisa dialokasikan terbesar.','748 (contoh S1-S3 x D1-D4)'],
+['Vogel Approximation','Hitung penalty (selisih dua biaya terkecil) tiap baris dan kolom. Ambil penalty terbesar, alokasikan di sel biaya terkecil pada baris/kolom itu. Ulangi.','779 (data yang sama)']]},
+{c:'Contoh North-West: supply 120, 80, 80; demand 150, 70, 60',h:['Langkah','Sel','Alokasi','Sisa'],r:[['1','X11','120','supply P1 = 0, demand pasar 1 = 30'],['2','X21','30','demand pasar 1 = 0, supply P2 = 50'],['3','X22','50','supply P2 = 0, demand pasar 2 = 20'],['4','X32','20','demand pasar 2 = 0, supply P3 = 60'],['5','X33','60','semua 0']]}],
+ex:'<div class="box">Z NWC = 120·8 + 30·15 + 50·10 + 20·9 + 60·10 = <b>2690</b>. Formulasi umum: minimumkan Z = Σ cij·Xij, kendala jumlah per baris = supply, per kolom = demand, Xij ≥ 0.</div><div class="box rem"><b>Unbalanced:</b> bila total supply ≠ total demand (contoh 235 vs 215), tambahkan <b>kolom/baris dummy berbiaya 0</b> untuk selisihnya (20), lalu kerjakan biasa.</div><div class="box">Catatan: pada data S1-S3 itu Least Cost (748) ternyata lebih murah dari Vogel (779). Vogel <b>biasanya</b> lebih dekat ke optimum, tapi tidak dijamin.</div><details class="box ok"><summary>Soal latihan di slide (belum dijawab di materi)</summary>Latihan: gudang 1-4 ke Bogor/Bandung/Garut/Tasik; tabel unbalanced 76/82/77 vs 72/102/41; tabel 250/300/400 vs 200/225/275/250 (bandingkan NWC, Least Cost, Vogel). Kerjakan dengan langkah di atas.</details>'},
+{id:'b2',n:'Optimum transportasi',t:'2. Solusi optimum: Stepping Stone dan MODI',
+why:'Solusi awal belum tentu optimum. Dua cara mengujinya: <b>Stepping Stone</b> (hitung jalur tertutup tiap sel kosong) dan <b>MODI</b> (hitung Ui dan Vj). Keduanya berakhir di hasil akhir yang sama, hanya jumlah iterasi yang bisa beda. Data: biaya 6 8 10 / 7 11 11 / 4 5 12, supply 150, 175, 275, demand 200, 100, 300, awal VAM Z = 5125.',
+tb:[{c:'Stepping Stone iterasi 1 (dari Z = 5125)',h:['Sel kosong','Jalur tertutup','Perubahan biaya'],r:[['X11','X11→X13→X33→X31','+6 −10 +12 −4 = 4'],['X12','X12→X13→X33→X32','+8 −10 +12 −5 = 5'],['X22','X22→X32→X31→X21','+11 −5 +4 −7 = 3'],['<b>X23</b>','X23→X33→X31→X21','+11 −12 +4 −7 = <b>−4</b>']]},
+{c:'MODI iterasi 1: Ui + Vj = Cij pada sel terisi, U1 = 0',h:['Variabel','Nilai','Sel kosong','Cij − Ui − Vj'],r:[['V3','10','C11','4'],['U3','2','C12','5'],['V1, V2','2, 3','C22','3'],['U2','5','<b>C23</b>','<b>−4</b>']]},
+{c:'Iterasi 2 (Z = 4525): semua tidak negatif, selesai',h:['Sel kosong','Nilai'],r:[['X11 / C11','0'],['X12 / C12','1'],['X22 / C22','3'],['X33 / C33','4']]}],
+ex:'<div class="box rem"><b>Aturan jalur tertutup:</b> mulai dari sel kosong, bergerak horizontal/vertikal bergantian (tanpa diagonal), ujung panah selalu di sel terisi, tanda +, −, +, − dan <b>selalu berakhir −</b>. Pilih sel paling negatif, alokasikan sebanyak mungkin = <b>angka terkecil pada sel bertanda −</b>.</div><div class="box">X23 masuk dengan 150 (min dari sel − : X33 = 150 dan X21 = 175). Hasil: X13 = 150, X21 = 25, X23 = 150, X31 = 175, X32 = 100. Z = 1500 + 175 + 1650 + 700 + 500 = <b>4525</b>. Sudah kucek dengan LP: optimum memang 4525.</div><details class="box ok"><summary>Latihan slide: NWC (5925) dan Least Cost (4550)</summary>Hasil awal NWC Z = 5925 dan Least Cost Z = 4550. Lanjutkan dengan Stepping Stone/MODI; karena optimumnya unik 4525 pada data ini, keduanya harus berujung di 4525 (hitunganku, bukan dari sumber).</details>'},
+{id:'b3',n:'Penugasan',t:'3. Penugasan (algoritma Hungarian)',
+why:'Kasus khusus transportasi: n pekerja, n pekerjaan, <b>satu-satu</b>, biaya minimum. Hungarian: kurangi baris dengan min barisnya, lalu kolom dengan min kolomnya, tutup semua nol dengan garis sesedikit mungkin. Bila garis = n, optimum; bila kurang dari n, revisi tabel.',
+tb:[{c:'Contoh 4 karyawan x 4 pekerjaan (ribu rupiah)',h:['','1','2','3','4'],r:[['A','20','25','23','27'],['B','19','21','26','22'],['C','30','25','28','25'],['D','22','23','23','21']]},
+{c:'Setelah kurangi baris (min 20, 19, 25, 21) lalu kolom (min 0, 0, 2, 0)',h:['','1','2','3','4'],r:[['A','0','5','1','7'],['B','0','2','5','3'],['C','5','0','1','0'],['D','1','2','0','0']]},
+{c:'Garis cuma 3 (&lt; 4), revisi dengan c = 1: sel tak tertutup −c, sel tertutup dua garis +c',h:['','1','2','3','4'],r:[['A','0','4','0','6'],['B','0','1','4','2'],['C','6','0','1','0'],['D','2','2','0','0']]}],
+ex:'<div class="box ok">Setelah revisi tabel butuh 4 garis, jadi optimum. Penugasan: <b>A→3, B→1, C→2, D→4</b>, biaya 23 + 19 + 25 + 21 = <b>88</b> ribu (hitunganku, cocok dengan solver).</div><div class="box rem"><b>Variasi di slide:</b> (1) <b>tidak seimbang</b>: tambah baris/kolom dummy berbiaya 0. (2) <b>alokasi terlarang</b>: isi sel itu dengan M (bilangan positif sangat besar). (3) <b>maksimum</b>: negatifkan semua biaya jadi minimum lalu Hungarian.</div>'},
+{id:'b4',n:'Integer programming',t:'4. Integer programming dan enumerasi',
+why:'Kalau variabel harus <b>bulat</b> (jumlah pegawai, gudang) atau <b>0/1</b> (ya/tidak), hasil simpleks pecahan tidak bisa dipakai. <b>Pembulatan tidak menjamin optimum.</b> Contoh: maks Z = 7000x1 + 6000x2, 2x1 + 3x2 ≤ 12, 6x1 + 5x2 ≤ 30. LP: (3,75; 1,5), Z = 35,25.',
+tb:[{c:'Enumerasi eksplisit: coba semua titik bulat feasible',h:['x1,x2','Z (ribu)'],r:[['(4,1) hasil pembulatan','34'],['(3,2)','33'],['<b>(5,0)</b>','<b>35 (optimum)</b>'],['(0,4)','24']]}],
+ex:'<div class="box">Pembulatan ke (4,1) memberi 34, padahal (5,0) memberi 35. <b>Explicit enumeration</b> menghitung semua kemungkinan (hanya layak bila sedikit); <b>implicit enumeration</b> menghitung sebagian saja lewat aturan tertentu.</div><div class="box rem"><b>Soal 0-1 (5 proyek, dana 25/25/25 per tahun):</b> maks z = 20x1 + 40x2 + 20x3 + 15x4 + 30x5 dengan 5x1+4x2+3x3+7x4+8x5 ≤ 25; x1+7x2+9x3+4x4+6x5 ≤ 25; 8x1+10x2+2x3+x4+10x5 ≤ 25; xi ∈ {0,1}. Simpleks: z = 108,68 dengan x1 = 0,5789, x5 = 0,7368. Complete enumeration = 2⁵ = 32 kasus, naik <b>eksponensial</b>.</div><div class="box">Catatan: IP maksimasi nilainya ≤ LP; IP minimasi ≥ LP. LP infeasible maka IP infeasible. LP optimum sudah bulat maka itu optimum IP.</div><details class="box ok"><summary>Latihan slide: fasilitas perumahan (dana US$120.000, lahan 12 acres)</summary>Empat fasilitas (pemakaian/biaya/lahan): kolam 300/35.000/4, tenis 90/10.000/2, lapangan 400/25.000/7, gym 150/90.000/3. Hitungan sendiriku: 16 kombinasi, pilihan terbaik kolam + tenis + lapangan: biaya 70.000, lahan 13 &gt; 12 (tidak feasible). Kolam + lapangan: 60.000, lahan 11, pemakaian <b>700</b>. Kolam + tenis + gym: 135.000 melebihi dana. Jadi jawaban: <b>kolam + lapangan = 700 orang/hari</b>.</details>'},
+{id:'b5',n:'Branch and Bound',t:'5. Branch and Bound',
+why:'<b>Branch</b>: pecah masalah jadi dua cabang pada variabel pecahan (xi ≤ ⌊a⌋ dan xi ≥ ⌈a⌉). <b>Bound</b>: nilai LP tiap cabang jadi batas atas (maksimasi); cabang dipangkas bila infeasible, sudah bulat, atau batasnya ≤ solusi bulat terbaik.',
+h:215,tp:[[['r',240,22,'g','0|LP 35,25'],['a',90,85,'g','1|x1≤3 : 33'],['b',360,85,'g','2|x1≥4 : 35,2'],['c',270,150,'g','3|x2≤1 : 35,17'],['d',440,150,'g','4|x2≥2 : tak feasible'],['e',190,200,'g','5|x1≤4 : 34'],['f',350,200,'gs','6|x1≥5 : 35']],[['r','a','',''],['r','b','','h'],['b','c','','h'],['b','d',''],['c','e',''],['c','f','','h']]],
+fl:['r','b','c','f'],fln:'Jalur ke solusi optimum: cabang x1 ≥ 4, lalu x2 ≤ 1, lalu x1 ≥ 5 memberi (5,0) dengan Z = 35.',
+tb:[{c:'Pohon contoh (cabang x1 dulu)',h:['Node','Kendala tambahan','Solusi LP','Z (ribu)','Status'],r:[['0','-','(3,75; 1,5)','35,25','pecah'],['1','x1 ≤ 3','(3, 2)','33','bulat, calon terbaik'],['2','x1 ≥ 4','(4; 1,2)','35,2','pecah'],['3','x1 ≥ 4, x2 ≤ 1','(4,17; 1)','35,17','pecah'],['4','x1 ≥ 4, x2 ≥ 2','-','-','infeasible'],['5','… x1 ≤ 4','(4, 1)','34','bulat'],['6','… x1 ≥ 5','(5, 0)','35','bulat, <b>optimum</b>']]}],
+ex:'<div class="box rem">Memilih x2 untuk dicabangkan lebih dulu menghasilkan pohon berbeda, tetapi <b>nilai optimum tetap sama</b>.</div><details class="box ok"><summary>Latihan slide: maks 5x1 + 4x2, x1 + x2 ≤ 5, 10x1 + 6x2 ≤ 45 (hitunganku)</summary>LP: (3,75; 1,25), Z = 23,75. Cabang x1 ≤ 3: (3, 2), Z = 23 (bulat). Cabang x1 ≥ 4: (4; 0,833), Z = 23,33 &gt; 23 jadi dicabangkan lagi: x2 ≤ 0 memberi (4,5; 0), Z = 22,5 &lt; 23 (dipangkas); x2 ≥ 1 infeasible (10·4 + 6 = 46 &gt; 45). Optimum: <b>x1 = 3, x2 = 2, Z = 23</b>.</details>'},
+{id:'b6',n:'Gomory',t:'6. Metode Gomory (cutting plane)',
+why:'Selesaikan LP dengan simpleks. Bila ada variabel basis pecahan, buat <b>potongan Gomory</b> dari baris dengan pecahan terbesar, tambahkan sebagai baris baru, lalu selesaikan dengan <b>dual simpleks</b>. Ulangi sampai semua basis bulat.',
+tb:[{c:'Membentuk potongan (baris xi = bi − Σ aij·sj)',h:['Langkah','Isi'],l:1,r:[['Pisah bagian bulat dan pecahan','bi = ⌊bi⌋ + fi dan aij = ⌊aij⌋ + fij dengan 0 ≤ f &lt; 1. Contoh: −7/3 = −3 + 2/3, −2/5 = −1 + 3/5 (pecahan <b>selalu positif</b>).'],['Kendala Gomory','sg − Σ fij·sj = −fi (RHS negatif)'],['Baris keluar / kolom masuk','Baris sg (RHS negatif). Kolom masuk = rasio terkecil |baris Z / elemen negatif|.']]},
+{c:'Contoh 1: maks 7x1 + 9x2, −x1 + 3x2 ≤ 6, 7x1 + x2 ≤ 35 (LP: x1 = 9/2, x2 = 7/2, Z = 63)',h:['Tahap','Potongan','Hasil'],r:[['Cut 1 (baris x2)','sg1 − 7/22 s1 − 1/22 s2 = −1/2','s1 masuk, Z = 59, x1 = 32/7'],['Cut 2 (baris x1)','sg2 − 1/7 s2 − 6/7 sg1 = −4/7','s2 masuk: <b>x1 = 4, x2 = 3, Z = 55</b>']]},
+{c:'Contoh 2: maks 3x1 + 4x2, 3x1 − x2 ≤ 12, 3x1 + 11x2 ≤ 66 (LP: 5,5; 4,5; Z = 34,5)',h:['Potongan','Bentuk','Hasil'],r:[['1 (baris x1)','11/36 s1 + 1/36 s2 ≥ 1/2','x1 = 5, x2 = 51/11, Z = 369/11'],['2 (baris x2)','1/11 s2 + 8/11 S1 ≥ 7/11','x1 = 33/8, x2 = 39/8, Z = 255/8'],['3 (baris x2)','1/8 s2 + 5/8 S2 ≥ 7/8','<b>x1 = 5, x2 = 4, Z = 31</b>']]}],
+ex:'<div class="box ok">Cek contoh 2: 3·5 − 4 = 11 ≤ 12 dan 3·5 + 11·4 = 59 ≤ 66, Z = 15 + 16 = 31.</div><details class="box ok"><summary>Latihan: maks 3x1 + 2x2 + x3, x1 + x2 + x3 ≤ 4, 2x1 + x2 ≤ 5 (kunci: 2, 1, 1, Z = 9)</summary>Simpleks: x1 masuk (baris 2), lalu x3 masuk. Optimum LP: x1 = 5/2, x3 = 3/2, x2 = 0, Z = 9, dengan Z + s1 + s2 = 9. Baris x1: x1 + ½x2 + ½s2 = 5/2, f = 1/2, jadi potongan: −½x2 − ½s2 + g1 = −½. Dual simpleks: rasio x2 = 0/½ = 0 (terkecil), x2 masuk. Hasil: x1 = 2 − g1, x2 = 1 − s2 + 2g1, x3 = 1 − s1 + s2 − g1. Saat s1 = s2 = g1 = 0: <b>x1 = 2, x2 = 1, x3 = 1, Z = 9</b>, cocok dengan kunci (cukup satu potongan; hitungan sendiri, bukan dari sumber).</details>'}
+];
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+S.forEach(s=>{nav.insertAdjacentHTML('beforeend',`<a href="#${s.id}">${s.n||s.t.split('(')[0].split(':')[0]}</a>`);
+let rows='';(s.cf||[]).forEach(c=>{rows+=c.length==1?`<tr><td colspan="2" class="dev">${c[0]}</td></tr>`:`<tr><td>${c[0].replace(/</g,'&lt;')}</td><td>${c[1]}</td></tr>`});
+app.insertAdjacentHTML('beforeend',`<section id="${s.id}"><h2><span class="num">${s.t.split('.')[0]}</span><span>${s.t.slice(s.t.indexOf('.')+1).trim()}</span></h2><p>${s.why}</p>${blk(Object.assign({h2:1},s))}${s.w?`<div class="box wr">${s.w}</div>`:''}${rows?`<div class="cfg"><table>${rows}</table></div>`:''}${(s.more||[]).map(blk).join('')}</section>`)});
+document.querySelectorAll('.sim').forEach(simMount);
+(function(){const main=document.querySelector('main');let strokes=[],cur=null,color='#e5322d',w=4,draw=false,raf=0,hist=[],ep=null,ing=false,ch=false,lp=null,era=false,txt=false;
+const K='pen:'+document.title;let emb={t:0,s:[]},ls=null,lt=0;try{emb=JSON.parse(document.getElementById('pen-data').textContent)}catch(e){}
+try{ls=JSON.parse(localStorage.getItem(K)||localStorage.getItem('pen')||'null');lt=+localStorage.getItem(K+':t')||0}catch(e){}
+strokes=Array.isArray(ls)&&lt>=emb.t?ls:(emb.s||[]);
+const EL=[...main.querySelectorAll('.hero,nav,section,section>h2,section>p,.sv svg,.box,.rem,.cap,td')];
+const cv=document.createElement('canvas');cv.id='ink';document.body.appendChild(cv);const g=cv.getContext('2d');
+const COL=['#e5322d','#1f6feb','#2da44e','#f59e0b','#7c3aed','#111827'];
+const tb=document.createElement('div');tb.id='tb';tb.innerHTML=`<button class='m on' id='bm'>Mouse</button><button class='m' id='bd'>Coret</button><button class='m' id='bx'>Tulis</button><button class='m' id='be'>Penghapus</button>${COL.map((c,i)=>`<button class='sw${i?'':' on'}' data-c='${c}' style='background:${c}' aria-label='warna'></button>`).join('')}<input type='range' id='rw' min='1' max='20' value='4'><span id='lw'>4px</span><button class='m' id='bu'>Undo</button><button class='m' id='bc'>Hapus semua</button><button class='m' id='bs'>Simpan HTML</button><button class='m' id='bf'>Layar penuh</button><button class='m hd' id='bh' title='Sembunyikan toolbar'>Sembunyikan ▾</button>`;document.body.appendChild(tb);const tbo=document.createElement('button');tbo.id='tbo';tbo.textContent='✎ Alat coret';tbo.setAttribute('aria-label','Buka toolbar coret');document.body.appendChild(tbo);
+function org(){const r=main.getBoundingClientRect();return[r.left,r.top]}
+function fit(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';g.setTransform(d,0,0,d,0,0);paint()}
+// posisi coretan: [x0,y0,k,sc]; titik layar = x0+p*k. Coretan baru/lama tanpa anchor (a kosong) relatif ke main.
+function fr(s,C){const[ox,oy]=org();if(s.a==null||!EL[s.a])return[ox,oy,1,1];let r=C[s.a];if(!r)r=C[s.a]=EL[s.a].getBoundingClientRect();const W=r.width||1;return s.m?[r.left,r.top,W,W/s.r]:[r.left,r.top,1,1]}
+function drawS(s,C,h){const[x0,y0,k,sc]=fr(s,C),p=s.p;if(s.tx){const f=s.f*sc;g.font='600 '+f+'px system-ui,sans-serif';g.textBaseline='top';g.lineJoin='round';s.tx.split('\n').forEach((l,i)=>{const X=x0+p[0][0]*k,Y=y0+p[0][1]*k+i*f*1.2;if(h){g.lineWidth=6;g.strokeStyle='rgba(120,120,120,.4)';g.strokeText(l,X,Y)}else{g.fillStyle=s.c;g.fillText(l,X,Y)}});return}
+g.strokeStyle=h?'rgba(120,120,120,.4)':s.c;g.lineWidth=s.w*sc+(h?8:0);g.lineCap=g.lineJoin='round';const X=i=>x0+p[i][0]*k,Y=i=>y0+p[i][1]*k;g.beginPath();g.moveTo(X(0),Y(0));if(p.length==1)g.lineTo(X(0)+.01,Y(0));else{for(let i=1;i<p.length-1;i++)g.quadraticCurveTo(X(i),Y(i),(X(i)+X(i+1))/2,(Y(i)+Y(i+1))/2);g.lineTo(X(p.length-1),Y(p.length-1))}g.stroke()}
+function paint(){g.clearRect(0,0,innerWidth,innerHeight);const C={};let hv=-1;if(era&&ep&&!ing)hv=pick(ep[0],ep[1],ersz(),C);if(hv>=0)drawS(strokes[hv],C,1);(cur?strokes.concat([cur]):strokes).forEach(s=>drawS(s,C,0));if(era&&ep){g.beginPath();g.arc(ep[0],ep[1],ersz(),0,7);g.fillStyle='rgba(128,128,128,.15)';g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke();g.lineWidth=1.5;g.strokeStyle='#111';g.stroke()}}
+function rp(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint()})}
+function save(){try{localStorage.setItem(K,JSON.stringify(strokes));localStorage.setItem(K+':t',Date.now())}catch(e){}}
+function pt(e){const[ox,oy]=org();return[Math.round((e.clientX-ox)*10)/10,Math.round((e.clientY-oy)*10)/10]}
+function cap(){if(hist.length>100)hist.shift()}
+// tempelkan coretan ke elemen terkecil yang memuat titik tengahnya; svg diskalakan, elemen lain px dari pojok kiri atas
+function anch(s){const[ox,oy]=org(),P=s.p;let a=1e9,b=1e9,c=-1e9,d=-1e9;P.forEach(q=>{a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])});const cx=(a+c)/2+ox,cy=(b+d)/2+oy;let bi=-1,ba=1e18;EL.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.width>0&&cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom&&r.width*r.height<ba){bi=i;ba=r.width*r.height}});if(bi<0)return s;const r=EL[bi].getBoundingClientRect(),m=EL[bi].tagName.toLowerCase()=='svg',dv=m?r.width:1,rd=m?1e4:10,n=Object.assign({},s,{a:bi,p:P.map(q=>[Math.round((q[0]+ox-r.left)/dv*rd)/rd,Math.round((q[1]+oy-r.top)/dv*rd)/rd])});if(m){n.m=1;n.r=r.width}return n}
+function commit(s){hist.push(strokes.slice());cap();strokes.push(anch(s));save();rp()}
+function undo(){if(hist.length)strokes=hist.pop();else strokes.pop();save();rp()}
+function ersz(){return 5+w}
+function dseg(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((x-a[0])*dx+(y-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)}
+function hitS(s,x,y,r,C){const[x0,y0,k,sc]=fr(s,C),p=s.p;if(s.tx){g.font='600 '+s.f*sc+'px system-ui,sans-serif';const L=s.tx.split('\n');let mw=0;L.forEach(l=>mw=Math.max(mw,g.measureText(l).width));const px=x0+p[0][0]*k,py=y0+p[0][1]*k,cx=Math.max(px,Math.min(x,px+mw)),cy=Math.max(py,Math.min(y,py+L.length*s.f*sc*1.2));return Math.hypot(x-cx,y-cy)<=r}
+const rr=r+s.w*sc/2;for(let i=0;i<p.length;i++){const a=[x0+p[i][0]*k,y0+p[i][1]*k],b=p[i+1]?[x0+p[i+1][0]*k,y0+p[i+1][1]*k]:a;if(dseg(x,y,a,b)<=rr)return true}return false}
+function pick(x,y,r,C){for(let i=strokes.length-1;i>=0;i--)if(hitS(strokes[i],x,y,r,C))return i;return -1}
+function eraseAt(x,y,r){const i=pick(x,y,r,{});if(i<0)return false;if(!ch){hist.push(strokes);cap();ch=true}strokes=strokes.filter((_,j)=>j!==i);return true}
+function mode(d,t,x){draw=d;txt=!!t;era=!!x;cv.classList.toggle('on',d);cv.style.cursor=x?'none':t?'text':'';document.getElementById('bd').classList.toggle('on',d&&!t&&!x);document.getElementById('bx').classList.toggle('on',!!t);document.getElementById('be').classList.toggle('on',!!x);document.getElementById('bm').classList.toggle('on',!d);if(!x){ep=null;rp()}}
+function openTxt(e){const o=document.getElementById('ti');if(o)o.blur();const q=pt({clientX:e.clientX+3,clientY:e.clientY+1}),f=10+w*2,c=color,inp=document.createElement('textarea');inp.id='ti';inp.rows=1;inp.placeholder='Ketik, Enter = simpan';inp.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;z-index:40;font:600 ${f}px/1.2 system-ui;color:${c};background:rgba(255,255,255,.88);border:1px dashed ${c};border-radius:4px;padding:0 2px;min-width:150px;max-width:${Math.max(150,innerWidth-e.clientX-8)}px;resize:none;outline:none;overflow:hidden`;document.body.appendChild(inp);setTimeout(()=>inp.focus(),0);let done=0;const fin=ok=>{if(done)return;done=1;const v=inp.value.trim();inp.remove();if(ok&&v)commit({c:c,f:f,tx:v,p:[q]})};inp.onkeydown=ev=>{ev.stopPropagation();if(ev.key=='Enter'&&!ev.shiftKey){ev.preventDefault();fin(1)}else if(ev.key=='Escape')fin(0)};inp.onblur=()=>fin(1);inp.oninput=()=>{inp.style.height='auto';inp.style.height=inp.scrollHeight+'px'}}
+cv.addEventListener('pointerdown',e=>{if(!draw||e.button>0)return;if(txt){e.preventDefault();openTxt(e);return}cv.setPointerCapture(e.pointerId);if(era){ing=true;ch=false;ep=lp=[e.clientX,e.clientY];eraseAt(ep[0],ep[1],ersz());rp();return}cur={c:color,w:w,p:[pt(e)]};rp()});
+cv.addEventListener('pointermove',e=>{if(era){ep=[e.clientX,e.clientY];if(ing){const r=ersz(),dx=ep[0]-lp[0],dy=ep[1]-lp[1],n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/(r/2)));for(let i=1;i<=n;i++)eraseAt(lp[0]+dx*i/n,lp[1]+dy*i/n,r);lp=ep}rp();return}if(cur){cur.p.push(pt(e));rp()}});
+const end=e=>{if(ing){ing=false;if(ch)save();if(e&&e.pointerType&&e.pointerType!='mouse')ep=null;rp();return}if(cur){const s=cur;cur=null;commit(s)}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('pointerleave',()=>{if(!ing){ep=null;rp()}});
+function tbv(h){document.body.classList.toggle('tbh',h);if(h)mode(false);try{localStorage.setItem('tbh:'+K,h?'1':'0')}catch(e){}}
+document.getElementById('bh').onclick=()=>tbv(1);tbo.onclick=()=>tbv(0);try{if(localStorage.getItem('tbh:'+K)=='1')document.body.classList.add('tbh')}catch(e){}
+document.getElementById('bm').onclick=()=>mode(false);document.getElementById('bd').onclick=()=>mode(true);document.getElementById('bx').onclick=()=>mode(true,true);document.getElementById('be').onclick=()=>mode(true,false,true);document.getElementById('bu').onclick=undo;
+const bc=document.getElementById('bc');let ctm=0;function rc(){clearTimeout(ctm);bc.dataset.a='';bc.textContent='Hapus semua';bc.classList.remove('dg')}
+bc.onclick=()=>{if(bc.dataset.a){rc();if(strokes.length){hist.push(strokes.slice());cap();strokes=[];save();rp()}}else if(strokes.length){bc.dataset.a='1';bc.textContent='Yakin? Ketuk lagi';bc.classList.add('dg');ctm=setTimeout(rc,3500)}};
+document.getElementById('rw').oninput=e=>{w=+e.target.value;document.getElementById('lw').textContent=w+'px'};
+tb.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{color=b.dataset.c;tb.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b));mode(true,txt)});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()=='z'){e.preventDefault();undo()}else if(e.key=='Escape')mode(false)});
+const bs=document.getElementById('bs');
+function pack(){const d=JSON.stringify({t:Date.now(),s:strokes}).replace(/</g,'\\u003c');return SRC.replace(/(<script[^>]*id="pen-data"[^>]*>)[\s\S]*?(<\/script>)/,(m,a,b)=>a+d+b)}
+function note(t){bs.textContent=t;setTimeout(()=>bs.textContent='Simpan HTML',2200)}
+bs.onclick=async()=>{const html=pack(),name=(document.title||'halaman').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+'_coretan.html';let ok=false;try{const D=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(D){await D.save({filename:name,data:html});ok=true}}catch(e){if(e&&e.code=='declined'){note('Dibatalkan');return}}
+if(!ok){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);ok=true}catch(e){}}note(ok?'Tersimpan':'Gagal menyimpan')};
+const bf=document.getElementById('bf'),de=document.documentElement,FE=()=>document.fullscreenElement||document.webkitFullscreenElement;
+if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))bf.style.display='none';
+bf.onclick=()=>{const bad=()=>{bf.textContent='Buka di tab sendiri'};try{if(FE())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);if(r&&r.catch)r.catch(bad)}}catch(e){bad()}};
+const fs=()=>{bf.textContent=FE()?'Keluar layar penuh':'Layar penuh';fit()};document.addEventListener('fullscreenchange',fs);document.addEventListener('webkitfullscreenchange',fs);addEventListener('orientationchange',()=>setTimeout(fit,200));
+addEventListener('scroll',rp,{passive:true});addEventListener('resize',fit);addEventListener('load',rp);if(window.ResizeObserver)new ResizeObserver(rp).observe(main);fit();})();
+</script></body></html>
