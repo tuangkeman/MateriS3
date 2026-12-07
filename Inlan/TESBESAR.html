@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belajar Infrastruktur LAN: Routing, Wireless, Keamanan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#eaf1f0;--ink:#14282b;--card:#fff;--line:#c4d4d2;--accent:#0b7a76;--accent2:#e0902b;--mute:#566b6d;--tint:#dcebe9;--bad:#c2410c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1f1f;--ink:#e3eeec;--card:#172b2a;--line:#2b4543;--accent:#4cc9c0;--accent2:#f0b050;--mute:#9bb2b0;--tint:#1f3a38;--bad:#fb923c}}
+:root[data-theme="dark"]{--bg:#0f1f1f;--ink:#e3eeec;--card:#172b2a;--line:#2b4543;--accent:#4cc9c0;--accent2:#f0b050;--mute:#9bb2b0;--tint:#1f3a38;--bad:#fb923c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Source Sans 3",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 64px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:700}
+h2{font-size:1.65rem;margin:52px 0 6px}
+.lead{color:var(--mute);max-width:60ch;margin:10px 0 0}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+.sim-grid{display:grid;gap:16px;grid-template-columns:1fr}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button.chip{font:500 .85rem "IBM Plex Mono",monospace;background:var(--tint);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+button.chip:hover{border-color:var(--accent)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+input.ip{font:500 1rem "IBM Plex Mono",monospace;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:170px}
+.rt{width:100%;border-collapse:collapse;font-family:"IBM Plex Mono",monospace;font-size:.82rem}
+.rt td{padding:9px 8px;border-top:1px solid var(--line)}
+.rt tr.m td{background:var(--tint)}
+.rt tr.best td{background:var(--accent);color:#fff;font-weight:500}
+@media (prefers-color-scheme:dark){.rt tr.best td{color:#08201f}}
+.wrap{overflow-x:auto}
+.verdict{margin-top:12px;padding:12px 14px;border-left:4px solid var(--accent2);background:var(--tint);border-radius:0 8px 8px 0}
+.bars .row{display:grid;grid-template-columns:90px 1fr 42px;gap:10px;align-items:center;margin:9px 0;font-size:.95rem}
+.bars .track{background:var(--tint);border-radius:6px;height:22px;overflow:hidden}
+.bars .fill{height:100%;background:var(--mute);border-radius:6px}
+.bars .row.s .fill{background:var(--accent2)}
+.bars .row.s{font-weight:600}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:12px}
+summary{cursor:pointer;padding:15px 16px;font-weight:600;list-style:none;display:flex;gap:12px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 .9rem "Bricolage Grotesque",sans-serif}
+@media (prefers-color-scheme:dark){summary .n{color:#08201f}}
+summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--accent)}
+details[open] summary::after{content:"\2212"}
+.ans{padding:0 16px 16px 58px}
+.ans p{margin:0 0 8px}.ans ul{margin:6px 0;padding-left:20px}
+.key{background:var(--tint);padding:1px 6px;border-radius:5px;font-weight:600}
+.anat{display:flex;flex-wrap:wrap;gap:6px;font-family:"IBM Plex Mono",monospace;margin:10px 0}
+.anat div{text-align:center}
+.anat span{display:block;padding:6px 10px;border-radius:6px;background:var(--tint);border:1px solid var(--line)}
+.anat small{display:block;font-family:"Source Sans 3",sans-serif;color:var(--mute);font-size:.78rem;margin-top:3px}
+.anat .hl span{background:var(--accent2);color:#1c1300;font-weight:600;border-color:var(--accent2)}
+.osi{display:grid;gap:4px;margin:10px 0}
+.osi div{padding:7px 12px;border-radius:6px;background:var(--tint);font-size:.92rem}
+.osi div.weak{background:var(--bad);color:#fff;font-weight:600}
+.two{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media (max-width:560px){.two{grid-template-columns:1fr}.ans{padding-left:16px}}
+.two>div{background:var(--tint);border-radius:8px;padding:10px 12px;font-size:.93rem}
+.two h3{font-size:1rem;margin-bottom:4px}
+svg text{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--ink)}
+.bx{fill:var(--tint);stroke:var(--line)}.ac{fill:var(--accent)}.ln{stroke:var(--mute);stroke-width:2;fill:none}.am{stroke:var(--accent2);stroke-width:3;fill:none}.wt{fill:#fff!important}.hl{fill:var(--accent2);opacity:.35}.cap{fill:var(--mute)!important;font-size:11px}
+@media (prefers-color-scheme:dark){.wt{fill:#06201f!important}}
+@media (prefers-reduced-motion:reduce){.pk{display:none}}
+main{position:relative;z-index:1}
+
+.deck{padding:16px 18px;--c:#0b7a76}
+.dk{max-width:340px;margin:0 auto}
+.dh{font:700 .95rem "Bricolage Grotesque",sans-serif;text-align:center;margin-bottom:10px}
+.stage{position:relative;height:300px;touch-action:pan-y;margin:0 6px}
+.stage::before{content:"";position:absolute;inset:12px 4px -10px 4px;background:var(--n);border-radius:18px;opacity:.6;transform:rotate(3deg)}
+.cd{position:absolute;inset:0;perspective:900px;cursor:grab;user-select:none}
+.cd:active{cursor:grabbing}
+.fl{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s}
+.fl.on{transform:rotateY(180deg)}
+.fc{position:absolute;inset:0;border-radius:18px;padding:18px 16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--c);color:var(--t);display:flex;flex-direction:column;gap:10px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.fc.bk{transform:rotateY(180deg);justify-content:center}
+.fc svg{width:46px;height:46px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fc .q{font:700 1.15rem/1.25 "Bricolage Grotesque",sans-serif}
+.fc .a{font-size:.98rem;line-height:1.45}
+.fc .tp{margin-top:auto;font-size:.76rem;opacity:.85}
+.dc{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+.dc button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.dc span{font:500 .85rem "IBM Plex Mono",monospace;min-width:48px;text-align:center}
+.hint{text-align:center;color:var(--mute);font-size:.8rem;margin-top:8px}
+@media (min-width:1280px){.deck{position:fixed;top:50%;transform:translateY(-50%);width:calc((100vw - 860px)/2 - 12px);padding:0;z-index:2}.deck.l{left:6px}.deck.r{right:6px}.dk{max-width:250px}}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#0b7a76,#1d6fb8,#6d4cc2,#c2255c,#d9480f,#e0a800,#2f9e44);z-index:5}
+h1{background:linear-gradient(90deg,#0b7a76,#1d6fb8,#6d4cc2,#c2255c);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+@media (prefers-color-scheme:dark){h1{background-image:linear-gradient(90deg,#4cc9c0,#6aa9ff,#b69cff,#ff7fa8)}}
+h2{padding-left:12px;border-left:8px solid var(--k,var(--accent))}
+main>h2:nth-of-type(1){--k:#1d6fb8}main>h2:nth-of-type(2){--k:#6d4cc2}main>h2:nth-of-type(3){--k:#d9480f}main>h2:nth-of-type(4){--k:#c2255c}main>h2:nth-of-type(5){--k:#2f9e44}
+main>.card{border-top:6px solid var(--k);background:color-mix(in srgb,var(--k) 7%,var(--card))}
+main>.card:nth-of-type(1){--k:#1d6fb8}main>.card:nth-of-type(2){--k:#6d4cc2}main>.card:nth-of-type(3){--k:#d9480f}main>.card:nth-of-type(5){--k:#2f9e44}
+.chips .chip{background:color-mix(in srgb,var(--k) 18%,var(--card));border-color:var(--k)}
+.chips .chip:nth-child(1){--k:#1d6fb8}.chips .chip:nth-child(2){--k:#2f9e44}.chips .chip:nth-child(3){--k:#d9480f}.chips .chip:nth-child(4){--k:#c2255c}
+details{border-left:8px solid var(--k)}
+details:nth-of-type(1){--k:#0b7a76}details:nth-of-type(2){--k:#6d4cc2}details:nth-of-type(3){--k:#d9480f}details:nth-of-type(4){--k:#1d6fb8}details:nth-of-type(5){--k:#c2255c}details:nth-of-type(6){--k:#b7791f}details:nth-of-type(7){--k:#2f9e44}details:nth-of-type(8){--k:#0891b2}details:nth-of-type(9){--k:#7c3aed}details:nth-of-type(10){--k:#be123c}
+details[open]{background:color-mix(in srgb,var(--k) 7%,var(--card))}
+summary .n{background:var(--k);color:#fff}summary::after{color:var(--k)}
+.ans .key{background:color-mix(in srgb,var(--k) 24%,var(--card))}
+details .ac{fill:var(--k)}details .bx{stroke:var(--k)}
+details .anat span{border-color:var(--k);background:color-mix(in srgb,var(--k) 16%,var(--card))}
+.two>div:nth-child(1){background:color-mix(in srgb,#1d6fb8 16%,var(--card))}.two>div:nth-child(2){background:color-mix(in srgb,#d9480f 16%,var(--card))}
+.bars .row:nth-child(1) .fill{background:#2f9e44}.bars .row:nth-child(2) .fill{background:#c2255c}.bars .row:nth-child(3) .fill{background:#1d6fb8}.bars .row:nth-child(4) .fill{background:#6d4cc2}.bars .row:nth-child(5) .fill{background:#c2255c}
+.bars .row.s .fill{background:var(--accent2)}
+.osi div:nth-child(1){background:color-mix(in srgb,#6d4cc2 26%,var(--card))}.osi div:nth-child(2){background:color-mix(in srgb,#1d6fb8 26%,var(--card))}.osi div:nth-child(3){background:color-mix(in srgb,#0891b2 26%,var(--card))}.osi div:nth-child(4){background:color-mix(in srgb,#2f9e44 26%,var(--card))}.osi div:nth-child(5){background:color-mix(in srgb,#e0a800 30%,var(--card))}.osi div:nth-child(7){background:color-mix(in srgb,#64748b 30%,var(--card))}
+.osi div.weak{background:var(--bad);color:#fff}
+li::marker{color:var(--k,#2f9e44);font-weight:700}
+.tools{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<aside class="deck l" id="dl"></aside>
+<aside class="deck r" id="dr"></aside>
+<main>
+<h1>Infrastruktur LAN: routing, wireless, keamanan</h1>
+<p class="lead">Bahan belajar untuk tes besar bagian 2. Mulai dari simulator routing biar konsepnya kebayang, lalu buka tiap soal untuk lihat jawabannya.</p>
+
+<h2>Perjalanan sebuah paket</h2>
+<p class="lead">Paket dari PC ke 8.8.8.8 (di internet). Perhatikan titik oranye berhenti sebentar di router.</p>
+<div class="card"><svg viewBox="0 0 700 200" width="100%" role="img" aria-label="Paket berjalan dari PC ke switch, router, ISP, internet">
+<rect class="bx" x="10" y="70" width="80" height="50" rx="8"/><text x="34" y="100">PC</text><text class="cap" x="10" y="138">192.168.1.10</text>
+<rect class="bx" x="150" y="70" width="80" height="50" rx="8"/><text x="166" y="100">Switch</text>
+<rect class="ac" x="330" y="60" width="100" height="70" rx="10"/><text class="wt" x="352" y="100">Router</text>
+<rect class="bx" x="500" y="70" width="70" height="50" rx="8"/><text x="520" y="100">ISP</text>
+<ellipse class="bx" cx="648" cy="95" rx="46" ry="32"/><text x="618" y="99">Internet</text>
+<path class="ln" d="M90 95H150M230 95H330M430 95H500M570 95H602"/>
+<text class="cap" x="282" y="40">Router cek tabel: 8.8.8.8 tidak ada</text><text class="cap" x="290" y="56">pakai default route (S*)</text>
+<path class="am" d="M380 140V165"/><text class="cap" x="300" y="185">next-hop 209.165.200.226</text>
+<circle class="pk" r="9" fill="var(--accent2)"><animateMotion dur="7s" repeatCount="indefinite" path="M90 95H602" keyPoints="0;0.47;0.57;1" keyTimes="0;0.35;0.6;1" calcMode="linear"/></circle>
+</svg></div>
+
+<h2>Simulator routing table</h2>
+<p class="lead">Pilih IP tujuan paket. Lihat baris mana yang dipilih router.</p>
+<div class="card">
+  <div class="chips" id="chips"></div>
+  <label>Atau ketik sendiri: <input class="ip" id="ipin" value="10.2.5.9" inputmode="decimal" aria-label="IP tujuan"></label>
+  <div class="wrap" style="margin-top:12px"><table class="rt" id="rt"></table></div>
+  <div class="verdict" id="verdict"></div>
+</div>
+
+<h2>Siapa yang dipercaya router?</h2>
+<p class="lead">Kalau dua protokol punya rute ke tujuan yang sama, yang Administrative Distance (AD) lebih kecil menang.</p>
+<div class="card bars">
+  <div class="row"><span>Connected</span><div class="track"><div class="fill" style="width:1%"></div></div><span class="mono">0</span></div>
+  <div class="row s"><span>Static</span><div class="track"><div class="fill" style="width:3%"></div></div><span class="mono">1</span></div>
+  <div class="row"><span>EIGRP</span><div class="track"><div class="fill" style="width:75%"></div></div><span class="mono">90</span></div>
+  <div class="row"><span>OSPF</span><div class="track"><div class="fill" style="width:92%"></div></div><span class="mono">110</span></div>
+  <div class="row"><span>RIP</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="mono">120</span></div>
+</div>
+
+<h2>Soal dan jawaban</h2>
+<p class="lead">Coba jawab dulu di kepala, baru tap soalnya.</p>
+<div class="tools"><button class="chip" id="openAll">Buka semua</button><button class="chip" id="closeAll">Tutup semua</button></div>
+
+<details><summary><span class="n">1</span>Apa tujuan perintah <code>ip route 0.0.0.0 0.0.0.0 209.165.200.226</code>?</summary>
+<div class="ans"><p>Membuat <span class="key">default static route</span>. Paket yang tujuannya tidak ada di routing table dikirim ke next-hop 209.165.200.226 (biasanya router ISP) supaya bisa keluar ke internet.</p>
+<div class="anat"><div><span>ip route</span><small>perintah</small></div><div><span>0.0.0.0</span><small>network: semua</small></div><div><span>0.0.0.0</span><small>mask: semua</small></div><div class="hl"><span>209.165.200.226</span><small>next-hop (ISP)</small></div></div>
+<svg viewBox="0 0 560 110" width="100%" role="img" aria-label="LAN ke router ke ISP ke internet">
+<rect x="10" y="35" width="90" height="40" rx="8" fill="var(--tint)" stroke="var(--line)"/><text x="30" y="60">LAN</text>
+<rect x="170" y="35" width="110" height="40" rx="8" fill="var(--accent)"/><text x="196" y="60" style="fill:#fff">Router</text>
+<rect x="350" y="35" width="90" height="40" rx="8" fill="var(--tint)" stroke="var(--line)"/><text x="378" y="60">ISP</text>
+<text x="470" y="60">Internet</text>
+<path d="M100 55H170M280 55H350M440 55H465" stroke="var(--mute)" stroke-width="2"/>
+<text x="285" y="28" style="fill:var(--accent2);font-weight:500">via 209.165.200.226</text>
+<text x="150" y="98">"tidak tahu tujuannya? kirim ke sini"</text></svg></div></details>
+
+<details><summary><span class="n">2</span>Karakteristik default static route</summary>
+<div class="ans"><ul>
+<li>Network dan mask <code>0.0.0.0 0.0.0.0</code> (/0), cocok dengan semua tujuan.</li>
+<li>Dipakai terakhir karena prefix-nya paling tidak spesifik.</li>
+<li>Dikonfigurasi manual, AD = 1.</li>
+<li>Tampil dengan kode <code>S*</code> di routing table.</li>
+<li>Cocok untuk stub network atau router tepi ke ISP.</li>
+<li>Bisa pakai next-hop IP atau exit interface.</li></ul>
+<svg viewBox="0 0 560 130" width="100%" role="img" aria-label="Cakupan alamat: /24 sempit, /16 sedang, /0 semua">
+<text class="cap" x="0" y="14">Seberapa banyak alamat yang cocok dengan rute ini?</text>
+<rect class="ac" x="0" y="26" width="30" height="22" rx="4"/><text x="40" y="42">/24: sempit, prioritas tertinggi</text>
+<rect class="ac" x="0" y="58" width="150" height="22" rx="4"/><text x="160" y="74">/16: sedang</text>
+<rect fill="var(--accent2)" x="0" y="90" width="540" height="26" rx="4"/><text x="10" y="108" style="fill:#1c1300">/0 default: cocok SEMUA alamat, dipakai paling akhir</text></svg></div></details>
+
+<details><summary><span class="n">3</span>Apa itu Gateway of last resort?</summary>
+<div class="ans"><p>Rute default yang dipakai router kalau tidak ada rute yang cocok. Di <code>show ip route</code> tampil:</p>
+<p class="mono">Gateway of last resort is 209.165.200.226 to network 0.0.0.0</p>
+<svg viewBox="0 0 560 150" width="100%" role="img" aria-label="Tabel router dengan baris default sebagai pilihan terakhir">
+<rect class="bx" x="10" y="15" width="270" height="120" rx="10"/><text class="cap" x="22" y="34">Routing table</text>
+<text x="22" y="58">10.2.0.0/16 via 172.16.2.2</text><text x="22" y="82">192.168.1.0/24 Gi0/0</text>
+<rect class="hl" x="18" y="98" width="254" height="24" rx="5"/><text x="22" y="115">0.0.0.0/0 via 209.165.200.226</text>
+<path class="am" d="M280 110H430"/><text class="cap" x="300" y="98">last resort</text>
+<rect class="bx" x="430" y="88" width="110" height="44" rx="8"/><text x="468" y="115">ISP</text>
+<text class="cap" x="300" y="40">paket ke 8.8.8.8?</text><text class="cap" x="300" y="56">tidak ada yang cocok,</text><text class="cap" x="300" y="72">pilihan terakhir dipakai</text></svg>
+<p>Sumbernya bisa static default route atau hasil dynamic routing (misalnya OSPF dengan <code>default-information originate</code>).</p></div></details>
+
+<details><summary><span class="n">4</span>Tiga kelebihan static routing dibanding dynamic routing</summary>
+<div class="ans"><ul>
+<li><b>Lebih aman:</b> tidak ada advertisement rute yang bisa disadap atau dipalsukan.</li>
+<li><b>Hemat resource:</b> tanpa beban CPU, memori, dan bandwidth untuk update routing.</li>
+<li><b>Predictable dan sederhana:</b> admin kontrol penuh, mudah di jaringan kecil.</li></ul>
+<svg viewBox="0 0 560 160" width="100%" role="img" aria-label="Static: router diam. Dynamic: router saling bertukar update">
+<text x="40" y="22" style="font-weight:500">Static</text><text x="330" y="22" style="font-weight:500">Dynamic</text>
+<path class="ln" d="M70 80H210"/><circle class="ac" cx="60" cy="80" r="22"/><circle class="ac" cx="220" cy="80" r="22"/>
+<text class="wt" x="50" y="84">R1</text><text class="wt" x="210" y="84">R2</text>
+<text class="cap" x="50" y="130">hening, rute ditulis admin</text><text class="cap" x="50" y="146">aman dan hemat resource</text>
+<line x1="280" y1="20" x2="280" y2="150" stroke="var(--line)"/>
+<path class="am" stroke-dasharray="6 4" d="M350 70L470 70M350 78L405 125M470 78L415 125"/>
+<circle class="ac" cx="340" cy="70" r="20"/><circle class="ac" cx="480" cy="70" r="20"/><circle class="ac" cx="410" cy="128" r="20"/>
+<text class="wt" x="330" y="74">R1</text><text class="wt" x="470" y="74">R2</text><text class="wt" x="400" y="132">R3</text>
+<text class="cap" x="380" y="52">update terus-menerus</text></svg>
+<div class="bars" style="margin:8px 0">
+<div class="row s" style="grid-template-columns:140px 1fr 56px"><span>Resource: static</span><div class="track"><div class="fill" style="width:12%"></div></div><span class="mono">rendah</span></div>
+<div class="row" style="grid-template-columns:140px 1fr 56px"><span>Resource: dynamic</span><div class="track"><div class="fill" style="width:75%"></div></div><span class="mono">tinggi</span></div>
+<div class="row s" style="grid-template-columns:140px 1fr 56px"><span>Keamanan: static</span><div class="track"><div class="fill" style="width:85%"></div></div><span class="mono">tinggi</span></div>
+<div class="row" style="grid-template-columns:140px 1fr 56px"><span>Keamanan: dynamic</span><div class="track"><div class="fill" style="width:45%"></div></div><span class="mono">sedang</span></div></div>
+<p>Kekurangannya: tidak adaptif kalau link putus, repot di jaringan besar.</p></div></details>
+
+<details><summary><span class="n">5</span>Dua fungsi router</summary>
+<div class="ans"><ul>
+<li><b>Path determination:</b> memilih jalur terbaik untuk paket.</li>
+<li><b>Packet forwarding:</b> meneruskan paket antar jaringan berbeda.</li></ul>
+<svg viewBox="0 0 560 150" width="100%" role="img" aria-label="Router memilih jalur B dengan metric kecil lalu meneruskan paket">
+<rect class="bx" x="10" y="55" width="80" height="40" rx="8"/><text x="26" y="80">LAN A</text>
+<rect class="ac" x="170" y="50" width="90" height="50" rx="8"/><text class="wt" x="188" y="80">Router</text>
+<rect class="bx" x="470" y="55" width="80" height="40" rx="8"/><text x="486" y="80">LAN B</text>
+<path class="ln" d="M90 75H170"/><path class="ln" stroke-dasharray="5 4" d="M260 62C320 20 420 20 470 62"/><path class="am" d="M260 88C320 125 420 125 470 88"/>
+<text class="cap" x="310" y="22">jalur A: metric 20 (tidak dipilih)</text><text class="cap" x="320" y="145">jalur B: metric 5 (terbaik)</text>
+<text class="cap" x="10" y="115">2. Forwarding: paket diteruskan</text><text class="cap" x="170" y="36">1. Path determination</text></svg>
+<p>Tambahan: memisahkan broadcast domain, menjalankan NAT, ACL, DHCP.</p></div></details>
+
+<details><summary><span class="n">6</span>Pada <code>S 10.2.0.0 [1/0] via 172.16.2.2</code>, angka 1 itu apa?</summary>
+<div class="ans"><p>Angka <span class="key">1 = Administrative Distance</span> static route. Angka 0 adalah metric.</p>
+<div class="anat">
+<div><span>S</span><small>static</small></div>
+<div><span>10.2.0.0</span><small>network tujuan</small></div>
+<div class="hl"><span>[1</span><small>AD</small></div>
+<div><span>/0]</span><small>metric</small></div>
+<div><span>via 172.16.2.2</span><small>next-hop</small></div></div>
+<svg viewBox="0 0 560 150" width="100%" role="img" aria-label="Static AD 1 mengalahkan OSPF AD 110">
+<text class="cap" x="0" y="14">Dua sumber punya rute ke 10.2.0.0: siapa menang?</text>
+<rect class="bx" x="0" y="30" width="170" height="40" rx="8"/><text x="12" y="55">OSPF [110/20]</text>
+<rect class="ac" x="0" y="90" width="170" height="40" rx="8"/><text class="wt" x="12" y="115">Static [1/0]</text>
+<path class="ln" d="M170 50L250 80"/><path class="am" d="M170 110L250 90"/>
+<rect class="bx" x="250" y="60" width="120" height="50" rx="8"/><text x="262" y="82">AD terkecil</text><text x="262" y="98">menang</text>
+<path class="am" d="M370 85H410"/><rect class="hl" x="410" y="55" width="150" height="60" rx="8"/><text x="418" y="80">S 10.2.0.0</text><text x="418" y="98">[1/0] masuk tabel</text></svg></div></details>
+
+<details><summary><span class="n">7</span>IP address di wireless small office</summary>
+<div class="ans"><p><span class="key">IPv4 private</span> (RFC 1918), misalnya 192.168.x.x, dibagikan otomatis lewat <b>DHCP</b> dari wireless router. Lalu <b>NAT</b> menerjemahkan semuanya ke satu IP public dari ISP.</p>
+<svg viewBox="0 0 560 100" width="100%" role="img" aria-label="Perangkat private ke router NAT ke IP public">
+<rect x="10" y="30" width="170" height="40" rx="8" fill="var(--tint)" stroke="var(--line)"/><text x="22" y="55">192.168.1.x (private)</text>
+<rect x="225" y="30" width="110" height="40" rx="8" fill="var(--accent)"/><text x="243" y="55" style="fill:#fff">Router+NAT</text>
+<rect x="385" y="30" width="165" height="40" rx="8" fill="var(--tint)" stroke="var(--line)"/><text x="397" y="55">1 IP public ISP</text>
+<path d="M180 50H225M335 50H385" stroke="var(--mute)" stroke-width="2"/></svg>
+<p>Cara perangkat dapat IP private lewat DHCP (urutannya: Discover, Offer, Request, Ack):</p>
+<svg viewBox="0 0 560 200" width="100%" role="img" aria-label="Alur DHCP antara perangkat dan router">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>
+<rect class="bx" x="10" y="5" width="90" height="30" rx="6"/><text x="24" y="25">Laptop</text><rect class="ac" x="450" y="5" width="100" height="30" rx="6"/><text class="wt" x="462" y="25">Router DHCP</text>
+<path class="ln" d="M55 35V195M500 35V195" stroke-dasharray="3 4"/>
+<path class="ln" marker-end="url(#ar)" d="M58 62H496"/><text class="cap" x="150" y="56">Discover: ada DHCP server di sini?</text>
+<path class="ln" marker-end="url(#ar)" d="M496 100H60"/><text class="cap" x="150" y="94">Offer: pakai 192.168.1.20 ya</text>
+<path class="ln" marker-end="url(#ar)" d="M58 138H496"/><text class="cap" x="150" y="132">Request: oke, aku ambil IP itu</text>
+<path class="am" marker-end="url(#ar)" d="M496 176H60"/><text class="cap" x="150" y="170">Ack: sah, sewa berlaku sekian jam</text></svg></div></details>
+
+<details><summary><span class="n">8</span>Autonomous AP (rumah) vs controller-based AP (perusahaan)</summary>
+<div class="ans"><div class="two">
+<div><h3>Autonomous AP</h3>Mandiri, tanpa controller. Konfigurasi per AP, manual satu-satu. Cocok untuk satu atau beberapa AP.</div>
+<div><h3>Controller-based AP</h3>Lightweight AP yang dikelola WLC lewat CAPWAP. Konfigurasi terpusat, roaming mulus, kebijakan keamanan seragam. Cocok untuk puluhan sampai ratusan AP.</div></div>
+<svg viewBox="0 0 560 200" width="100%" role="img" aria-label="Satu AP mandiri di rumah versus banyak AP yang diatur satu WLC">
+<text x="30" y="20" style="font-weight:500">Rumah</text><text x="310" y="20" style="font-weight:500">Perusahaan</text>
+<rect class="ac" x="40" y="60" width="110" height="44" rx="8"/><text class="wt" x="54" y="87">Router+AP</text>
+<circle class="bx" cx="60" cy="150" r="14"/><circle class="bx" cx="100" cy="150" r="14"/><circle class="bx" cx="140" cy="150" r="14"/>
+<path class="ln" stroke-dasharray="4 4" d="M70 104L60 136M95 104L100 136M130 104L140 136"/>
+<text class="cap" x="30" y="190">diatur sendiri-sendiri</text>
+<line x1="270" y1="20" x2="270" y2="195" stroke="var(--line)"/>
+<rect class="ac" x="380" y="30" width="90" height="36" rx="8"/><text class="wt" x="410" y="53">WLC</text>
+<path class="am" stroke-dasharray="6 4" d="M410 66L330 105M425 66L425 105M440 66L520 105"/><text class="cap" x="440" y="88">CAPWAP</text>
+<rect class="bx" x="295" y="105" width="70" height="32" rx="6"/><text x="313" y="126">AP1</text>
+<rect class="bx" x="390" y="105" width="70" height="32" rx="6"/><text x="408" y="126">AP2</text>
+<rect class="bx" x="485" y="105" width="70" height="32" rx="6"/><text x="503" y="126">AP3</text>
+<circle class="bx" cx="330" cy="168" r="12"/><circle class="bx" cx="425" cy="168" r="12"/><circle class="bx" cx="520" cy="168" r="12"/>
+<text class="cap" x="300" y="195">satu pusat, roaming mulus</text></svg></div></details>
+
+<details><summary><span class="n">9</span>Serangan apa yang dicegah dengan mematikan DTP?</summary>
+<div class="ans"><p><span class="key">VLAN hopping</span> lewat switch spoofing: attacker berpura-pura jadi switch, bernegosiasi membentuk trunk, lalu bisa masuk ke semua VLAN.</p>
+<svg viewBox="0 0 560 150" width="100%" role="img" aria-label="Attacker membentuk trunk lewat DTP ke VLAN 10 dan 20">
+<rect x="10" y="55" width="100" height="40" rx="8" fill="var(--bad)"/><text x="24" y="80" style="fill:#fff">Attacker</text>
+<rect x="230" y="55" width="100" height="40" rx="8" fill="var(--accent)"/><text x="256" y="80" style="fill:#fff">Switch</text>
+<rect x="450" y="15" width="100" height="36" rx="8" fill="var(--tint)" stroke="var(--line)"/><text x="470" y="38">VLAN 10</text>
+<rect x="450" y="100" width="100" height="36" rx="8" fill="var(--tint)" stroke="var(--line)"/><text x="470" y="123">VLAN 20</text>
+<path d="M110 75H230" stroke="var(--bad)" stroke-width="3" stroke-dasharray="6 4"/><text x="118" y="68" style="fill:var(--bad)">DTP: jadi trunk?</text>
+<path d="M330 70L450 35M330 80L450 118" stroke="var(--mute)" stroke-width="2"/></svg>
+<svg viewBox="0 0 560 120" width="100%" role="img" aria-label="Sebelum DTP aktif trunk terbentuk, sesudah dimatikan ditolak">
+<text class="cap" x="0" y="14">Sebelum (DTP aktif)</text><text class="cap" x="300" y="14">Sesudah (access + nonegotiate)</text>
+<rect class="bx" x="0" y="40" width="70" height="34" rx="6"/><text x="8" y="62">Attacker</text><rect class="ac" x="190" y="40" width="70" height="34" rx="6"/><text class="wt" x="200" y="62">Switch</text>
+<path class="am" stroke-dasharray="6 4" d="M70 57H190"/><text class="cap" x="82" y="50">trunk terbentuk</text><text class="cap" x="0" y="100">semua VLAN terbuka</text>
+<line x1="280" y1="20" x2="280" y2="115" stroke="var(--line)"/>
+<rect class="bx" x="300" y="40" width="70" height="34" rx="6"/><text x="308" y="62">Attacker</text><rect class="ac" x="490" y="40" width="70" height="34" rx="6"/><text class="wt" x="500" y="62">Switch</text>
+<path class="ln" stroke-dasharray="6 4" d="M370 57H490"/><text x="418" y="66" style="fill:var(--bad);font-size:26px;font-weight:700">X</text><text class="cap" x="300" y="100">negosiasi ditolak, tetap access</text></svg>
+<p><b>Mitigasi:</b> <code>switchport mode access</code>, <code>switchport nonegotiate</code>, matikan port tidak terpakai, ganti native VLAN.</p></div></details>
+
+<details><summary><span class="n">10</span>Layer OSI terlemah sebagai pintu masuk attacker</summary>
+<div class="ans"><p><span class="key">Layer 2 (Data Link)</span>. Layer di atasnya bergantung padanya, jadi kalau layer ini jebol semuanya ikut tidak aman.</p>
+<div class="osi"><div>7 Application</div><div>6 Presentation</div><div>5 Session</div><div>4 Transport</div><div>3 Network</div><div class="weak">2 Data Link: MAC flooding, ARP spoofing, DHCP spoofing, VLAN hopping, serangan STP</div><div>1 Physical</div></div>
+<svg viewBox="0 0 560 170" width="100%" role="img" aria-label="MAC flooding dan ARP spoofing">
+<text class="cap" x="0" y="14">MAC flooding</text><text class="cap" x="300" y="14">ARP spoofing (man-in-the-middle)</text>
+<rect class="bx" x="0" y="50" width="70" height="34" rx="6"/><text x="8" y="72">Attacker</text>
+<path class="am" stroke-dasharray="4 3" d="M70 58H150M70 67H150M70 76H150"/><text class="cap" x="78" y="48">ribuan MAC palsu</text>
+<rect class="ac" x="150" y="40" width="90" height="54" rx="8"/><text class="wt" x="170" y="64">Switch</text><text class="wt" x="160" y="80" style="font-size:10px">tabel MAC penuh</text>
+<text class="cap" x="0" y="125">Switch jadi seperti hub:</text><text class="cap" x="0" y="141">semua traffic bisa disadap</text>
+<line x1="280" y1="20" x2="280" y2="165" stroke="var(--line)"/>
+<rect class="bx" x="300" y="30" width="60" height="34" rx="6"/><text x="316" y="52">PC</text>
+<rect class="bx" x="490" y="30" width="70" height="34" rx="6"/><text x="498" y="52">Gateway</text>
+<rect fill="var(--bad)" x="392" y="105" width="72" height="34" rx="6"/><text class="wt" x="398" y="127">Attacker</text>
+<path class="ln" stroke-dasharray="4 3" d="M360 47H490"/><path class="am" d="M335 64L395 108M460 108L520 64"/>
+<text class="cap" x="300" y="160">traffic dibelokkan lewat penyerang</text></svg></div></details>
+
+<h2>Cara ingat cepat</h2>
+<div class="card"><ul style="margin:0;padding-left:20px">
+<li>Default route = <code>0.0.0.0 0.0.0.0</code>, kode <code>S*</code>, jadi gateway of last resort.</li>
+<li>Urutan pilih rute: prefix terpanjang, lalu AD terkecil, lalu metric terkecil.</li>
+<li>DTP = negosiasi trunk, jadi serangannya VLAN hopping.</li>
+<li>Layer terlemah = Layer 2.</li></ul></div>
+</main>
+<script>
+const R=[{n:'10.2.0.0',l:16,c:'S',v:'via 172.16.2.2',m:'[1/0]'},{n:'192.168.1.0',l:24,c:'C',v:'Gi0/0',m:''},{n:'172.16.2.0',l:30,c:'C',v:'Se0/0/0',m:''},{n:'0.0.0.0',l:0,c:'S*',v:'via 209.165.200.226',m:'[1/0]'}];
+const num=s=>{const p=s.trim().split('.');if(p.length!==4||p.some(x=>!/^\d{1,3}$/.test(x)||+x>255))return null;return p.reduce((a,x)=>a*256+ +x,0)};
+const mask=l=>l===0?0:(0xFFFFFFFF<<(32-l))>>>0;
+function run(ip){
+ const t=document.getElementById('rt'),v=document.getElementById('verdict'),a=num(ip);
+ if(a===null){v.textContent='IP tidak valid. Contoh: 10.2.5.9';return}
+ let best=-1;
+ R.forEach((r,i)=>{if(((a&mask(r.l))>>>0)===num(r.n)&&(best<0||r.l>R[best].l))best=i});
+ t.innerHTML=R.map((r,i)=>{const hit=((a&mask(r.l))>>>0)===num(r.n);return `<tr class="${i===best?'best':hit?'m':''}"><td>${r.c}</td><td>${r.n}/${r.l}</td><td>${r.m}</td><td>${r.v}</td><td>${i===best?'dipilih':hit?'cocok':''}</td></tr>`}).join('');
+ const b=R[best];
+ v.innerHTML=b.l===0?`<b>${ip}</b> tidak cocok dengan rute spesifik mana pun, jadi router memakai <b>default route</b> (gateway of last resort) ke 209.165.200.226.`:
+ b.c==='C'?`<b>${ip}</b> ada di jaringan yang terhubung langsung (/${b.l}), jadi dikirim lewat interface ${b.v} tanpa next-hop.`:
+ `<b>${ip}</b> cocok dengan ${b.n}/${b.l} (static, AD 1). Paket diteruskan ${b.v}. Baris default ikut cocok, tapi /${b.l} lebih spesifik daripada /0, jadi menang.`;
+}
+const ch=document.getElementById('chips'),inp=document.getElementById('ipin');
+['10.2.5.9','192.168.1.20','172.16.2.1','8.8.8.8'].forEach(ip=>{const b=document.createElement('button');b.className='chip';b.textContent=ip;b.onclick=()=>{inp.value=ip;run(ip)};ch.appendChild(b)});
+inp.addEventListener('input',()=>run(inp.value));run(inp.value);
+const ds=()=>document.querySelectorAll('details');
+document.getElementById('openAll').onclick=()=>ds().forEach(d=>d.open=true);
+document.getElementById('closeAll').onclick=()=>ds().forEach(d=>d.open=false);
+</script>
+<script>
+const IC={
+cloud:'<path d="M14 34h20a8 8 0 0 0 1-16 11 11 0 0 0-21 3 6.500 6.500 0 0 0 0 13z"/><path d="M24 30V22M20 26l4-4 4 4"/>',
+flag:'<path d="M12 42V8M12 10h24l-5 8 5 8H12"/>',
+scale:'<path d="M24 8v32M12 40h24M8 16h32M8 16l-4 12h12zM40 16l-4 12h12z"/>',
+table:'<rect x="8" y="10" width="32" height="28" rx="3"/><path d="M8 20h32M8 29h32M20 10v28"/>',
+route:'<circle cx="10" cy="36" r="4"/><circle cx="38" cy="12" r="4"/><path d="M14 36h12a6 6 0 0 0 0-12h-4a6 6 0 0 1 0-12h12"/>',
+swap:'<path d="M10 16h26M30 10l6 6-6 6M38 32H12M18 26l-6 6 6 6"/>',
+router:'<rect x="6" y="28" width="36" height="12" rx="3"/><path d="M14 34h2M22 34h2M24 28V18M16 14a12 12 0 0 1 16 0"/>',
+bolt:'<path d="M27 6L12 27h10l-2 15 16-22H26z"/>',
+wifi:'<path d="M8 20a22 22 0 0 1 32 0M14 27a14 14 0 0 1 20 0M20 33a6 6 0 0 1 8 0"/><circle cx="24" cy="39" r="2"/>',
+shield:'<path d="M24 6l14 5v12c0 9-6 15-14 19-8-4-14-10-14-19V11z"/><path d="M18 24l5 5 8-9"/>',
+layers:'<path d="M24 8l18 9-18 9-18-9z"/><path d="M6 25l18 9 18-9M6 33l18 9 18-9"/>',
+cycle:'<path d="M38 20a14 14 0 0 0-26-4M10 10v6h6M10 28a14 14 0 0 0 26 4M38 38v-6h-6"/>',
+lock:'<rect x="11" y="21" width="26" height="19" rx="3"/><path d="M17 21v-6a7 7 0 0 1 14 0v6"/>'};
+const D={
+dl:{t:"Kartu hafalan: Routing",c:[
+["#0b7a76","#fff","cloud","Apa itu default static route?","ip route 0.0.0.0 0.0.0.0 next-hop. Semua tujuan yang tidak dikenal dikirim ke ISP. Kode di tabel: S*."],
+["#6d4cc2","#fff","flag","Gateway of last resort?","Rute cadangan terakhir, dipakai kalau tidak ada rute lain yang cocok."],
+["#d9480f","#fff","scale","Urutan router memilih rute","1) Prefix terpanjang 2) AD terkecil 3) Metric terkecil"],
+["#1d6fb8","#fff","table","AD wajib hafal","Connected 0, Static 1, EIGRP 90, OSPF 110, RIP 120. Makin kecil makin dipercaya."],
+["#c2255c","#fff","route","[1/0] artinya apa?","1 = Administrative Distance, 0 = metric. Format: [AD/metric]."],
+["#e0a800","#1c1300","swap","3 kelebihan static routing","Lebih aman, hemat resource (CPU, memori, bandwidth), jalur predictable dan sederhana."],
+["#2f9e44","#fff","router","2 fungsi router","Path determination (pilih jalur terbaik) dan packet forwarding (teruskan paket antar jaringan)."],
+["#0b7a76","#fff","bolt","Ciri default route","0.0.0.0/0, cocok semua alamat, prioritas paling akhir, AD 1 kalau static."]]},
+dr:{t:"Kartu hafalan: Wireless dan keamanan",c:[
+["#1d6fb8","#fff","wifi","IP di wireless small office?","IPv4 private (192.168.x.x) dibagi lewat DHCP, keluar internet lewat NAT."],
+["#d9480f","#fff","wifi","Autonomous AP vs controller-based","Autonomous: mandiri, diatur per AP (rumah). Controller-based: lightweight AP diatur WLC lewat CAPWAP (perusahaan)."],
+["#c2255c","#fff","shield","DTP dimatikan, cegah apa?","VLAN hopping lewat switch spoofing. Solusi: switchport mode access dan nonegotiate."],
+["#6d4cc2","#fff","layers","Layer OSI terlemah?","Layer 2 (Data Link). Layer di atasnya bergantung padanya."],
+["#e0a800","#1c1300","bolt","Serangan Layer 2","MAC flooding, ARP spoofing, DHCP spoofing, VLAN hopping, serangan STP."],
+["#2f9e44","#fff","cycle","Urutan DHCP (DORA)","Discover, Offer, Request, Acknowledge."],
+["#0b7a76","#fff","lock","Mitigasi VLAN hopping","Mode access, nonegotiate, shutdown port tidak dipakai, ganti native VLAN."],
+["#b83232","#fff","lock","Port security?","Batasi MAC yang boleh di sebuah port. Pelanggaran: protect, restrict, atau shutdown."]]}};
+function deck(id){
+ const el=document.getElementById(id),d=D[id],n=d.c.length;let i=0,fl,cd;
+ el.innerHTML='<div class="dk"><div class="dh">'+d.t+'</div><div class="stage"></div><div class="dc"><button aria-label="Kartu sebelumnya">&#8249;</button><span></span><button aria-label="Kartu berikutnya">&#8250;</button></div><div class="hint">geser kiri/kanan, tap untuk balik kartu</div></div>';
+ const st=el.querySelector('.stage'),cnt=el.querySelector('.dc span'),[bp,bn]=el.querySelectorAll('.dc button');
+ function draw(dir){
+  const c=d.c[i],nx=d.c[(i+1)%n];
+  st.style.setProperty('--n',nx[0]);
+  st.innerHTML='<div class="cd"><div class="fl"><div class="fc" style="--c:'+c[0]+';--t:'+c[1]+'"><svg viewBox="0 0 48 48">'+IC[c[2]]+'</svg><div class="q">'+c[3]+'</div><div class="tp">tap untuk lihat jawaban</div></div><div class="fc bk" style="--c:'+c[0]+';--t:'+c[1]+'"><svg viewBox="0 0 48 48">'+IC[c[2]]+'</svg><div class="a">'+c[4]+'</div></div></div></div>';
+  cd=st.firstChild;fl=cd.firstChild;cnt.textContent=(i+1)+'/'+n;
+  if(dir&&cd.animate)cd.animate([{transform:'translateX('+(dir*50)+'px)',opacity:0},{transform:'none',opacity:1}],{duration:220});
+  let x0=0,dx=0,down=false;
+  cd.addEventListener('pointerdown',e=>{down=true;x0=e.clientX;dx=0;cd.setPointerCapture(e.pointerId)});
+  cd.addEventListener('pointermove',e=>{if(!down)return;dx=e.clientX-x0;cd.style.transform='translateX('+dx+'px) rotate('+dx/25+'deg)'});
+  cd.addEventListener('pointerup',()=>{if(!down)return;down=false;
+   if(Math.abs(dx)>70){const s=dx<0?1:-1;cd.style.transition='transform .18s,opacity .18s';cd.style.transform='translateX('+(-s*320)+'px) rotate('+(-s*14)+'deg)';cd.style.opacity='0';setTimeout(()=>go(s),170)}
+   else{cd.style.transform='';if(Math.abs(dx)<6)fl.classList.toggle('on')}});
+ }
+ function go(s){i=(i+s+n)%n;draw(s)}
+ bp.onclick=()=>go(-1);bn.onclick=()=>go(1);draw(0);
+}
+deck('dl');deck('dr');
+</script>
+</body>
+</html>
