@@ -123,7 +123,7 @@ pre.code{background:var(--code);color:var(--cf);border-radius:10px;padding:10px 
 .ll{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;margin:10px 0}.ll span{text-align:center;animation:pop .35s}.ll small{display:block;font-size:11px}.ll b{display:block;border:2px solid #8888;border-radius:6px;padding:4px 7px}.ll em{font-style:normal;padding-bottom:6px}.ll .cu b{border-color:#1f6feb;background:#1f6feb33}.ll .pv b{border-color:#f59e0b;background:#f59e0b33}.ll .ok b{border-color:#2da44e;background:#2da44e33}.ll .rj b{border-color:#e5322d;background:#e5322d33}
 .lipat{margin:10px 0;border:1px dashed #8888;border-radius:8px;padding:8px 10px}.lipat>summary{cursor:pointer;font-weight:600}
 @keyframes pop{from{transform:scale(.85);opacity:.4}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head><body><main>
-<div class="hero"><h1>Belajar Algoritma &amp; Struktur Data</h1><p>Versi belajar alur. Di tiap bab: putar alurnya, jalankan animasinya, lalu tebak langkah berikutnya sebelum menekan Maju. Pengertian dan kode ada di bagian lipat.</p><div class="chips"><span>37 bab</span><span>Big-O</span><span>Sorting</span><span>Linked List</span><span>Stack / Queue</span><span>Tree / BST</span><span>Heap / PQ</span><span>BFS / DFS</span><span>Dijkstra</span><span>Bellman-Ford</span><span>Kruskal / Prim</span><span>Knapsack</span><span>Huffman</span></div></div>
+<div class="hero"><h1>Belajar Algoritma &amp; Struktur Data</h1><p>Versi belajar alur. Di tiap bab: putar alurnya, jalankan animasinya, lalu tebak langkah berikutnya sebelum menekan Maju. Pengertian dan kode ada di bagian lipat.</p><div class="chips"><span>38 bab</span><span>Big-O</span><span>Sorting</span><span>Linked List</span><span>Stack / Queue</span><span>Tree / BST</span><span>Heap / PQ</span><span>BFS / DFS</span><span>Dijkstra</span><span>Bellman-Ford</span><span>Kruskal / Prim</span><span>Knapsack</span><span>Huffman</span><span>Dynamic Programming</span></div></div>
 <nav id="nav"></nav><div id="app"></div>
 </main>
 <script type="application/json" id="pen-data">{"t":0,"s":[]}</script>
@@ -1069,6 +1069,43 @@ b15:'Hitung value/weight|Urutkan terbesar|Ambil utuh selama muat|Sisanya ambil s
 b16:'Masukkan frekuensi ke min-heap|Ambil 2 terkecil|Gabung|Masukkan lagi|↻ sampai 1 root|Kiri 0, kanan 1'};
 const ADDSIM={s2:['cari','lin'],s4:['cari','bin'],s5:['sort','sel'],s6:['sort','bub'],s7:['sort','mer'],s8:['sort','qui'],s10:['ll','ih'],s11:['ll','im']};
 S.forEach(s=>{const x=ADDSIM[s.id];if(x){s.sim=x[0];s.alg=x[1]}if(s.id=='s6')s.more=(s.more||[]).concat({sim:'sort',alg:'ins'})});
+S.push({id:'dp15',n:'Dynamic Programming',t:'38. Dynamic Programming (materi 15)',
+why:'<b>Dynamic programming</b> memecah masalah optimasi menjadi sub-masalah yang saling terkait, lalu <b>menyimpan hasilnya</b> supaya tidak dihitung ulang (Richard Bellman, 1940–1950-an). <b>Top-down (memoization)</b>: rekursif + cache. <b>Bottom-up (tabulation)</b>: iteratif + tabel dari base case.',
+tb:[{l:1,c:'Rumus yang harus diingat',h:['Masalah','Base case','Transisi'],r:[['Fibonacci','f(1)=f(2)=1','f(n)=f(n-1)+f(n-2)'],['Koin minimum','dp[0]=0','dp[i]=1+min(dp[i-koin])'],['0/1 Knapsack','baris 0 = 0','max(dp[i-1][k], v+dp[i-1][k-w])'],['LCS','baris/kolom 0 = 0','sama: diagonal+1; beda: max(atas, kiri)'],['Tangga 1 atau 3','dp[0]=1','dp[i]=dp[i-1]+dp[i-3]']]},
+{l:1,c:'Memoization vs tabulation',h:['Aspek','Memoization','Tabulation'],r:[['Arah','Dari masalah utama','Dari base case'],['Bentuk','Rekursif + cache','Iteratif + tabel'],['Risiko','Stack rekursi dalam','Tabel besar'],['Tepat jika','Relasi rekursif mudah','Urutan pengisian jelas']]}],
+sim:'dp',
+more:[{c:'Kode Python',ex:KD(`def fib(n, memo={1:1, 2:1}):          # top-down
+    if n not in memo:
+        memo[n] = fib(n-1) + fib(n-2)
+    return memo[n]
+
+def min_koin(target, koin=[1,3,4,5]):  # bottom-up
+    dp = [0] + [float('inf')] * target
+    for i in range(1, target+1):
+        for c in koin:
+            if c <= i: dp[i] = min(dp[i], dp[i-c] + 1)
+    return dp[target]`)},
+{c:'Jawaban latihan slide',ex:'<div class="box ok"><p>fib(8): tabel 1, 1, 2, 3, 5, 8, 13, <b>21</b>.</p><p>Koin {1,3,4,5} target 10: <b>2</b> (5+5).</p><p>Koin {1,5,6,9} target 13: greedy 5 koin, DP <b>3</b> (6+6+1). Slide juga menulis [5,5,3], itu keliru karena tidak ada koin 3.</p><p>LCS ABCBDAB dan BDCABA: panjang <b>4</b> (contoh BCBA).</p></div>'}]});
+SIMS.dp={title:'Animasi pengisian tabel DP: kuning = sel yang diisi, biru = sel sumber',
+fields:[{id:'alg',l:'Masalah',t:'sel',o:[['coin','Koin minimum'],['fib','Fibonacci'],['st','Naik tangga 1/3'],['ks','0/1 Knapsack'],['lcs','LCS']]},{id:'a',l:'Data (koin / barang w:v / string X)',t:'tx',v:''},{id:'b',l:'Target / n / kapasitas / string Y',t:'tx',v:''}],
+build(v){const g=v.alg,def={coin:['1 3 4 5','7'],fib:['','8'],st:['','6'],ks:['4:300 3:200 1:150','4'],lcs:['ABCD','ACBD']}[g],A=v.a.trim()||def[0],Bv=v.b.trim()||def[1],N=+Bv,st=[];
+if(g!='lcs'&&!(Number.isInteger(N)&&N>0&&N<=20))return{err:'Target/n/kapasitas harus 1 sampai 20.'};
+let T,rh,ch;const snap=(m,cur,src=[])=>st.push({m,html:'<div style="overflow-x:auto"><table style="border-collapse:collapse;margin:auto">'+[['',...ch],...T.map((r,i)=>[rh[i],...r])].map((r,i)=>'<tr>'+r.map((x,j)=>{const k=(i-1)+','+(j-1),bg=k==cur?'#f59e0b':src.includes(k)?'#3b82f6':'';return `<td style="border:1px solid var(--bd);padding:4px 9px;text-align:center;${bg?'background:'+bg+';color:#fff':''}">${x===Infinity?'∞':x}</td>`}).join('')+'</tr>').join('')+'</table></div>'});
+if(g=='coin'||g=='fib'||g=='st'){const C=A.split(/[\s,]+/).map(Number);if(g=='coin'&&!C.every(x=>Number.isInteger(x)&&x>0))return{err:'Koin harus angka bulat positif.'};
+ch=Array.from({length:N+1},(_,i)=>i);rh=['dp'];T=[ch.map(()=>'')];const d=T[0];
+for(let i=0;i<=N;i++){let s=[],m;if(g=='coin'){if(!i){d[0]=0;m='dp[0] = 0'}else{let best=Infinity,o=[];C.forEach(c=>{if(c<=i){s.push('0,'+(i-c));o.push(`koin ${c}: ${d[i-c]===Infinity?'∞':d[i-c]+1}`);best=Math.min(best,d[i-c]+1)}});d[i]=best;m=`dp[${i}] = min(${o.join(', ')||'tidak ada koin'})`}}
+else if(g=='fib'){if(i<3){d[i]=i?1:0;m='Base case'}else{d[i]=d[i-1]+d[i-2];s=['0,'+(i-1),'0,'+(i-2)];m=`dp[${i}] = ${d[i-1]} + ${d[i-2]} = ${d[i]}`}}
+else{if(!i){d[0]=1;m='Base case: 1 cara (diam)'}else{s=['0,'+(i-1)];if(i>=3)s.push('0,'+(i-3));d[i]=d[i-1]+(i>=3?d[i-3]:0);m=`dp[${i}] = dp[${i-1}]${i>=3?` + dp[${i-3}]`:''} = ${d[i]}`}}
+snap(m,'0,'+i,s)}snap(`<b>Selesai.</b> Jawaban: ${d[N]===Infinity?'tidak bisa':d[N]}`,'0,'+N)}
+else if(g=='ks'){const it=A.split(/[\s,]+/).map(x=>x.split(':').map(Number));if(it.length>6||!it.every(x=>x.length==2&&x[0]>0&&x[1]>=0))return{err:'Format barang: w:v w:v (maks 6).'};
+ch=Array.from({length:N+1},(_,i)=>i);rh=['0',...it.map(x=>x.join(':'))];T=rh.map((_,i)=>ch.map(()=>i?'':0));snap('Baris 0: tanpa barang, value 0');
+it.forEach(([w,val],n)=>{const i=n+1;for(let k=0;k<=N;k++){const skip=T[i-1][k],s=[(i-1)+','+k];let m=`w=${w} tidak muat di kapasitas ${k}, salin ${skip}`;T[i][k]=skip;if(w<=k){const take=val+T[i-1][k-w];s.push((i-1)+','+(k-w));T[i][k]=Math.max(skip,take);m=`Kapasitas ${k}: max(lewati ${skip}, ambil ${val}+${T[i-1][k-w]}=${take}) = ${T[i][k]}`}snap(m,i+','+k,s)}});snap(`<b>Selesai.</b> Value maksimum ${T[it.length][N]}`,it.length+','+N)}
+else{const X=A.toUpperCase(),Y=Bv.toUpperCase();if(X.length>10||Y.length>10)return{err:'String maksimal 10 karakter.'};
+ch=['∅',...Y];rh=['∅',...X];T=rh.map((_,i)=>ch.map((_,j)=>i&&j?'':0));snap('Baris 0 dan kolom 0 diisi 0');
+for(let i=1;i<=X.length;i++)for(let j=1;j<=Y.length;j++){const eq=X[i-1]==Y[j-1];T[i][j]=eq?T[i-1][j-1]+1:Math.max(T[i-1][j],T[i][j-1]);snap(eq?`${X[i-1]} = ${Y[j-1]}: diagonal + 1 = ${T[i][j]}`:`${X[i-1]} ≠ ${Y[j-1]}: max(atas, kiri) = ${T[i][j]}`,i+','+j,eq?[(i-1)+','+(j-1)]:[(i-1)+','+j,i+','+(j-1)])}
+let i=X.length,j=Y.length,r='';const path=[];while(i&&j){path.push(i+','+j);if(X[i-1]==Y[j-1]){r=X[i-1]+r;snap(`Traceback: ${X[i-1]} cocok, ambil, gerak diagonal. LCS: ${r}`,i+','+j,path);i--;j--}else if(T[i-1][j]>=T[i][j-1])i--;else j--}
+snap(`<b>Selesai.</b> Panjang ${T[X.length][Y.length]}, LCS = ${r||'(kosong)'}`,'',path)}
+return{steps:st}}};
 const app=document.getElementById('app'),nav=document.getElementById('nav');
 S.forEach(s=>{nav.insertAdjacentHTML('beforeend',`<a href="#${s.id}">${s.n||s.t.split('(')[0].split(':')[0]}</a>`);
 let rows='';(s.cf||[]).forEach(c=>{rows+=c.length==1?`<tr><td colspan="2" class="dev">${c[0]}</td></tr>`:`<tr><td>${c[0].replace(/</g,'&lt;')}</td><td>${c[1]}</td></tr>`});
@@ -1253,6 +1290,7 @@ $('pq-heap').innerHTML=`<div class="trw">${TV(AT([1,2,3,4,5,6],6),[],[])}<\/div>
 
 }
 initM9();
+FLOW.dp15='Kenali sub-masalah yang berulang|Tentukan arti dp[i] atau dp[i][j]|Tulis base case|Tulis rumus transisi|Pilih: memoization (top-down) atau tabulation (bottom-up)|Isi tabel / cache, tiap sub-masalah sekali|Ambil jawaban, traceback bila perlu susunannya';
 // ===== Alur di atas, teori dilipat =====
 S.forEach(s=>{const sec=document.getElementById(s.id),all=[];
 [...sec.children].forEach(c=>c.classList.contains('m9')?all.push(...c.children):all.push(c));
