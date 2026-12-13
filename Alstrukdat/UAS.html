@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Belajar Algoritma &amp; Struktur Data (Materi 01 sampai 14)</title>
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Alur Algoritma &amp; Struktur Data (Materi 01 sampai 14)</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--fg:#1d2433;--mut:#5b6578;--card:#f3f5f9;--ac:#1f6feb;--bd:#d5dae3;--code:#0f1623;--cf:#d6e2ff;--ok:#e8f6ec;--wr:#fff4dd}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161f;--fg:#e6e9f0;--mut:#9aa4b8;--card:#1b2130;--ac:#6ea8ff;--bd:#2b3347;--code:#0a0e16;--cf:#cfe0ff;--ok:#16301f;--wr:#3a3018}}
@@ -117,8 +117,13 @@ pre.code{background:var(--code);color:var(--cf);border-radius:10px;padding:10px 
 .m9 .edge{stroke:var(--mu);stroke-width:2}.m9 .nd circle{fill:var(--ce);stroke:var(--pr);stroke-width:2;transition:fill .25s}.m9 .nd.v circle{fill:var(--ok);stroke:var(--ok)}.m9 .nd.h circle{fill:var(--ac);stroke:var(--ac)}.m9 .nd.v text,.m9 .nd.h text{fill:var(--on)}
 .m9 .ar{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}.m9 .ar div{min-width:40px;text-align:center;border:1px solid var(--bd);border-radius:6px;padding:2px 6px;font:600 14px Consolas,monospace;background:var(--bg);color:var(--tx)}.m9 .ar small{display:block;font-size:10px;color:var(--mu);font-weight:400}.m9 .ar .h{background:var(--ac);border-color:var(--ac);color:var(--on)}.m9 .ar .h small{color:var(--on)}.m9 .ar .sd{background:color-mix(in srgb,var(--ok) 30%,transparent);border-color:var(--ok)}
 .m9 .pq{display:flex;gap:4px;flex-wrap:wrap;min-height:56px;margin:6px 0 14px;color:var(--mu)}.m9 .pq div{border:1px solid var(--pr);border-radius:8px;padding:3px 10px;text-align:center;background:var(--ce);color:var(--tx);font-size:14px}.m9 .pq .p{font:700 15px Consolas,monospace;color:var(--ac)}.m9 .pq .f{outline:3px solid var(--ok)}
-</style></head><body><main>
-<div class="hero"><h1>Belajar Algoritma &amp; Struktur Data</h1><p>Semester Gasal 2026/2027, pertemuan 01 sampai 07 dan 09 sampai 14 (Prof. Antonius Rachmat C., Informatika UKDW). Dari pengantar, Big-O, sorting, OOP, dan linked list, lalu Stack, Queue, Tree, Heap, Graf, Shortest Path, MST, Greedy, dan Huffman coding, lengkap dengan gambar, tabel langkah, kode Python, dan simulasi interaktif.</p><div class="chips"><span>37 bab</span><span>Big-O</span><span>Sorting</span><span>Linked List</span><span>Stack / Queue</span><span>Tree / BST</span><span>Heap / PQ</span><span>BFS / DFS</span><span>Dijkstra</span><span>Bellman-Ford</span><span>Kruskal / Prim</span><span>Knapsack</span><span>Huffman</span></div></div>
+</style><style>.alur{margin:12px 0}.alur button{padding:6px 14px;cursor:pointer}.alur ol{list-style:none;padding:0;margin:10px 0}.alur li{border:2px solid #8886;border-radius:8px;padding:8px 12px;margin-bottom:20px;position:relative;cursor:pointer;transition:.3s}.alur li:not(:last-child)::after{content:"↓";position:absolute;left:18px;top:100%;line-height:18px}.alur li.on{background:#f59e0b;border-color:#f59e0b;color:#111;transform:translateX(8px)}.alur li.was{border-color:#2da44e}
+.bs{display:flex;gap:4px;align-items:flex-end;justify-content:center;margin:10px 0}.bs div{flex:1;max-width:44px;text-align:center}.bs i{display:block;background:#8887;border-radius:4px;animation:pop .35s}.bs b,.bs small{display:block;font-size:12px}
+.bs .cu{background:#1f6feb}.bs .pv{background:#f59e0b}.bs .ok{background:#2da44e}
+.ll{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;margin:10px 0}.ll span{text-align:center;animation:pop .35s}.ll small{display:block;font-size:11px}.ll b{display:block;border:2px solid #8888;border-radius:6px;padding:4px 7px}.ll em{font-style:normal;padding-bottom:6px}.ll .cu b{border-color:#1f6feb;background:#1f6feb33}.ll .pv b{border-color:#f59e0b;background:#f59e0b33}.ll .ok b{border-color:#2da44e;background:#2da44e33}.ll .rj b{border-color:#e5322d;background:#e5322d33}
+.lipat{margin:10px 0;border:1px dashed #8888;border-radius:8px;padding:8px 10px}.lipat>summary{cursor:pointer;font-weight:600}
+@keyframes pop{from{transform:scale(.85);opacity:.4}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head><body><main>
+<div class="hero"><h1>Belajar Algoritma &amp; Struktur Data</h1><p>Versi belajar alur. Di tiap bab: putar alurnya, jalankan animasinya, lalu tebak langkah berikutnya sebelum menekan Maju. Pengertian dan kode ada di bagian lipat.</p><div class="chips"><span>37 bab</span><span>Big-O</span><span>Sorting</span><span>Linked List</span><span>Stack / Queue</span><span>Tree / BST</span><span>Heap / PQ</span><span>BFS / DFS</span><span>Dijkstra</span><span>Bellman-Ford</span><span>Kruskal / Prim</span><span>Knapsack</span><span>Huffman</span></div></div>
 <nav id="nav"></nav><div id="app"></div>
 </main>
 <script type="application/json" id="pen-data">{"t":0,"s":[]}</script>
@@ -1009,6 +1014,61 @@ const ADD09={m5:[{c:'Latihan di slide 27: urutan pre-order dua tree',ex:'<div cl
 const REF09=['Slide 09: algoritma konversi infix ke postfix dan postfix evaluator diambil dari teks bahasa Inggris di slide; referensi: http://www.cs.man.ac.uk/~pjj/cs2121/fix.html dan https://docs.python.org/3/library/collections.html#deque-objects (deque).','Slide 10: http://www.chesstree.net/ (tree pada catur), https://algorithm-visualizer.org/brute-force (visualisasi), DOM Tree Visualizer (Chrome Web Store: chromewebstore.google.com/detail/dom-tree-visualizer/dblmodfgpgindbpibipieolamlnghfnp), gambar Wikimedia Commons curid=1877696, dan https://www.w3schools.com/python/python_dsa_binarytrees.asp.','Slide 11: https://visualgo.net/en/heap, https://visualizer.siddhartha-chatterjee.com/visualize/Heap, dan https://www.geeksforgeeks.org/dsa/heap-sort/.'];
 const ADD=Object.assign({},ADD09,ADD12,ADD13,ADD14);
 S.forEach(s=>{if(ADD[s.id])s.more=(s.more||[]).concat(ADD[s.id])});
+// ===== Simulasi tambahan =====
+const boxes=(a,c={},t={})=>`<div class="bs">${a.map((x,i)=>`<div><i class="${c[i]||''}" style="height:${18+Math.abs(x)/Math.max(1,...a.map(Math.abs))*90}px"></i><b>${x}</b><small>${t[i]||'&nbsp;'}</small></div>`).join('')}</div>`;
+const parseN=s=>String(s).split(/[\s,;]+/).filter(Boolean).map(Number);
+const okN=a=>a.length>1&&a.length<=12&&a.every(Number.isFinite);
+SIMS.sort={title:'Animasi sorting',fields:[{id:'alg',l:'Algoritma',t:'sel',o:[['sel','Selection'],['bub','Bubble'],['ins','Insertion'],['mer','Merge'],['qui','Quick (pivot kanan)']]},{id:'d',l:'Data (maks 12 angka)',t:'tx',v:'5 1 10 8 7 2'}],
+build(v){const a=parseN(v.d);if(!okN(a))return{err:'Isi 2 sampai 12 angka.'};const st=[],done=new Set(),n=a.length;
+const S_=(m,c={},t={})=>{const k={};done.forEach(i=>k[i]='ok');st.push({m,html:boxes(a,Object.assign(k,c),t)})},sw=(i,j)=>{[a[i],a[j]]=[a[j],a[i]]};S_('Data awal');
+if(v.alg=='sel')for(let i=0;i<n;i++){let m=i;for(let j=i+1;j<n;j++){S_(`Cari minimum: apakah ${a[j]} < ${a[m]}?`,{[j]:'cu',[m]:'pv'},{[i]:'i',[m]:'min',[j]:'j'});if(a[j]<a[m])m=j}sw(i,m);done.add(i);S_(`Tukar minimum ke indeks ${i}`)}
+if(v.alg=='bub')for(let i=0;i<n;i++){for(let j=0;j<n-i-1;j++){S_(`Bandingkan ${a[j]} dan ${a[j+1]}`,{[j]:'cu',[j+1]:'cu'});if(a[j]>a[j+1]){sw(j,j+1);S_('Kiri lebih besar, tukar',{[j]:'pv',[j+1]:'pv'})}}done.add(n-i-1);S_(`Pass ${i+1} selesai, ujung kanan terkunci`)}
+if(v.alg=='ins')for(let i=1;i<n;i++){let j=i;S_(`Ambil key = ${a[i]}`,{[i]:'pv'},{[i]:'key'});while(j>0&&a[j-1]>a[j]){sw(j-1,j);j--;S_(`Geser: ${a[j+1]} ke kanan, key ke kiri`,{[j]:'pv',[j+1]:'cu'},{[j]:'key'})}S_('Key sudah di tempatnya',{[j]:'ok'})}
+if(v.alg=='mer'){const R=(l,r)=>{const rg=c=>{const o={};for(let i=l;i<=r;i++)o[i]=c;return o};if(l>=r)return;const m=(l+r)>>1;S_(`Divide: [${a.slice(l,r+1).join(', ')}] dibagi dua`,rg('cu'),{[l]:'kiri',[m+1]:'kanan'});R(l,m);R(m+1,r);const x=a.slice(l,m+1),y=a.slice(m+1,r+1),o=[];S_(`Siap gabung [${x.join(', ')}] dan [${y.join(', ')}]`,rg('pv'));while(x.length&&y.length)o.push(x[0]<=y[0]?x.shift():y.shift());a.splice(l,r-l+1,...o,...x,...y);S_(`Merge jadi [${a.slice(l,r+1).join(', ')}]`,rg('ok'))};R(0,n-1)}
+if(v.alg=='qui'){const Q=(s,e)=>{if(s>=e){if(s==e)done.add(s);return}const p=a[e];let i=s;S_(`Pivot = ${p}`,{[e]:'pv'},{[s]:'awal',[e]:'pivot'});for(let j=s;j<e;j++){S_(`${a[j]} < ${p}?`,{[j]:'cu',[e]:'pv'},{[i]:'i',[j]:'j'});if(a[j]<p){sw(i,j);S_('Ya: pindahkan ke partisi kiri',{[i]:'cu',[e]:'pv'});i++}}sw(i,e);done.add(i);S_(`Pivot ${p} ke posisi akhirnya`);Q(s,i-1);Q(i+1,e)};Q(0,n-1)}
+a.forEach((_,i)=>done.add(i));S_('<b>Selesai, sudah urut.</b>');return{steps:st}}};
+SIMS.cari={title:'Animasi linear vs binary search',fields:[{id:'alg',l:'Cara',t:'sel',o:[['bin','Binary (data diurutkan)'],['lin','Linear']]},{id:'d',l:'Data',t:'tx',v:'3 8 12 17 23 31 40 52'},{id:'x',l:'Cari',t:'tx',v:'31'}],
+build(v){const a=parseN(v.d),x=+v.x;if(!okN(a))return{err:'Isi 2 sampai 12 angka.'};const st=[],p=(m,c,t)=>st.push({m,html:boxes(a,c,t)});let f=-1;
+if(v.alg=='lin'){p('Mulai dari kiri',{});for(let i=0;i<a.length&&f<0;i++){p(`Cek ${a[i]} = ${x}?`,{[i]:'cu'});if(a[i]==x)f=i}}
+else{a.sort((q,r)=>q-r);let l=0,h=a.length-1;p('Data terurut, siap dibelah',{});while(l<=h&&f<0){const m=(l+h)>>1,c={};for(let i=l;i<=h;i++)c[i]='cu';c[m]='pv';p(`Tengah = ${a[m]}. ${a[m]==x?'Cocok!':x>a[m]?'Target lebih besar, buang kiri':'Target lebih kecil, buang kanan'}`,c,{[l]:'low',[h]:'high',[m]:'mid'});if(a[m]==x)f=m;else if(x>a[m])l=m+1;else h=m-1}}
+p(f<0?'<b>Tidak ditemukan.</b>':`<b>Ketemu di indeks ${f}.</b>`,f<0?{}:{[f]:'ok'});return{steps:st}}};
+SIMS.ll={af:'op',title:'Animasi linked list: perhatikan urutan sambung pointer',fields:[{id:'op',l:'Operasi',t:'sel',o:[['ih','Insert head'],['it','Insert tail'],['im','Insert tengah'],['dh','Delete head'],['dt','Delete tail'],['dm','Delete tengah']]},{id:'d',l:'Isi list',t:'tx',v:'10 20 30 40'},{id:'x',l:'Nilai baru',t:'tx',v:'99'},{id:'p',l:'Posisi (untuk tengah)',t:'tx',v:'2'}],
+build(v){const a=parseN(v.d),x=+v.x,n=a.length;if(!okN(a))return{err:'Isi 2 sampai 12 angka.'};const p=Math.max(1,Math.min(n-2,+v.p||1)),st=[];
+const s=(m,l,h={},nw,code)=>st.push({m,html:`<div class="ll">${l.map((y,i)=>`<span class="${h[i]||''}"><small>${i==0?'head ':''}${i==l.length-1?'tail':''}&nbsp;</small><b>${y} •</b></span><em>→</em>`).join('')}<span>None</span></div>${nw!=null?`<div class="ll"><span class="pv"><small>node baru</small><b>${nw} •</b></span></div>`:''}`,l:code?['<code>'+code+'</code>']:[]});
+s('Kondisi awal',a);const op=v.op;
+if(op=='ih'){s('1. Buat node baru',a,{},x,'new = Node(x)');s('2. next node baru menunjuk head lama',a,{0:'cu'},x,'new.next = head');s('3. head pindah ke node baru',[x,...a],{0:'ok'},null,'head = new')}
+if(op=='it'){s('1. Buat node baru',a,{},x,'new = Node(x)');s('2. tail lama menunjuk node baru',a,{[n-1]:'cu'},x,'tail.next = new');s('3. tail pindah',[...a,x],{[n]:'ok'},null,'tail = new')}
+if(op=='dh'){s('1. Tandai head lama',a,{0:'rj'},null,'hapus = head');s('2. head geser ke node kedua',a,{0:'rj',1:'cu'},null,'head = head.next');s('3. Node lama hilang',a.slice(1),{},null,'del hapus')}
+if(op=='im'||op=='dt'||op=='dm'){const stop=op=='dt'?n-2:p-1;for(let i=0;i<=stop;i++)s(i?'Geser helper':'helper mulai dari head',a,{[i]:'cu'},op=='im'?x:null,i?'helper = helper.next':'helper = head');
+if(op=='im'){s('new menunjuk node setelah helper (lakukan ini DULU)',a,{[stop]:'cu',[stop+1]:'pv'},x,'new.next = helper.next');const b=a.slice();b.splice(p,0,x);s('helper menunjuk node baru',b,{[p]:'ok'},null,'helper.next = new')}
+else{const d=stop+1;s('Node sesudah helper akan dihapus',a,{[stop]:'cu',[d]:'rj'},null,op=='dt'?'tail = helper':'hapus = helper.next');const b=a.slice();b.splice(d,1);s('Lewati node itu',b,{[stop]:'ok'},null,op=='dt'?'tail.next = None':'helper.next = hapus.next')}}
+return{steps:st}}};
+const FLOW={
+s1:'Pahami masalah|Tentukan input & output|Pilih struktur data|Susun langkah|Uji dengan contoh|Analisis & perbaiki',
+s3:'Cari operasi dominan|Hitung berapa kali jalan (loop bersarang = dikali)|Jumlahkan T(n)|Ambil suku terbesar|Buang koefisien → Big-O',
+s5:'i = awal bagian unsorted|Cari minimum|Tukar ke posisi i|Geser batas i|↻ sampai habis',
+s6:'Bubble: bandingkan tetangga|Kiri > kanan? tukar|Terbesar terkunci di ujung|Insertion: ambil key|Geser yang lebih besar|Sisipkan key',
+s7:'Bagi dua|↻ sampai 1 elemen|Bandingkan kepala kiri & kanan|Ambil yang kecil|Sisa langsung ditempel',
+s8:'Pilih pivot|left maju selama < pivot|right mundur selama > pivot|Tukar left & right|Bersilangan? pivot ke left|↻ kiri dan kanan',
+s11:'Cek list kosong?|Jalan pakai helper|Sambung pointer BARU dulu|Baru ubah pointer lama|Update head/tail & size',
+m1:'Push: taruh di top|Top: intip|Pop: ambil dari top|Yang terakhir masuk keluar duluan',
+m2:'Enqueue: masuk belakang|Menunggu giliran|Dequeue: keluar depan|Yang pertama masuk keluar duluan',
+m5:'Pre: Root → Kiri → Kanan|In: Kiri → Root → Kanan|Post: Kiri → Kanan → Root',
+m6:'Mulai dari root|Lebih kecil? kiri. Lebih besar? kanan|↻ sampai ketemu / kosong|Hapus: 0 anak buang, 1 anak naik, 2 anak ambil terkecil di kanan',
+m8:'Insert: taruh paling akhir|Naik selama > parent|Delete: ambil root|Elemen terakhir jadi root|Turun, tukar dengan anak terbesar',
+m9:'Data masuk dengan prioritas|Sorted: sisip di posisinya|Unsorted: taruh belakang|Keluarkan angka prioritas terkecil',
+b4:'Start masuk queue|Ambil dari depan|Kunjungi|Tetangga baru masuk queue|↻ sampai queue kosong',
+b5:'Start masuk stack|Pop|Kunjungi|Push tetangga belum dikunjungi|↻ (buntu = mundur)',
+b8:'Semua ∞, start 0|Pilih dist terkecil yang belum final|Kunci|Relaksasi tetangga|↻',
+b9:'Semua ∞, start 0|Relaksasi SEMUA edge|Ulang V−1 kali|Cek sekali lagi|Masih turun? ada negative cycle',
+b11:'Urutkan edge|Ambil terkecil|Bikin cycle? buang : ambil|↻ sampai V−1 edge',
+b12:'Mulai 1 titik|Lihat edge dari T ke luar|Ambil termurah|Titik baru masuk T|↻ sampai semua masuk',
+b13:'Urutkan koin besar → kecil|jumlah = target // koin|target = target % koin|↻|Sisa 0? selesai',
+b14:'Pilih strategi|Urutkan barang|Muat? ambil : lewati|↻',
+b15:'Hitung value/weight|Urutkan terbesar|Ambil utuh selama muat|Sisanya ambil sebagian',
+b16:'Masukkan frekuensi ke min-heap|Ambil 2 terkecil|Gabung|Masukkan lagi|↻ sampai 1 root|Kiri 0, kanan 1'};
+const ADDSIM={s2:['cari','lin'],s4:['cari','bin'],s5:['sort','sel'],s6:['sort','bub'],s7:['sort','mer'],s8:['sort','qui'],s10:['ll','ih'],s11:['ll','im']};
+S.forEach(s=>{const x=ADDSIM[s.id];if(x){s.sim=x[0];s.alg=x[1]}if(s.id=='s6')s.more=(s.more||[]).concat({sim:'sort',alg:'ins'})});
 const app=document.getElementById('app'),nav=document.getElementById('nav');
 S.forEach(s=>{nav.insertAdjacentHTML('beforeend',`<a href="#${s.id}">${s.n||s.t.split('(')[0].split(':')[0]}</a>`);
 let rows='';(s.cf||[]).forEach(c=>{rows+=c.length==1?`<tr><td colspan="2" class="dev">${c[0]}</td></tr>`:`<tr><td>${c[0].replace(/</g,'&lt;')}</td><td>${c[1]}</td></tr>`});
@@ -1193,6 +1253,18 @@ $('pq-heap').innerHTML=`<div class="trw">${TV(AT([1,2,3,4,5,6],6),[],[])}<\/div>
 
 }
 initM9();
+// ===== Alur di atas, teori dilipat =====
+S.forEach(s=>{const sec=document.getElementById(s.id),all=[];
+[...sec.children].forEach(c=>c.classList.contains('m9')?all.push(...c.children):all.push(c));
+const vis=e=>e.matches('.sim,.demo,.sv,.sv+.cap')||e.querySelector('.demo,#bt-types')||e.id=='bt-types'||(e.matches('.dt')&&/Jejak|Langkah|Tabel|Pengerjaan|Partisi|Merge sort/.test(e.querySelector('.cap')?.textContent||''));
+const keep=all.map(vis);all.forEach((e,i)=>{if(!e.matches('h3,h4'))return;for(let j=i+1;j<all.length&&!all[j].matches('h3,h4');j++)if(keep[j])keep[i]=true});
+const box=t=>{const d=document.createElement('details');d.className='lipat';d.innerHTML='<summary>'+t+'</summary>';return d},kode=box('Kode Python'),note=box('Pengertian dan catatan lengkap');
+const head=all[0];sec.textContent='';sec.append(head);
+if(FLOW[s.id]){const f=document.createElement('div');f.className='alur';f.innerHTML='<button type="button">▶ Putar alur</button><ol>'+FLOW[s.id].split('|').map(x=>'<li>'+x.replace(/</g,'&lt;')+'</li>').join('')+'</ol>';
+const li=[...f.querySelectorAll('li')];let i=-1,T;const on=n=>{i=n;li.forEach((l,j)=>l.className=j==n?'on':j<n?'was':'')};
+f.onclick=e=>{const l=e.target.closest('li');if(l){clearInterval(T);on(li.indexOf(l))}else if(e.target.tagName=='BUTTON'){clearInterval(T);on(0);T=setInterval(()=>i<li.length-1?on(i+1):clearInterval(T),1300)}};sec.append(f)}
+all.slice(1).forEach((e,i)=>{if(keep[i+1]){if(e.matches('.demo')||e.querySelector('.demo')){const w=document.createElement('div');w.className='m9';w.append(e);sec.append(w)}else sec.append(e)}else(e.matches('pre')||e.querySelector(':scope>pre')?kode:note).append(e)});
+[kode,note].forEach(d=>{if(d.children.length>1){if(s.id.startsWith('m'))d.classList.add('m9');sec.append(d)}})});
 (function(){const main=document.querySelector('main');let strokes=[],cur=null,color='#e5322d',w=4,draw=false,raf=0,hist=[],ep=null,ing=false,ch=false,lp=null,era=false,txt=false;
 const K='pen:'+document.title;let emb={t:0,s:[]},ls=null,lt=0;try{emb=JSON.parse(document.getElementById('pen-data').textContent)}catch(e){}
 try{ls=JSON.parse(localStorage.getItem(K)||localStorage.getItem('pen')||'null');lt=+localStorage.getItem(K+':t')||0}catch(e){}
