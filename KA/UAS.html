@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rangkuman Kecerdasan Artifisial</title>
+<style>
+:root{--bg:#faf8f5;--card:#fff;--tx:#222;--ac:#a0391f;--ln:#ddd5cc;--soft:#f6ece6}
+@media(prefers-color-scheme:dark){:root{--bg:#181614;--card:#22201d;--tx:#eee;--ac:#ff9a7a;--ln:#423d38;--soft:#332a26}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,sans-serif}
+main{max-width:820px;margin:auto;padding:16px}
+h1,h2,h3{color:var(--ac);line-height:1.3}
+nav a{display:inline-block;margin:0 8px 8px 0;padding:6px 12px;border:1px solid var(--ln);border-radius:20px;color:var(--ac);text-decoration:none}
+section{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:4px 18px 14px;margin:16px 0}
+.t{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--ln);padding:6px 10px;text-align:left;vertical-align:top}
+th,.box{background:var(--soft)}
+.box{border-radius:8px;padding:10px 14px}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow-x:auto}
+details{border:1px solid var(--ln);border-radius:8px;padding:8px 12px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+label{display:block;margin:4px 0}
+button{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:8px 16px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Rangkuman Kecerdasan Artifisial</h1>
+<p>Persiapan ujian close book. Contoh sehari-hari dan kasus adalah tambahan di luar slide.</p>
+<nav><a href="#s1">1. Definisi &amp; konsep</a><a href="#s2">2. Etika AI</a><a href="#s3">3. Production system</a><a href="#s4">Latihan</a></nav>
+
+<section id="s1">
+<h2>1. Definisi dan Konsep AI</h2>
+<div class="box">
+<h3>Jawaban singkat (±100 kata)</h3>
+<p><b>Kecerdasan Artifisial (AI)</b> adalah bidang ilmu yang membuat mesin mampu meniru kecerdasan manusia, seperti belajar, bernalar, memahami bahasa, dan memecahkan masalah. Menurut McCarthy (1955), setiap ciri kecerdasan pada prinsipnya dapat dideskripsikan secara tepat sehingga mesin dapat dibuat untuk menirunya.</p>
+<p>Russell dan Norvig membagi AI menjadi empat pendekatan: berpikir seperti manusia, bertindak seperti manusia, berpikir rasional, dan bertindak rasional.</p>
+<p>Sistem AI memiliki dua komponen utama, yaitu <b>knowledge base</b> (fakta dan aturan) dan <b>inference mechanism</b> (penalaran untuk menarik kesimpulan).</p>
+<p>Contohnya chatbot, penerjemah otomatis, pengenalan wajah, rekomendasi video, diagnosis penyakit, robot vacuum, mobil otonom, dan AI permainan catur.</p>
+</div>
+<h3>Definisi</h3>
+<p><b>McCarthy (1955):</b> setiap aspek pembelajaran atau ciri kecerdasan pada prinsipnya dapat dideskripsikan dengan sangat tepat sehingga mesin dapat dibuat untuk menirunya.</p>
+<p><b>Kecerdasan menurut Gardner (1999):</b> potensi biopsikologis untuk memproses informasi guna memecahkan masalah atau menciptakan produk yang bernilai dalam suatu budaya.</p>
+<p><b>Dua gagasan AI:</b> (1) meniru kemampuan manusia: kreativitas, perbaikan diri, bahasa, akal sehat; (2) membangun mesin yang otonom di lingkungan kompleks dan berubah.</p>
+<h3>4 pendekatan (Russell &amp; Norvig)</h3>
+<div class="t"><table>
+<tr><th>Pendekatan</th><th>Fokus</th><th>Tokoh / kutipan slide</th><th>Contoh</th></tr>
+<tr><td>Acting humanly</td><td>Perilaku seperti manusia</td><td>Turing; Kurzweil; Rich &amp; Knight</td><td>Chatbot, asisten suara, robot humanoid</td></tr>
+<tr><td>Thinking humanly</td><td>Cara berpikir manusia</td><td>Haugeland; Bellman</td><td>Model kognitif ingatan dan pemecahan masalah</td></tr>
+<tr><td>Thinking rationally</td><td>Penalaran logis yang benar</td><td>Charniak &amp; McDermott; Winston</td><td>Sistem berbasis logika, pembuktian teorema</td></tr>
+<tr><td>Acting rationally</td><td>Hasil terbaik (agen rasional)</td><td>Poole dkk.; Nilsson</td><td>Mobil otonom, robot vacuum, AI catur</td></tr>
+</table></div>
+<p><b>Turing Test (1950):</b> penguji bercakap lewat teks dengan manusia dan mesin. Jika tidak bisa membedakan secara andal, mesin dianggap lulus.</p>
+<p><b>Cara mempelajari pikiran manusia:</b> introspeksi, eksperimen psikologi, pencitraan otak.</p>
+<p><b>Weak AI vs Strong AI:</b> pertanyaannya "bisakah mesin berpikir?". Weak AI menjawab tidak (Searle, argumen Chinese Room), Strong AI menjawab ya (Churchland).</p>
+<h3>Konsep utama</h3>
+<p class="box"><b>AI = Knowledge Base + Inference Mechanism</b>, terpisah tetapi sangat berkaitan.</p>
+<p><b>Knowledge base</b> berisi fakta, konsep, teori, prosedur, dan hubungannya. <b>Inference mechanism</b> menalar dengan search dan pattern matching.</p>
+<div class="t"><table>
+<tr><th>Jenis pengetahuan</th><th>Arti</th><th>Contoh</th></tr>
+<tr><td>Deklaratif</td><td>Apa yang diketahui</td><td>Jakarta ibu kota negara pada masa kolonial</td></tr>
+<tr><td>Prosedural</td><td>Cara menyelesaikan</td><td>Langkah memasang ulang sistem operasi</td></tr>
+<tr><td>Heuristik</td><td>Aturan praktis</td><td>Jika internet lambat, coba restart router</td></tr>
+<tr><td>Meta</td><td>Pengetahuan tentang pengetahuan</td><td>Memilih aturan mana yang dicek dulu</td></tr>
+<tr><td>Struktural</td><td>Hubungan antarkonsep</td><td>Sedan termasuk mobil</td></tr>
+</table></div>
+<p><b>Representasi pengetahuan:</b> logika, list, tree, semantic network, production system, frame.</p>
+<h3>Cabang AI</h3>
+<div class="t"><table>
+<tr><th>Cabang</th><th>Contoh</th></tr>
+<tr><td>Machine Learning</td><td>Rekomendasi video, deteksi penipuan, filter spam, prediksi harga</td></tr>
+<tr><td>NLP</td><td>Penerjemah, chatbot, analisis sentimen, ringkasan, autocomplete</td></tr>
+<tr><td>Computer Vision</td><td>Face unlock, baca pelat nomor, deteksi tumor, cek cacat produk</td></tr>
+<tr><td>Speech Understanding</td><td>Asisten suara, subtitle otomatis, dikte</td></tr>
+<tr><td>Expert System</td><td>Diagnosis penyakit, kerusakan mesin</td></tr>
+<tr><td>Robotics</td><td>Robot pabrik, robot vacuum, drone</td></tr>
+<tr><td>Game Playing</td><td>Deep Blue, AlphaGo, lawan komputer dalam game</td></tr>
+<tr><td>Text/Web Mining</td><td>Mesin pencari, klasifikasi berita</td></tr>
+</table></div>
+<p><b>Jenis machine learning:</b> supervised (data berlabel, misal filter spam), unsupervised (tanpa label, misal segmentasi pelanggan), reinforcement (hadiah dan hukuman, misal robot belajar berjalan).</p>
+<p><b>Tingkatan:</b> ANI (tugas sempit), AGI (setara manusia), ASI (melampaui manusia).</p>
+</section>
+
+<section id="s2">
+<h2>2. Etika AI</h2>
+<p><b>Definisi:</b> prinsip agar AI dikembangkan dan digunakan secara adil, aman, transparan, dan bertanggung jawab.</p>
+<h3>7 tantangan</h3>
+<div class="t"><table>
+<tr><th>Tantangan</th><th>Contoh</th><th>Pencegahan</th></tr>
+<tr><td>Bias dan diskriminasi</td><td>AI rekrutmen memihak kelompok tertentu</td><td>Data beragam, audit bias</td></tr>
+<tr><td>Transparansi dan akuntabilitas</td><td>Kredit ditolak tanpa alasan</td><td>Penjelasan keputusan</td></tr>
+<tr><td>Kreativitas dan kepemilikan</td><td>Hak cipta gambar buatan AI</td><td>Aturan hukum yang jelas</td></tr>
+<tr><td>Manipulasi dan misinformasi</td><td>Deepfake, hoaks</td><td>Label konten, verifikasi</td></tr>
+<tr><td>Privasi dan pengawasan</td><td>Data wajah diambil tanpa izin</td><td>Persetujuan, privacy by design</td></tr>
+<tr><td>Penggantian tenaga kerja</td><td>Kasir otomatis</td><td>Pelatihan ulang</td></tr>
+<tr><td>Senjata otonom</td><td>Drone tempur</td><td>Regulasi internasional</td></tr>
+</table></div>
+<p><b>5 pilar:</b> transparansi; keadilan dan non-diskriminasi; privasi dan keamanan; akuntabilitas; human-designed.</p>
+<p><b>SE Menkominfo No. 9 Tahun 2023 (9 nilai):</b> inklusivitas, kemanusiaan, keamanan, aksesibilitas, transparansi, kredibilitas dan akuntabilitas, perlindungan data pribadi, pembangunan dan lingkungan berkelanjutan, kekayaan intelektual.</p>
+<p><b>Mittelstadt (2019):</b> prinsip etis tidak mengikat secara hukum sehingga mudah diabaikan. <b>Hagendorff (2020):</b> engineer tidak dididik soal etika sehingga sulit menerapkannya.</p>
+<p class="box"><b>Kesimpulan:</b> AI tampak cerdas tetapi tidak memahami. AI alat, bukan agen moral. Akuntabilitas tetap pada desainer, pengembang, pengguna, dan institusi.</p>
+</section>
+
+<section id="s3">
+<h2>3. Production System (IF ... THEN)</h2>
+<p>Production system adalah sekumpulan aturan untuk menjalankan tugas. <b>Condition</b> (IF) adalah syarat, <b>action</b> (THEN) adalah hal yang dilakukan.</p>
+<h3>Kasus: diagnosis laptop</h3>
+<p>Laptop Budi kipasnya berisik, ventilasi berdebu, suhu CPU 95°C, sering mati, dan baterai cepat habis. Umur baterai 1 tahun. Apa solusinya?</p>
+<pre>R1: IF overheating THEN solusi = bersihkan kipas, ganti thermal paste
+R2: IF pendingin_bermasalah AND sering_mati THEN overheating
+R3: IF kipas_bermasalah AND suhu_CPU >= 90 THEN pendingin_bermasalah
+R4: IF kipas_berisik AND ventilasi_berdebu THEN kipas_bermasalah
+R5: IF baterai_cepat_habis AND umur_baterai > 3 THEN baterai_aus</pre>
+<p>A = kipas berisik, B = suhu ≥ 90, C = sering mati, D = berdebu, E = baterai cepat habis, F = umur &gt; 3 tahun, X = kipas bermasalah, Y = pendingin bermasalah, Z = overheating, S = solusi, G = baterai aus.</p>
+<pre>R1: Z → S     R2: Y &amp; C → Z     R3: X &amp; B → Y
+R4: A &amp; D → X     R5: E &amp; F → G</pre>
+<h3>Forward chaining (fakta → kesimpulan)</h3>
+<p>Fakta awal: A, B, C, D, E.</p>
+<div class="t"><table>
+<tr><th>Siklus</th><th>Aturan</th><th>Fakta baru</th><th>Isi database</th></tr>
+<tr><td>1</td><td>R4</td><td>X</td><td>A B C D E X</td></tr>
+<tr><td>2</td><td>R3</td><td>Y</td><td>A B C D E X Y</td></tr>
+<tr><td>3</td><td>R2</td><td>Z</td><td>A B C D E X Y Z</td></tr>
+<tr><td>4</td><td>R1</td><td>S</td><td>A B C D E X Y Z S</td></tr>
+</table></div>
+<h3>Backward chaining (tujuan → fakta)</h3>
+<pre>Tujuan S
+└ R1: butuh Z
+  └ R2: butuh Y dan C (C ada)
+    └ R3: butuh X dan B (B ada)
+      └ R4: butuh A dan D (ada)
+X benar → Y benar → Z benar → S terbukti</pre>
+<p class="box"><b>Jawaban:</b> laptop overheating. Bersihkan kipas dan ganti thermal paste. R5 tidak jalan karena F salah, jadi baterai belum bisa disimpulkan aus.</p>
+<div class="t"><table>
+<tr><th></th><th>Forward</th><th>Backward</th></tr>
+<tr><td>Penggerak</td><td>Data-driven</td><td>Goal-driven</td></tr>
+<tr><td>Penalaran (slide)</td><td>Induktif</td><td>Deduktif</td></tr>
+<tr><td>Kegunaan</td><td>Analisis, interpretasi</td><td>Diagnosis</td></tr>
+<tr><td>Tanya fakta tambahan</td><td>Tidak</td><td>Bisa</td></tr>
+</table></div>
+<h3>Coba sendiri</h3>
+<label><input type="checkbox" value="A" checked> Kipas berisik</label>
+<label><input type="checkbox" value="D" checked> Ventilasi berdebu</label>
+<label><input type="checkbox" value="B" checked> Suhu CPU ≥ 90°C</label>
+<label><input type="checkbox" value="C" checked> Sering mati</label>
+<label><input type="checkbox" value="E" checked> Baterai cepat habis</label>
+<label><input type="checkbox" value="F"> Umur baterai &gt; 3 tahun</label>
+<button id="run">Jalankan forward chaining</button>
+<p class="box" id="out" aria-live="polite">Hasil muncul di sini.</p>
+</section>
+
+<section id="s4">
+<h2>Latihan cepat</h2>
+<details><summary>Apa dua komponen utama sistem AI?</summary><p>Knowledge base dan inference mechanism.</p></details>
+<details><summary>Sebutkan 4 pendekatan AI.</summary><p>Thinking humanly, acting humanly, thinking rationally, acting rationally.</p></details>
+<details><summary>Mengapa prinsip etika saja tidak cukup?</summary><p>Tidak mengikat secara hukum (Mittelstadt).</p></details>
+<details><summary>Siapa yang bertanggung jawab atas keputusan AI?</summary><p>Manusia: desainer, pengembang, pengguna, institusi.</p></details>
+<details><summary>Beda forward dan backward chaining?</summary><p>Forward dari fakta ke kesimpulan, backward dari tujuan ke fakta.</p></details>
+</section>
+</main>
+<script>
+document.getElementById('run').onclick=function(){
+  var f=new Set([].map.call(document.querySelectorAll('input:checked'),function(i){return i.value}));
+  var rules=[['R1',['Z'],'S'],['R2',['Y','C'],'Z'],['R3',['X','B'],'Y'],['R4',['A','D'],'X'],['R5',['E','F'],'G']];
+  var log=[],fired=true;
+  while(fired){
+    fired=false;
+    for(var r of rules){
+      if(!f.has(r[2])&&r[1].every(function(x){return f.has(x)})){f.add(r[2]);log.push(r[0]+' → '+r[2]);fired=true;break;}
+    }
+  }
+  var hasil=[];
+  if(f.has('S'))hasil.push('Overheating: bersihkan kipas dan ganti thermal paste.');
+  if(f.has('G'))hasil.push('Baterai aus.');
+  document.getElementById('out').textContent='Aturan yang jalan: '+(log.join(', ')||'tidak ada')+'. Kesimpulan: '+(hasil.join(' ')||'belum ada diagnosis.');
+};
+</script>
+</body>
+</html>
